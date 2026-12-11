@@ -57,24 +57,6 @@
             }
           </div>
         }
-
-        @if (c.descripcion) {
-          <div class="cd-bloque">
-            <h2>Sobre este cuarto</h2>
-            <p>{{ c.descripcion }}</p>
-          </div>
-        }
-
-        @if (c.servicios.length > 0) {
-          <div class="cd-bloque">
-            <h2>Servicios incluidos</h2>
-            <ul class="cd-servicios">
-              @for (s of c.servicios; track s) {
-                <li [style.animation-delay.ms]="250 + $index * 80">{{ s }}</li>
-              }
-            </ul>
-          </div>
-        }
       </section>
 
       <aside class="cd-info">
@@ -98,6 +80,19 @@
             <div><dt>Garantía</dt><dd>{{ formatMoney(c.garantia) }}</dd></div>
           }
         </dl>
+
+        @if (c.descripcion) {
+          <p class="cd-descripcion">{{ c.descripcion }}</p>
+        }
+
+        @if (c.servicios.length > 0) {
+          <h2 class="cd-subtitulo">Incluye</h2>
+          <ul class="cd-servicios">
+            @for (s of c.servicios; track s) {
+              <li [style.animation-delay.ms]="250 + $index * 80">{{ s }}</li>
+            }
+          </ul>
+        }
 
         <div class="cd-actions">
           @if (whatsappLink(c); as link) {
