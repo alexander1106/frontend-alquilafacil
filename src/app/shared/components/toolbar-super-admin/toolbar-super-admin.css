@@ -281,3 +281,21 @@
   width: 17px;
   height: 17px;
 }
+
+/* Marca sobria: sin subtitulo llamativo. */
+.sa-sidebar__brand .sa-sidebar__brand-tag {
+  color: #8b9391;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.sa-sidebar__footer .sa-sidebar__email {
+  color: #8b9391;
+}
+.sa-sidebar__footer .sa-sidebar__avatar {
+  color: #fff;
+  font-weight: 600;
+}
+.sa-sidebar .sa-nav {
+  margin-top: 8px;
+}

@@ -1,18 +1,10 @@
 <aside class="sa-sidebar">
   <div class="sa-sidebar__brand">
-    <div class="sa-sidebar__logo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Z" />
-        <path d="M5 19h14" />
-      </svg>
-    </div>
     <div class="sa-sidebar__brand-text">
       <span class="sa-sidebar__brand-name">AlquilaFácil</span>
-      <span class="sa-sidebar__brand-tag">PANEL SUPER ADMIN</span>
+      <span class="sa-sidebar__brand-tag">Super admin</span>
     </div>
   </div>
-
-  <span class="sa-sidebar__section-label">ADMINISTRACIÓN SAAS</span>
 
   <nav class="sa-nav">
     <button
@@ -37,12 +29,7 @@
   </nav>
 
   <div class="sa-sidebar__footer">
-    <span class="sa-sidebar__avatar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Z" />
-        <path d="M5 19h14" />
-      </svg>
-    </span>
+    <span class="sa-sidebar__avatar">{{ adminName.charAt(0) }}</span>
     <span class="sa-sidebar__identity">
       <span class="sa-sidebar__name">{{ adminName }}</span>
       <span class="sa-sidebar__email">{{ adminEmail }}</span>
