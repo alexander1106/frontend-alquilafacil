@@ -1,0 +1,39 @@
+<div class="escena" role="img" aria-label="Ejemplo del panel: ingresos, ocupación, cobros por mes y avisos">
+  <div class="mancha mancha--a"></div>
+  <div class="mancha mancha--b"></div>
+
+  <div class="ventana" aria-hidden="true">
+    <div class="ventana__barra"><i></i><i></i><i></i><span>Mi panel</span></div>
+    <div class="ventana__cuerpo">
+      <div class="menu"><b></b><span class="activo"></span><span></span><span></span><span></span><span></span></div>
+      <div class="contenido">
+        <div class="cifras">
+          <div class="cifra"><small>Cobrado</small><strong>S/ 2,480</strong><em>+12%</em></div>
+          <div class="cifra"><small>Ocupación</small><strong>83%</strong><em>5 de 6</em></div>
+        </div>
+        <div class="grafico">
+          <small>Cobros por mes</small>
+          <div class="barras">
+            @for (alto of barras; track $index) {
+              <div class="barra">
+                <i [style.height.%]="alto" [style.animation-delay.ms]="500 + $index * 120"></i>
+                <span>{{ meses[$index] }}</span>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="fila"><span class="avatar">CM</span><span>Hab. 101 · Carlos M.</span><em class="ok">Pagado</em></div>
+        <div class="fila"><span class="avatar">LF</span><span>Hab. 102 · Lucía F.</span><em class="pendiente">Pendiente</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="aviso aviso--arriba" aria-hidden="true">
+    <span class="aviso__icono">✓</span>
+    <span><strong>Pago registrado</strong>S/ 350 · Hab. 101</span>
+  </div>
+  <div class="aviso aviso--abajo" aria-hidden="true">
+    <span class="aviso__icono aviso__icono--coral">!</span>
+    <span><strong>Contrato por vencer</strong>Hab. 103 · en 12 días</span>
+  </div>
+</div>

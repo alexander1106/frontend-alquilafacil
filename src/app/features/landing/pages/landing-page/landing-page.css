@@ -1127,3 +1127,29 @@
 .final-cta {
   background: #111214;
 }
+
+/* La vista previa va junto al titular y la calculadora en su propia seccion. */
+.hero {
+  padding-top: 48px;
+}
+.hero__grid {
+  align-items: center;
+}
+.roi-section {
+  padding: 64px 32px 24px;
+}
+.roi-section .roi-card {
+  max-width: 640px;
+  margin: 36px auto 0;
+  animation: none;
+}
+
+.roi-section .section-title,
+.roi-section .section-subtitle {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}

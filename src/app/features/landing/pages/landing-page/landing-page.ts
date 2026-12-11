@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth';
+import { ComoFunciona } from '../../components/como-funciona/como-funciona';
+import { VistaPrevia } from '../../components/vista-previa/vista-previa';
 
 interface PlanFeature {
   text: string;
@@ -28,7 +30,7 @@ interface Feature {
 
 @Component({
   selector: 'app-landing-page',
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, ComoFunciona, VistaPrevia],
   templateUrl: './landing-page.html',
   styleUrl: './landing-page.css',
 })

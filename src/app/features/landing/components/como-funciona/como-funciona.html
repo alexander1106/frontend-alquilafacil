@@ -1,0 +1,24 @@
+<div class="cinta">
+  <div class="cinta__pista">
+    @for (vuelta of [0, 1]; track vuelta) {
+      <ul [attr.aria-hidden]="vuelta === 1 ? 'true' : null">
+        @for (f of funciones; track f) {
+          <li>{{ f }}</li>
+        }
+      </ul>
+    }
+  </div>
+</div>
+
+<section class="pasos">
+  <h2>Empieza en tres pasos</h2>
+  <ol>
+    @for (p of pasos; track p.titulo) {
+      <li>
+        <span class="numero">{{ $index + 1 }}</span>
+        <h3>{{ p.titulo }}</h3>
+        <p>{{ p.texto }}</p>
+      </li>
+    }
+  </ol>
+</section>
