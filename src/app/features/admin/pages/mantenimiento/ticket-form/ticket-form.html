@@ -1,0 +1,107 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div #dialog class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ticketFormTitle">
+    <div class="modal-card__header">
+      <h2 id="ticketFormTitle">{{ ticket() ? 'Editar Ticket de Mantenimiento' : 'Nuevo Ticket de Mantenimiento' }}</h2>
+      <button type="button" class="modal-card__close" (click)="cancel.emit()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+
+    <form class="modal-form" (ngSubmit)="submit()" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="ticketPropiedad">Propiedad *</label>
+          <select #firstField id="ticketPropiedad" name="ticketPropiedad"
+            [ngModel]="propiedadId()" (ngModelChange)="onPropiedadChange($event)"
+            [attr.aria-invalid]="errors().propiedad || serverErrorFor('propiedad') ? 'true' : null">
+            <option [ngValue]="null" disabled>{{ propiedades().length ? 'Selecciona una propiedad' : 'No tienes propiedades' }}</option>
+            @for (p of propiedades(); track p.id) {
+              <option [ngValue]="p.id">{{ propiedadLabel(p) }}</option>
+            }
+          </select>
+          @if (errors().propiedad || serverErrorFor('propiedad')) {
+            <small class="field__error" role="alert">{{ errors().propiedad || serverErrorFor('propiedad') }}</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="ticketHabitacion">Habitación *</label>
+          <select id="ticketHabitacion" name="ticketHabitacion" [disabled]="loadingHabitaciones()"
+            [ngModel]="habitacionId()" (ngModelChange)="habitacionId.set($event)"
+            [attr.aria-invalid]="errors().habitacion || serverErrorFor('habitacion') ? 'true' : null">
+            <option [ngValue]="null" disabled>
+              {{ loadingHabitaciones() ? 'Cargando habitaciones...' : (habitaciones().length ? 'Selecciona una habitación' : 'Sin habitaciones en esta propiedad') }}
+            </option>
+            @for (h of habitaciones(); track h.id) {
+              <option [ngValue]="h.id">{{ habitacionLabel(h) }}</option>
+            }
+          </select>
+          @if (habitacionesError()) {
+            <small class="field__error" role="alert">{{ habitacionesError() }}</small>
+          }
+          @if (errors().habitacion || serverErrorFor('habitacion')) {
+            <small class="field__error" role="alert">{{ errors().habitacion || serverErrorFor('habitacion') }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ticketProblema">Problema o avería *</label>
+        <input id="ticketProblema" name="ticketProblema" type="text" autocomplete="off" placeholder="Ej. Fuga de agua en el baño"
+          [attr.maxlength]="problemaMax" [ngModel]="problema()" (ngModelChange)="problema.set($event)"
+          [attr.aria-invalid]="errors().problema || serverErrorFor('problema') ? 'true' : null" />
+        <small class="field__counter">{{ problema().length }}/{{ problemaMax }}</small>
+        @if (errors().problema || serverErrorFor('problema')) {
+          <small class="field__error" role="alert">{{ errors().problema || serverErrorFor('problema') }}</small>
+        }
+      </div>
+
+      <div class="field">
+        <span class="field__title">Prioridad</span>
+        <div class="priority-group" role="radiogroup" aria-label="Prioridad">
+          @for (p of prioridades; track p.value) {
+            <button
+              type="button"
+              class="priority-btn"
+              [class]="'priority-btn priority-btn--' + p.value.toLowerCase()"
+              [class.is-on]="prioridad() === p.value"
+              role="radio"
+              [attr.aria-checked]="prioridad() === p.value"
+              (click)="prioridad.set(p.value)"
+            >
+              {{ p.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (ticket()) {
+        <div class="field">
+          <label for="ticketEstado">Estado</label>
+          <select id="ticketEstado" name="ticketEstado" [ngModel]="estado()" (ngModelChange)="estado.set($event)">
+            @for (e of estados; track e.value) { <option [value]="e.value">{{ e.label }}</option> }
+          </select>
+        </div>
+      }
+
+      <div class="field">
+        <label for="ticketDetalles">Detalles o comentarios (opcional)</label>
+        <textarea id="ticketDetalles" name="ticketDetalles" rows="4" [attr.maxlength]="detallesMax"
+          placeholder="Información adicional para quien haga la reparación..."
+          [ngModel]="detalles()" (ngModelChange)="detalles.set($event)"></textarea>
+        <small class="field__counter">{{ detalles().length }}/{{ detallesMax }}</small>
+      </div>
+
+      @if (serverError() && !serverField()) {
+        <p class="modal-error" role="alert">{{ serverError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="cancel.emit()" [disabled]="saving()">CANCELAR</button>
+        <button type="submit" class="btn btn--indigo" [disabled]="saving()">
+          {{ saving() ? 'GUARDANDO...' : (ticket() ? 'GUARDAR CAMBIOS' : 'CREAR TICKET') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

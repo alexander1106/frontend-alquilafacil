@@ -1,0 +1,123 @@
+:host {
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.bg {
+  position: relative;
+}
+
+.bg__field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #eef0f4;
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-width: 260px;
+}
+.bg__field:focus-within {
+  border-color: #6d5ef8;
+  box-shadow: 0 0 0 3px rgba(109, 94, 248, 0.18);
+}
+.bg__field svg {
+  width: 17px;
+  height: 17px;
+  color: #8a8fa3;
+  flex-shrink: 0;
+}
+.bg__field input {
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 0.88rem;
+  color: #1f2233;
+  width: 100%;
+  background: transparent;
+}
+.bg__field input::placeholder {
+  color: #b3b6c4;
+}
+
+.bg__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  min-width: 320px;
+  max-height: 420px;
+  overflow-y: auto;
+  z-index: 40;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #eef0f4;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(31, 34, 51, 0.14);
+}
+
+.bg__msg {
+  margin: 0;
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #8a8fa3;
+}
+.bg__msg--error {
+  color: #b91c1c;
+}
+
+.bg__group {
+  padding: 4px 0;
+}
+.bg__group + .bg__group {
+  border-top: 1px solid #f1f1f6;
+}
+.bg__group-title {
+  display: block;
+  padding: 8px 12px 4px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a8fa3;
+}
+
+.bg__item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bg__item strong {
+  font-size: 0.86rem;
+  color: #1f2233;
+}
+.bg__item span {
+  font-size: 0.76rem;
+  color: #8a8fa3;
+}
+.bg__item:hover,
+.bg__item:focus-visible {
+  background: #f5f5fa;
+  outline: none;
+}
+.bg__item:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(109, 94, 248, 0.45);
+}
+
+@media (max-width: 700px) {
+  .bg__field {
+    min-width: 0;
+  }
+  .bg__panel {
+    min-width: 0;
+  }
+}

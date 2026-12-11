@@ -1,0 +1,83 @@
+<div class="page">
+  <div class="grid-2">
+    <!-- Mi cuenta -->
+    <section class="card" aria-labelledby="saCuentaTitulo">
+      <div class="card__head">
+        <h2 id="saCuentaTitulo">Mi cuenta</h2>
+      </div>
+
+      @if (auth.cuenta(); as c) {
+        <div class="profile">
+          <span class="profile__avatar">{{ inicial() }}</span>
+          <div class="profile__text">
+            <strong>{{ c.nombre }}</strong>
+            <span>Super administrador</span>
+          </div>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Usuario</dt><dd>{{ c.usuario }}</dd></div>
+          <div><dt>Correo</dt><dd>{{ c.email || '—' }}</dd></div>
+        </dl>
+      } @else {
+        <p class="muted">Cargando tu cuenta...</p>
+      }
+    </section>
+
+    <!-- Contraseña -->
+    <section class="card" aria-labelledby="saPassTitulo">
+      <div class="card__head">
+        <h2 id="saPassTitulo">Cambiar contraseña</h2>
+      </div>
+      <app-cambiar-password />
+    </section>
+  </div>
+
+  <!-- Cuenta demo -->
+  <section class="card" aria-labelledby="saDemoTitulo">
+    <div class="card__head">
+      <h2 id="saDemoTitulo">Cuenta demo</h2>
+      @if (demo(); as d) {
+        <span class="pill" [class.pill--ok]="d.habilitada" [class.pill--bad]="!d.habilitada">
+          {{ d.habilitada ? 'Habilitada' : 'Desactivada' }}
+        </span>
+      }
+    </div>
+
+    <p class="muted muted--tight">
+      El botón "Demo Directa" de la landing entra a una cuenta de propietario con datos de ejemplo. Quien la use puede
+      crear, editar y borrar datos; al reiniciarla, todo vuelve a como estaba.
+    </p>
+
+    @if (demoError()) {
+      <p class="muted muted--error" role="alert">{{ demoError() }}</p>
+    }
+
+    @if (demo(); as d) {
+      <dl class="facts">
+        <div><dt>Usuario demo</dt><dd>{{ d.usuario }}</dd></div>
+        <div><dt>Estado en la base</dt><dd>{{ d.creada ? 'Creada' : 'Aún no creada' }}</dd></div>
+      </dl>
+
+      @if (!d.habilitada) {
+        <p class="note note--warn">
+          La demo está desactivada en este entorno (<code>APP_DEMO_ENABLED=false</code>): el botón de la landing no funciona y no se puede reiniciar.
+        </p>
+      } @else if (confirmando()) {
+        <div class="confirm">
+          <p>Se borrará todo lo que haya en la cuenta demo (propiedades, inquilinos, pagos, gastos, tickets) y se cargarán los datos de ejemplo. ¿Continuar?</p>
+          <div class="confirm__actions">
+            <button type="button" class="btn-text" (click)="confirmando.set(false)" [disabled]="reiniciando()">CANCELAR</button>
+            <button type="button" class="btn btn--danger" (click)="reiniciarDemo()" [disabled]="reiniciando()">
+              {{ reiniciando() ? 'REINICIANDO...' : 'SÍ, REINICIAR' }}
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="form__actions form__actions--start">
+          <button type="button" class="btn btn--indigo" (click)="confirmando.set(true)">REINICIAR DEMO</button>
+        </div>
+      }
+    }
+  </section>
+</div>

@@ -1,0 +1,62 @@
+<article class="card" [class.card--featured]="plan().destacado" [class.card--inactive]="!plan().activo">
+  @if (plan().destacado) {
+    <span class="card__ribbon">Recomendado</span>
+  }
+
+  <header class="card__head">
+    <h3>{{ plan().nombre }}</h3>
+    <span class="badge" [class.badge--on]="plan().activo" [class.badge--off]="!plan().activo">
+      {{ plan().activo ? 'Activo' : 'Inactivo' }}
+    </span>
+  </header>
+
+  <p class="card__price">{{ price() }}<span> /mes</span></p>
+
+  <p class="card__limit">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /></svg>
+    Propiedades: <strong>{{ propiedadesLabel() }}</strong>
+  </p>
+
+  <p class="card__limit">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /></svg>
+    Habitaciones: <strong>{{ limitLabel() }}</strong>
+  </p>
+
+  @if (plan().descripcion) {
+    <p class="card__desc">{{ plan().descripcion }}</p>
+  }
+
+  @if (plan().beneficios.length) {
+    <ul class="card__features">
+      @for (b of plan().beneficios; track $index) {
+        <li><span class="check" aria-hidden="true">✓</span>{{ b }}</li>
+      }
+    </ul>
+  }
+
+  @if (canWrite()) {
+    <footer class="card__actions">
+      <button
+        type="button"
+        class="switch"
+        role="switch"
+        [attr.aria-checked]="plan().activo"
+        [attr.aria-label]="(plan().activo ? 'Desactivar ' : 'Activar ') + plan().nombre"
+        [disabled]="toggling()"
+        (click)="toggle.emit(plan())"
+      >
+        <span class="switch__track"><span class="switch__thumb"></span></span>
+        <span class="switch__label">{{ toggling() ? '...' : (plan().activo ? 'Activo' : 'Inactivo') }}</span>
+      </button>
+
+      <div class="card__buttons">
+        <button type="button" class="icon-btn" (click)="edit.emit(plan())" [attr.aria-label]="'Editar ' + plan().nombre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
+        </button>
+        <button type="button" class="icon-btn icon-btn--danger" (click)="remove.emit(plan())" [attr.aria-label]="'Eliminar ' + plan().nombre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /></svg>
+        </button>
+      </div>
+    </footer>
+  }
+</article>

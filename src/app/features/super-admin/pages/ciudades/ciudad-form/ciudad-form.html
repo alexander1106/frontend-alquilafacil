@@ -1,0 +1,95 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div #dialog class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ciudadFormTitle">
+    <div class="modal-card__header">
+      <h2 id="ciudadFormTitle">{{ ciudad ? 'Editar Ciudad' : 'Agregar Nueva Ciudad' }}</h2>
+      <button class="modal-card__close" type="button" (click)="cancel.emit()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+
+    <form class="modal-form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="ciudadNombre">Nombre de la ciudad o distrito *</label>
+        <input
+          #nombreInput
+          id="ciudadNombre"
+          name="ciudadNombre"
+          type="text"
+          placeholder="Ej. Tarapoto, Chachapoyas, Iquitos, Trujillo..."
+          [attr.maxlength]="nombreMax"
+          [ngModel]="nombre()"
+          (ngModelChange)="nombre.set($event)"
+          [attr.aria-invalid]="errors().nombre || serverField === 'nombre' ? 'true' : null"
+          [attr.aria-describedby]="errors().nombre || serverField === 'nombre' ? 'ciudadNombreError' : null"
+        />
+        @if (errors().nombre || (serverField === 'nombre' && serverError)) {
+          <small id="ciudadNombreError" class="field__error" role="alert">{{ errors().nombre || serverError }}</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="ciudadDepartamento">Departamento o región *</label>
+        <select
+          id="ciudadDepartamento"
+          name="ciudadDepartamento"
+          [ngModel]="departamento()"
+          (ngModelChange)="departamento.set($event)"
+          [attr.aria-invalid]="errors().departamento ? 'true' : null"
+          [attr.aria-describedby]="errors().departamento ? 'ciudadDepartamentoError' : null"
+        >
+          <option value="" disabled>Selecciona un departamento</option>
+          @if (departamentoExtra; as extra) {
+            <option [value]="extra">{{ extra }}</option>
+          }
+          @for (d of departamentos; track d) {
+            <option [value]="d">{{ d }}</option>
+          }
+        </select>
+        @if (errors().departamento) {
+          <small id="ciudadDepartamentoError" class="field__error" role="alert">{{ errors().departamento }}</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="ciudadNotas">Notas / referencia</label>
+        <input
+          id="ciudadNotas"
+          name="ciudadNotas"
+          type="text"
+          placeholder="Ej. Zona universitaria, sector comercial, centro histórico..."
+          [attr.maxlength]="notasMax"
+          [ngModel]="notas()"
+          (ngModelChange)="notas.set($event)"
+          [attr.aria-invalid]="errors().notas ? 'true' : null"
+        />
+        <small class="field__counter">{{ notas().length }}/{{ notasMax }}</small>
+        @if (errors().notas) {
+          <small class="field__error" role="alert">{{ errors().notas }}</small>
+        }
+      </div>
+
+      <div class="checks">
+        <label class="check" for="ciudadActiva">
+          <input id="ciudadActiva" name="ciudadActiva" type="checkbox" [ngModel]="activo()" (ngModelChange)="activo.set($event)" />
+          <span>Activa para uso</span>
+        </label>
+        <label class="check" for="ciudadDestacada">
+          <input id="ciudadDestacada" name="ciudadDestacada" type="checkbox" [ngModel]="destacado()" (ngModelChange)="destacado.set($event)" />
+          <span>Destacar en Catálogo</span>
+        </label>
+      </div>
+
+      @if (serverError && serverField !== 'nombre') {
+        <p class="modal-error" role="alert">{{ serverError }}</p>
+      }
+
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="cancel.emit()" [disabled]="saving">CANCELAR</button>
+        <button type="submit" class="btn btn--indigo" [disabled]="saving">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" /><path d="M17 21v-8H7v8" /><path d="M7 3v5h8" /></svg>
+          {{ saving ? 'GUARDANDO...' : 'GUARDAR CIUDAD' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

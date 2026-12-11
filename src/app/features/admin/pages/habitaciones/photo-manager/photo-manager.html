@@ -1,0 +1,82 @@
+<div class="pm">
+  <div class="pm__head">
+    <span class="pm__title">Fotos de la Habitación ({{ fotos().length }})</span>
+    <div class="pm__actions">
+      <button type="button" class="pm__btn" (click)="toggleLink()" [disabled]="isFull && !linkOpen()" [attr.aria-expanded]="linkOpen()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></svg>
+        Agregar Foto
+      </button>
+      <label class="pm__btn pm__btn--primary" [class.is-disabled]="isFull">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m17 8-5-5-5 5" /><path d="M12 3v12" /></svg>
+        Subir de PC/Celular
+        <input type="file" accept="image/jpeg,image/png,image/webp" multiple [disabled]="isFull" (change)="onFilesSelected($event)" />
+      </label>
+    </div>
+  </div>
+
+  @if (linkOpen()) {
+    <div class="pm__link">
+      <input
+        type="url"
+        placeholder="Pega el enlace de la foto (https://...)"
+        aria-label="Enlace de la foto"
+        [ngModel]="linkValue()"
+        (ngModelChange)="linkValue.set($event)"
+        (keydown.enter)="$event.preventDefault(); addLink()"
+        name="pmLink"
+        [attr.aria-invalid]="linkError() ? 'true' : null"
+      />
+      <button type="button" class="pm__btn pm__btn--primary" (click)="addLink()">Añadir</button>
+    </div>
+    @if (linkError()) {
+      <small class="pm__error" role="alert">{{ linkError() }}</small>
+    }
+  }
+
+  @if (generalError()) {
+    <small class="pm__error" role="alert">{{ generalError() }}</small>
+  }
+
+  @if (fotos().length === 0 && uploads().length === 0) {
+    <p class="pm__empty">Aún no hay fotos. La primera que agregues será la portada.</p>
+  }
+
+  @if (fotos().length > 0) {
+    <ul class="pm__grid">
+      @for (url of fotos(); track $index) {
+        <li class="pm__item">
+          @if (failedImages().has(url)) {
+            <span class="pm__broken" aria-label="No se pudo cargar la imagen">Sin vista previa</span>
+          } @else {
+            <img [src]="fotoUrl(url)" [alt]="'Foto ' + ($index + 1)" loading="lazy" (error)="markFailed(url)" />
+          }
+          @if ($index === 0) {
+            <span class="pm__cover">Portada</span>
+          } @else {
+            <button type="button" class="pm__make-cover" (click)="makeCover($index)">Hacer portada</button>
+          }
+          <button type="button" class="pm__remove" (click)="remove($index)" [attr.aria-label]="'Quitar foto ' + ($index + 1)">×</button>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (uploads().length > 0) {
+    <ul class="pm__uploads" aria-live="polite">
+      @for (u of uploads(); track u.id) {
+        <li class="pm__upload" [class.has-error]="u.error">
+          <span class="pm__upload-name">{{ u.name }}</span>
+          @if (u.error) {
+            <span class="pm__upload-error" role="alert">{{ u.error }}</span>
+            <button type="button" class="pm__dismiss" (click)="dismissUpload(u.id)" aria-label="Descartar">×</button>
+          } @else {
+            <span class="pm__bar" role="progressbar" [attr.aria-valuenow]="u.progress" aria-valuemin="0" aria-valuemax="100">
+              <span class="pm__bar-fill" [style.width.%]="u.progress"></span>
+            </span>
+            <span class="pm__pct">{{ u.progress }}%</span>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,223 @@
+<header class="ch-header">
+  <div class="ch-header__inner">
+    <a routerLink="/" class="ch-back" aria-label="Volver al inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+    </a>
+    <div class="ch-brand__icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1" /><path d="M9 22v-4h6v4" /><path d="M8 6h.01" /><path d="M12 6h.01" /><path d="M16 6h.01" /><path d="M8 10h.01" /><path d="M12 10h.01" /><path d="M16 10h.01" /></svg>
+    </div>
+    <div class="ch-brand__text">
+      <p class="ch-brand__row">
+        <span class="ch-brand__name">AlquilaFácil</span>
+        <span class="ch-brand__pill">Catálogo Público</span>
+      </p>
+      <p class="ch-brand__tag">Cuartos y departamentos en alquiler directo</p>
+    </div>
+    <div class="ch-actions">
+      <button type="button" class="ch-btn ch-btn--ghost" (click)="shareCatalog()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4" /><path d="m15.4 6.5-6.8 4" /></svg>
+        Compartir Catálogo
+      </button>
+      <a routerLink="/" class="ch-btn ch-btn--primary">
+        Soy Propietario
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="cp-page">
+  <section class="cp-hero">
+    <span class="cp-hero__pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" /></svg>
+      Encuentra tu próximo cuarto sin comisiones ni intermediarios
+    </span>
+    <h1 class="cp-hero__title">Cuartos y Estudios <span>Disponibles con Fotos</span></h1>
+    <p class="cp-hero__desc">
+      Explora fotos reales, precios transparentes, servicios incluidos y contáctate directamente con el dueño por
+      WhatsApp.
+    </p>
+  </section>
+
+  <section class="cp-filters">
+    <div class="cp-filters__row">
+      <div class="cp-field">
+        <label for="cpCiudad">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+          Ciudad / Zona
+        </label>
+        <select
+          id="cpCiudad"
+          class="cp-select"
+          [ngModel]="ciudadId() ?? 'todas'"
+          (ngModelChange)="onCiudadChange($event)"
+        >
+          <option value="todas">Todas las Ciudades</option>
+          @for (c of filtros()?.ciudades ?? []; track c.id) {
+            <option [value]="c.id">{{ c.nombre }} ({{ c.cantidad }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="cp-field">
+        <label for="cpTipo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16" /><path d="M2 8h18a2 2 0 0 1 2 2v10" /><path d="M2 17h20" /><path d="M6 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2" /></svg>
+          Tipo de Cuarto
+        </label>
+        <select id="cpTipo" class="cp-select" [ngModel]="tipo() ?? 'todos'" (ngModelChange)="onTipoChange($event)">
+          <option value="todos">Todos los Tipos</option>
+          @for (t of filtros()?.tipos ?? []; track t.tipo) {
+            <option [value]="t.tipo">{{ t.tipo }} ({{ t.cantidad }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="cp-field cp-field--slider">
+        <label for="cpPrecio">
+          Precio Máx.
+          <strong class="cp-field__value">{{ formatMoney(precioMax() ?? 0) }}</strong>
+        </label>
+        <input
+          id="cpPrecio"
+          type="range"
+          [min]="filtros()?.precioMinimo ?? 0"
+          [max]="filtros()?.precioMaximo ?? 0"
+          [disabled]="!filtros()"
+          [ngModel]="precioMax() ?? 0"
+          (ngModelChange)="onPrecioInput($event)"
+        />
+      </div>
+
+      <div class="cp-field">
+        <label for="cpBuscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+          Buscar por Palabra
+        </label>
+        <input
+          id="cpBuscar"
+          type="search"
+          class="cp-input"
+          placeholder="Ej. Baño propio, balcón..."
+          [ngModel]="q()"
+          (ngModelChange)="onQInput($event)"
+        />
+      </div>
+    </div>
+
+    <div class="cp-chips">
+      <span class="cp-chips__label">Filtrar por ciudad rápida:</span>
+      <button type="button" class="cp-chip" [class.is-active]="ciudadId() === null" (click)="selectCiudadChip(null)">Ver Todas</button>
+      @for (c of filtros()?.ciudades ?? []; track c.id) {
+        <button type="button" class="cp-chip" [class.is-active]="ciudadId() === c.id" (click)="selectCiudadChip(c.id)">{{ c.nombre }}</button>
+      }
+    </div>
+
+    <label class="cp-checkbox">
+      <input type="checkbox" [ngModel]="soloDisponibles()" (ngModelChange)="onSoloDisponiblesChange($event)" />
+      Solo Disponibles ({{ disponiblesCount() }})
+    </label>
+  </section>
+
+  <section class="cp-results">
+    <div class="cp-results__head">
+      <div>
+        <h2>Habitaciones en Alquiler <span class="cp-results__badge">{{ cuartos().length }} encontradas</span></h2>
+        <p>Fotos 100% reales actualizadas por los propietarios</p>
+      </div>
+      <button type="button" class="cp-link" (click)="copyLink()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+        Copiar link con estos filtros
+      </button>
+    </div>
+
+    @if (loading()) {
+      <div class="cp-grid" aria-busy="true" aria-label="Cargando habitaciones">
+        @for (n of [1, 2, 3]; track n) {
+          <div class="cp-skeleton"><span class="sk sk--photo"></span><span class="sk sk--md"></span><span class="sk sk--sm"></span></div>
+        }
+      </div>
+    } @else if (loadError()) {
+      <div class="cp-state cp-state--error" role="alert">
+        <p>{{ loadError() }}</p>
+        <button type="button" class="cp-btn cp-btn--primary" (click)="fetchCuartos()">Reintentar</button>
+      </div>
+    } @else if (cuartos().length === 0) {
+      <div class="cp-state">
+        <p>No encontramos cuartos con estos filtros. Prueba con otros criterios.</p>
+        <button type="button" class="cp-btn cp-btn--primary" (click)="clearFilters()">Limpiar filtros</button>
+      </div>
+    } @else {
+      <div class="cp-grid">
+        @for (c of cuartos(); track c.id) {
+          <article class="cp-card">
+            <a class="cp-card__photo" [routerLink]="['/catalogo', c.id]" [style.--hue]="photoHue(c)">
+              @if (fotoUrl(c.portada); as photo) {
+                <img [src]="photo" [alt]="'Foto de ' + c.numero" loading="lazy" (error)="$any($event.target).style.display = 'none'" />
+              }
+              <svg class="cp-card__photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16" /><path d="M2 8h18a2 2 0 0 1 2 2v10" /><path d="M2 17h20" /><path d="M6 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2" /></svg>
+
+              <span class="cp-badge" [class]="'cp-badge cp-badge--' + c.estado.toLowerCase()">{{ estadoLabel(c.estado) }}</span>
+              <span class="cp-badge cp-badge--tipo">{{ c.tipo }}</span>
+
+              <span class="cp-card__photos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" /></svg>
+                {{ c.fotos.length }} {{ c.fotos.length === 1 ? 'foto' : 'fotos' }}
+              </span>
+
+              <span class="cp-card__price">
+                <span class="cp-card__price-label">MES</span>
+                <strong>{{ formatMoney(c.precioMensual) }}</strong>
+              </span>
+            </a>
+
+            <div class="cp-card__body">
+              <div class="cp-card__title-row">
+                <h3>Habitación {{ c.numero }} <span>({{ c.propiedadNombre }})</span></h3>
+                <span class="cp-pill">Piso {{ c.piso }}</span>
+              </div>
+              <p class="cp-card__place">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+                {{ c.ciudadNombre }}
+              </p>
+
+              @if (c.descripcion) {
+                <p class="cp-card__desc">{{ c.descripcion }}</p>
+              }
+
+              <div class="cp-card__tags">
+                @for (s of visibleServicios(c); track s) {
+                  <span class="cp-tag">{{ s }}</span>
+                }
+                @if (extraServicios(c) > 0) {
+                  <span class="cp-tag-more">+{{ extraServicios(c) }} más</span>
+                }
+              </div>
+            </div>
+
+            <footer class="cp-card__footer">
+              <a class="cp-btn cp-btn--outline" [routerLink]="['/catalogo', c.id]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 3 6 6-11 11H4v-6L15 3Z" /></svg>
+                Ver Fotos
+              </a>
+              @if (whatsappLink(c); as link) {
+                <a class="cp-btn cp-btn--whatsapp" [href]="link" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Z" /></svg>
+                  WhatsApp
+                </a>
+              } @else {
+                <button type="button" class="cp-btn cp-btn--disabled" disabled>Sin contacto disponible</button>
+              }
+              <button type="button" class="cp-round-btn" (click)="shareCuarto(c)" [attr.aria-label]="'Compartir ' + c.numero">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4" /><path d="m15.4 6.5-6.8 4" /></svg>
+              </button>
+            </footer>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>
+
+<footer class="cp-footer">
+  <p>© {{ currentYear }} AlquilaFácil Perú • Portal de Catálogo de Habitaciones con Enlace Público</p>
+</footer>

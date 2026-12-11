@@ -1,0 +1,9 @@
+<div class="toasts" aria-live="polite" role="status">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div class="toast" [class.toast--error]="toast.type === 'error'" [class.toast--success]="toast.type === 'success'" [class.toast--info]="toast.type === 'info'">
+      <span class="toast__icon">{{ toast.type === 'success' ? '✓' : (toast.type === 'info' ? 'i' : '!') }}</span>
+      <span class="toast__message">{{ toast.message }}</span>
+      <button type="button" class="toast__close" (click)="toastService.dismiss(toast.id)" aria-label="Cerrar notificación">×</button>
+    </div>
+  }
+</div>

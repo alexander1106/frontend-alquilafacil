@@ -1,0 +1,159 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div #dialog class="modal-card" role="dialog" aria-modal="true" aria-labelledby="planFormTitle">
+    <div class="modal-card__header">
+      <h2 id="planFormTitle">{{ plan ? 'Editar plan' : 'Nuevo plan' }}</h2>
+      <button class="modal-card__close" type="button" (click)="cancel.emit()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+
+    <form class="modal-form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="planNombre">Nombre *</label>
+        <input
+          #nombreInput
+          id="planNombre"
+          name="planNombre"
+          type="text"
+          placeholder="Ej. Plus"
+          [attr.maxlength]="nombreMax"
+          [ngModel]="nombre()"
+          (ngModelChange)="nombre.set($event)"
+          [attr.aria-invalid]="errors().nombre ? 'true' : null"
+          [attr.aria-describedby]="errors().nombre ? 'planNombreError' : null"
+        />
+        @if (errors().nombre) {
+          <small id="planNombreError" class="field__error" role="alert">{{ errors().nombre }}</small>
+        }
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="planPrecio">Precio mensual (S/) *</label>
+          <input
+            id="planPrecio"
+            name="planPrecio"
+            type="text"
+            inputmode="decimal"
+            placeholder="39.90"
+            [ngModel]="precio()"
+            (ngModelChange)="precio.set($event)"
+            [attr.aria-invalid]="errors().precio ? 'true' : null"
+            [attr.aria-describedby]="errors().precio ? 'planPrecioError' : null"
+          />
+          @if (errors().precio) {
+            <small id="planPrecioError" class="field__error" role="alert">{{ errors().precio }}</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="planLimite">Límite de habitaciones *</label>
+          <input
+            id="planLimite"
+            name="planLimite"
+            type="text"
+            inputmode="numeric"
+            placeholder="8"
+            [disabled]="ilimitadas()"
+            [ngModel]="limite()"
+            (ngModelChange)="limite.set($event)"
+            [attr.aria-invalid]="errors().limite ? 'true' : null"
+            [attr.aria-describedby]="errors().limite ? 'planLimiteError' : null"
+          />
+          @if (errors().limite) {
+            <small id="planLimiteError" class="field__error" role="alert">{{ errors().limite }}</small>
+          }
+          <label class="check-inline" for="planIlimitadas">
+            <input
+              id="planIlimitadas"
+              name="planIlimitadas"
+              type="checkbox"
+              [ngModel]="ilimitadas()"
+              (ngModelChange)="onIlimitadasChange($event)"
+            />
+            Ilimitadas (999)
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="planPropiedades">Límite de propiedades *</label>
+        <input
+          id="planPropiedades"
+          name="planPropiedades"
+          type="text"
+          inputmode="numeric"
+          placeholder="1"
+          [disabled]="propiedadesIlimitadas()"
+          [ngModel]="propiedades()"
+          (ngModelChange)="propiedades.set($event)"
+          [attr.aria-invalid]="errors().propiedades ? 'true' : null"
+          [attr.aria-describedby]="errors().propiedades ? 'planPropiedadesError' : null"
+        />
+        @if (errors().propiedades) {
+          <small id="planPropiedadesError" class="field__error" role="alert">{{ errors().propiedades }}</small>
+        }
+        <label class="check-inline" for="planPropiedadesIlimitadas">
+          <input
+            id="planPropiedadesIlimitadas"
+            name="planPropiedadesIlimitadas"
+            type="checkbox"
+            [ngModel]="propiedadesIlimitadas()"
+            (ngModelChange)="onPropiedadesIlimitadasChange($event)"
+          />
+          Ilimitadas (999)
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="planDescripcion">Descripción</label>
+        <textarea
+          id="planDescripcion"
+          name="planDescripcion"
+          rows="3"
+          placeholder="Pensado para arrendatarios que manejan pensiones medianas."
+          [attr.maxlength]="descripcionMax"
+          [ngModel]="descripcion()"
+          (ngModelChange)="descripcion.set($event)"
+          [attr.aria-invalid]="errors().descripcion ? 'true' : null"
+        ></textarea>
+        <small class="field__counter">{{ descripcion().length }}/{{ descripcionMax }}</small>
+        @if (errors().descripcion) {
+          <small class="field__error" role="alert">{{ errors().descripcion }}</small>
+        }
+      </div>
+
+      <div class="switches">
+        <label class="switch" for="planDestacado">
+          <input id="planDestacado" name="planDestacado" type="checkbox" role="switch" [ngModel]="destacado()" (ngModelChange)="destacado.set($event)" />
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+          <span class="switch__label">Destacado (Recomendado)</span>
+        </label>
+        <label class="switch" for="planActivo">
+          <input id="planActivo" name="planActivo" type="checkbox" role="switch" [ngModel]="activo()" (ngModelChange)="activo.set($event)" />
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+          <span class="switch__label">Activo</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <span class="field__title">Beneficios</span>
+        <app-benefits-editor [(items)]="beneficios" [maxLength]="beneficioMax" />
+        @if (errors().beneficios) {
+          <small class="field__error" role="alert">{{ errors().beneficios }}</small>
+        }
+      </div>
+
+      @if (serverError) {
+        <p class="modal-error" role="alert">{{ serverError }}</p>
+      }
+
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="cancel.emit()" [disabled]="saving">CANCELAR</button>
+        <button type="submit" class="btn btn--indigo" [disabled]="saving">
+          {{ saving ? 'Guardando...' : (plan ? 'GUARDAR CAMBIOS' : 'CREAR PLAN') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

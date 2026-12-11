@@ -1,0 +1,115 @@
+<div class="page">
+  <div class="page__head">
+    <div class="page__title">
+      <h2>Planes</h2>
+      <p>Planes de suscripción disponibles para los propietarios de la plataforma</p>
+    </div>
+    @if (canWrite) {
+      <button type="button" class="btn btn--indigo" (click)="openCreate()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+        Nuevo plan
+      </button>
+    }
+  </div>
+
+  <section class="filters">
+    <div class="filters__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+      <input
+        type="search"
+        aria-label="Buscar plan por nombre"
+        placeholder="Buscar por nombre..."
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event); pager.reset()"
+      />
+    </div>
+    <select class="filters__select" aria-label="Filtrar por estado" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); pager.reset()">
+      <option value="todos">Todos</option>
+      <option value="activos">Activos</option>
+      <option value="inactivos">Inactivos</option>
+    </select>
+  </section>
+
+  @if (loading()) {
+    <section class="grid" aria-busy="true" aria-label="Cargando planes">
+      @for (n of [1, 2, 3]; track n) {
+        <div class="skeleton-card">
+          <span class="skeleton skeleton--sm"></span>
+          <span class="skeleton skeleton--xl"></span>
+          <span class="skeleton skeleton--lg"></span>
+          <span class="skeleton skeleton--lg"></span>
+          <span class="skeleton skeleton--md"></span>
+        </div>
+      }
+    </section>
+  } @else if (loadError()) {
+    <div class="state state--error" role="alert">
+      <p>{{ loadError() }}</p>
+      <button type="button" class="btn btn--indigo" (click)="load()">Reintentar</button>
+    </div>
+  } @else if (planes().length === 0) {
+    <div class="state">
+      <p>No hay planes registrados</p>
+      @if (canWrite) {
+        <button type="button" class="btn btn--indigo" (click)="openCreate()">Nuevo plan</button>
+      }
+    </div>
+  } @else if (visible().length === 0) {
+    <div class="state">
+      <p>Ningún plan coincide con la búsqueda o el filtro.</p>
+    </div>
+  } @else {
+    <section class="grid">
+      @for (plan of pager.items(); track plan.id) {
+        <app-plan-card
+          [plan]="plan"
+          [canWrite]="canWrite"
+          [toggling]="togglingIds().has(plan.id)"
+          (edit)="openEdit($event)"
+          (remove)="askDelete($event)"
+          (toggle)="toggleActivo($event)"
+        />
+      }
+    </section>
+
+    <app-pagination [pager]="pager" />
+  }
+</div>
+
+@if (formOpen()) {
+  <app-plan-form
+    [plan]="editing()"
+    [saving]="saving()"
+    [serverError]="formServerError()"
+    (save)="saveForm($event)"
+    (cancel)="closeForm()"
+  />
+}
+
+@if (deleteTarget(); as target) {
+  <div class="modal-overlay" (click)="onDeleteOverlayClick($event)">
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle" aria-describedby="deleteDesc">
+      <h2 id="deleteTitle">Eliminar plan</h2>
+      <p id="deleteDesc" class="modal-text">
+        ¿Seguro que deseas eliminar el plan <strong>{{ target.nombre }}</strong>? Esta acción no se puede deshacer.
+      </p>
+
+      @if (deleteError()) {
+        <p class="modal-error" role="alert">{{ deleteError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button #cancelDeleteBtn type="button" class="btn-text" (click)="closeDelete()" [disabled]="deleting()">CANCELAR</button>
+        @if (offerDeactivate()) {
+          <button type="button" class="btn btn--indigo" (click)="deactivateInstead()" [disabled]="deleting()">
+            {{ deleting() ? 'Desactivando...' : 'Desactivar en su lugar' }}
+          </button>
+        } @else {
+          <button type="button" class="btn btn--danger" (click)="confirmDelete()" [disabled]="deleting()">
+            {{ deleting() ? 'Eliminando...' : 'ELIMINAR' }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}

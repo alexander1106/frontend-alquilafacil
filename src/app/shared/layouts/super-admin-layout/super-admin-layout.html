@@ -1,0 +1,22 @@
+<div class="sa-layout">
+  <div class="sa-layout__sidebar" [class.is-open]="menuOpen()">
+    <app-toolbar-super-admin
+      [active]="active()"
+      [ticketsCount]="soporte.abiertos()"
+      [adminName]="adminName"
+      [adminEmail]="adminEmail"
+      (navigate)="onNavigate($event)"
+      (logout)="onLogout()"
+    ></app-toolbar-super-admin>
+  </div>
+  <div class="sa-layout__backdrop" [class.is-visible]="menuOpen()" (click)="closeMenu()" aria-hidden="true"></div>
+
+  <div class="sa-layout__main">
+    <app-header-super-admin [sedes]="sedes()" [menuOpen]="menuOpen()" (menuToggle)="toggleMenu()" (logout)="onLogout()"></app-header-super-admin>
+    <div class="sa-layout__content">
+      <div class="page-container">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>

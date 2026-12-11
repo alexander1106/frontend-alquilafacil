@@ -1,0 +1,19 @@
+<header class="sh-header">
+  <button type="button" class="sh-menu" (click)="menuToggle.emit()" [attr.aria-expanded]="menuOpen" aria-label="Abrir menú de navegación">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg>
+  </button>
+
+  <div class="sh-header__status">
+    <span class="sh-header__dot"></span>
+    <span class="sh-header__text"
+      >SERVIDOR SAAS ACTIVO<span class="sh-header__sedes" *ngIf="sedes"> • {{ sedes }}</span></span
+    >
+  </div>
+
+  <div class="sh-header__actions">
+    <button type="button" class="sh-btn sh-btn--dark" (click)="onLogoutClick()" aria-label="Cerrar sesión">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></svg>
+      <span class="sh-btn__label">Cerrar Sesión</span>
+    </button>
+  </div>
+</header>

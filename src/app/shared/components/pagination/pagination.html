@@ -1,0 +1,51 @@
+@if (pager().total() > 0) {
+  <nav class="pagination" aria-label="Paginación">
+    <p class="pagination__info">
+      Mostrando <strong>{{ pager().from() }}–{{ pager().to() }}</strong> de <strong>{{ pager().total() }}</strong>
+    </p>
+
+    <div class="pagination__controls">
+      <label class="pagination__size">
+        Filas
+        <select [value]="pager().pageSize()" (change)="onSizeChange($any($event.target).value)" aria-label="Filas por página">
+          @for (s of sizes(); track s) {
+            <option [value]="s" [selected]="s === pager().pageSize()">{{ s }}</option>
+          }
+        </select>
+      </label>
+
+      <div class="pagination__pages">
+        <button
+          type="button"
+          class="pagination__btn"
+          (click)="pager().goTo(pager().currentPage() - 1)"
+          [disabled]="pager().currentPage() === 1"
+          aria-label="Página anterior"
+        >‹</button>
+
+        @for (p of pages(); track $index) {
+          @if (p === null) {
+            <span class="pagination__gap" aria-hidden="true">…</span>
+          } @else {
+            <button
+              type="button"
+              class="pagination__btn"
+              [class.is-active]="p === pager().currentPage()"
+              [attr.aria-current]="p === pager().currentPage() ? 'page' : null"
+              [attr.aria-label]="'Página ' + p"
+              (click)="pager().goTo(p)"
+            >{{ p }}</button>
+          }
+        }
+
+        <button
+          type="button"
+          class="pagination__btn"
+          (click)="pager().goTo(pager().currentPage() + 1)"
+          [disabled]="pager().currentPage() === pager().pageCount()"
+          aria-label="Página siguiente"
+        >›</button>
+      </div>
+    </div>
+  </nav>
+}

@@ -1,0 +1,187 @@
+<div class="page">
+  <div class="filters-row">
+    <div class="filters__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+      <input
+        type="search"
+        aria-label="Buscar por problema"
+        placeholder="Buscar por problema..."
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event); pager.reset()"
+      />
+    </div>
+
+    <div class="filters__right">
+      <select class="filters__select" aria-label="Filtrar por propiedad" [ngModel]="propiedadFilter()" (ngModelChange)="propiedadFilter.set($event); pager.reset()">
+        <option value="todas">Todas las propiedades</option>
+        @for (p of propiedades(); track p.id) {
+          <option [value]="p.id">{{ p.nombre }}</option>
+        }
+      </select>
+      <select class="filters__select" aria-label="Filtrar por prioridad" [ngModel]="prioridadFilter()" (ngModelChange)="prioridadFilter.set($event); pager.reset()">
+        <option value="todas">Todas las prioridades</option>
+        @for (p of prioridades; track p.value) {
+          <option [value]="p.value">{{ p.label }}</option>
+        }
+      </select>
+      <select class="filters__select" aria-label="Filtrar por estado" [ngModel]="vistaFilter()" (ngModelChange)="vistaFilter.set($event); pager.reset()">
+        <option value="ACTIVOS">Abiertos y en proceso</option>
+        <option value="RESUELTO">Resueltos</option>
+        <option value="CANCELADO">Cancelados</option>
+        <option value="TODOS">Todos los estados</option>
+      </select>
+      <button type="button" class="btn btn--indigo" (click)="openCreate()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 1 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.8 2.8-2-2Z" /></svg>
+        Nuevo Ticket
+      </button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <section class="grid" aria-busy="true" aria-label="Cargando tickets">
+      @for (n of [1, 2, 3, 4]; track n) {
+        <div class="skeleton-card"><span class="skeleton skeleton--sm"></span><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--md"></span></div>
+      }
+    </section>
+  } @else if (loadError()) {
+    <div class="state state--error" role="alert">
+      <p>{{ loadError() }}</p>
+      <button type="button" class="btn btn--indigo" (click)="load()">Reintentar</button>
+    </div>
+  } @else if (tickets().length === 0) {
+    <div class="state"><p>No hay tickets de mantenimiento</p></div>
+  } @else if (filtered().length === 0) {
+    <div class="state"><p>Ningún ticket coincide con la búsqueda o los filtros.</p></div>
+  } @else {
+    <section class="table">
+      <table class="tickets-table">
+        <thead>
+          <tr>
+            <th>Prioridad</th>
+            <th>Problema</th>
+            <th>Ubicación</th>
+            <th>Estado</th>
+            <th>Fechas</th>
+            <th class="th-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of pager.items(); track t.id) {
+            <tr>
+              <td data-label="Prioridad">
+                <span [class]="'badge badge--prio-' + t.prioridad.toLowerCase()">{{ prioridadLabel(t.prioridad) }}</span>
+              </td>
+
+              <td data-label="Problema">
+                <div class="problema">
+                  <strong>{{ t.problema }}</strong>
+                  @if (t.detalles) {
+                    <span class="problema__detalles" [title]="t.detalles">{{ t.detalles }}</span>
+                  }
+                </div>
+              </td>
+
+              <td data-label="Ubicación">
+                <div class="lugar">
+                  <strong>{{ t.propiedadNombre }}</strong>
+                  <span>Hab. {{ t.habitacionNumero }}</span>
+                </div>
+              </td>
+
+              <td data-label="Estado">
+                <span [class]="'badge badge--estado-' + t.estado.toLowerCase()">{{ estadoLabel(t.estado) }}</span>
+              </td>
+
+              <td data-label="Fechas">
+                <div class="fechas">
+                  <span>Creado: {{ formatDate(t.createdAt) }}</span>
+                  @if (t.estado === 'RESUELTO' && t.resueltoEn) {
+                    <span>Resuelto: {{ formatDate(t.resueltoEn) }}</span>
+                  }
+                </div>
+              </td>
+
+              <td data-label="Acciones">
+                <div class="row-actions">
+                  @if (t.estado === 'ABIERTO') {
+                    <button type="button" class="quick-btn quick-btn--proceso" [disabled]="updatingIds().has(t.id)" (click)="changeEstado(t, 'EN_PROCESO')">
+                      En proceso
+                    </button>
+                  }
+                  @if (t.estado === 'ABIERTO' || t.estado === 'EN_PROCESO') {
+                    <button type="button" class="quick-btn quick-btn--resuelto" [disabled]="updatingIds().has(t.id)" (click)="changeEstado(t, 'RESUELTO')">
+                      Resolver
+                    </button>
+                    <button type="button" class="quick-btn quick-btn--cancelar" [disabled]="updatingIds().has(t.id)" (click)="changeEstado(t, 'CANCELADO')">
+                      Cancelar
+                    </button>
+                  }
+                  @if (t.estado === 'RESUELTO' || t.estado === 'CANCELADO') {
+                    <button type="button" class="quick-btn" [disabled]="updatingIds().has(t.id)" (click)="changeEstado(t, 'ABIERTO')">
+                      Reabrir
+                    </button>
+                  }
+
+                  <div class="card__menu">
+                    <button
+                      type="button"
+                      class="card__menu-btn"
+                      (click)="toggleMenu(t.id, $event)"
+                      aria-haspopup="menu"
+                      [attr.aria-expanded]="menuOpenId() === t.id"
+                      [attr.aria-label]="'Acciones del ticket ' + t.problema"
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="12" cy="19" r="1.7" /></svg>
+                    </button>
+                    @if (menuOpenId() === t.id) {
+                      <div class="card__menu-list" role="menu" (click)="$event.stopPropagation()">
+                        <button type="button" role="menuitem" (click)="openEdit(t)">Editar</button>
+                        <button type="button" role="menuitem" class="danger" (click)="askDelete(t)">Eliminar</button>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <app-pagination [pager]="pager" />
+  }
+</div>
+
+@if (formOpen()) {
+  <app-ticket-form
+    [ticket]="editing()"
+    [propiedades]="propiedades()"
+    [saving]="saving()"
+    [serverError]="formServerError()"
+    [serverField]="formServerField()"
+    (save)="saveForm($event)"
+    (cancel)="closeForm()"
+  />
+}
+
+@if (deleteTarget(); as target) {
+  <div class="modal-overlay" (click)="onOverlayClick($event)">
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="delTicketTitle" aria-describedby="delTicketDesc">
+      <h2 id="delTicketTitle">Eliminar ticket</h2>
+      <p id="delTicketDesc" class="modal-text">
+        ¿Seguro que deseas eliminar el ticket <strong>{{ target.problema }}</strong>? Esta acción no se puede deshacer.
+      </p>
+
+      @if (deleteError()) {
+        <p class="modal-error" role="alert">{{ deleteError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button #cancelDeleteBtn type="button" class="btn-text" (click)="closeDelete()" [disabled]="deleting()">CANCELAR</button>
+        <button type="button" class="btn btn--danger" (click)="confirmDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Eliminando...' : 'ELIMINAR' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

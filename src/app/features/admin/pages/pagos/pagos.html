@@ -1,0 +1,190 @@
+<div class="page">
+  <section class="summary" aria-label="Resumen de pagos">
+    <div class="summary__card summary__card--ok">
+      <span class="summary__label">Cobrado</span>
+      <span class="summary__value">{{ formatMoney(resumen().cobrado) }}</span>
+    </div>
+    <div class="summary__card summary__card--warn">
+      <span class="summary__label">Por cobrar</span>
+      <span class="summary__value">{{ formatMoney(resumen().porCobrar) }}</span>
+    </div>
+    <div class="summary__card summary__card--bad">
+      <span class="summary__label">Vencido</span>
+      <span class="summary__value">{{ formatMoney(resumen().vencido) }}</span>
+    </div>
+  </section>
+
+  <div class="filters-row">
+    <div class="filters__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+      <input
+        type="search"
+        aria-label="Buscar por inquilino"
+        placeholder="Buscar por inquilino..."
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event); pager.reset()"
+      />
+    </div>
+
+    <div class="filters__right">
+      <select class="filters__select" aria-label="Filtrar por propiedad" [ngModel]="propiedadFilter()" (ngModelChange)="propiedadFilter.set($event); pager.reset()">
+        <option value="todas">Todas las propiedades</option>
+        @for (p of propiedades(); track p.id) {
+          <option [value]="p.id">{{ p.nombre }}</option>
+        }
+      </select>
+      <select class="filters__select" aria-label="Filtrar por mes" [ngModel]="mesFilter()" (ngModelChange)="mesFilter.set($event); pager.reset()">
+        <option value="todos">Todos los meses</option>
+        @for (m of meses(); track m) {
+          <option [value]="m">{{ periodoLabel(m + '-01') }}</option>
+        }
+      </select>
+      <select class="filters__select" aria-label="Filtrar por estado" [ngModel]="estadoFilter()" (ngModelChange)="estadoFilter.set($event); pager.reset()">
+        <option value="TODOS">Todos los estados</option>
+        <option value="PAGADO">Pagados</option>
+        <option value="PENDIENTE">Pendientes</option>
+        <option value="VENCIDO">Vencidos</option>
+      </select>
+      <button type="button" class="btn btn--indigo" (click)="openCreate()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
+        Registrar Pago
+      </button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <section class="grid" aria-busy="true" aria-label="Cargando pagos">
+      @for (n of [1, 2, 3, 4]; track n) {
+        <div class="skeleton-card"><span class="skeleton skeleton--sm"></span><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--md"></span></div>
+      }
+    </section>
+  } @else if (loadError()) {
+    <div class="state state--error" role="alert">
+      <p>{{ loadError() }}</p>
+      <button type="button" class="btn btn--indigo" (click)="load()">Reintentar</button>
+    </div>
+  } @else if (pagos().length === 0) {
+    <div class="state"><p>No hay pagos registrados</p></div>
+  } @else if (filtered().length === 0) {
+    <div class="state"><p>Ningún pago coincide con la búsqueda o los filtros.</p></div>
+  } @else {
+    <section class="table">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Inquilino</th>
+            <th>Mes</th>
+            <th>Monto</th>
+            <th>Fechas</th>
+            <th>Estado</th>
+            <th class="th-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of pager.items(); track p.id) {
+            <tr>
+              <td data-label="Inquilino">
+                <div class="lugar">
+                  <strong>{{ p.inquilinoNombre }}</strong>
+                  <span>{{ p.propiedadNombre }} · Hab. {{ p.habitacionNumero }}</span>
+                </div>
+              </td>
+
+              <td data-label="Mes">{{ periodoLabel(p.periodo) }}</td>
+
+              <td data-label="Monto"><strong class="money">{{ formatMoney(p.monto) }}</strong></td>
+
+              <td data-label="Fechas">
+                <div class="fechas">
+                  <span>Vence: {{ formatDate(p.fechaVencimiento) }}</span>
+                  @if (p.estado === 'PAGADO' && p.fechaPago) {
+                    <span>Pagó: {{ formatDate(p.fechaPago) }}@if (p.metodo) { · {{ metodoLabel(p.metodo) }} }</span>
+                  }
+                </div>
+              </td>
+
+              <td data-label="Estado">
+                @if (p.estado === 'PAGADO') {
+                  <span class="badge badge--pago-pagado">Pagado</span>
+                } @else if (p.vencido) {
+                  <span class="badge badge--pago-vencido">Vencido</span>
+                } @else {
+                  <span class="badge badge--pago-pendiente">Pendiente</span>
+                }
+              </td>
+
+              <td data-label="Acciones">
+                <div class="row-actions">
+                  @if (p.estado === 'PENDIENTE') {
+                    <button type="button" class="quick-btn quick-btn--resuelto" [disabled]="updatingIds().has(p.id)" (click)="cobrar(p)">
+                      Marcar pagado
+                    </button>
+                  } @else {
+                    <button type="button" class="quick-btn" [disabled]="updatingIds().has(p.id)" (click)="revertir(p)">
+                      Revertir
+                    </button>
+                  }
+
+                  <div class="card__menu">
+                    <button
+                      type="button"
+                      class="card__menu-btn"
+                      (click)="toggleMenu(p.id, $event)"
+                      aria-haspopup="menu"
+                      [attr.aria-expanded]="menuOpenId() === p.id"
+                      [attr.aria-label]="'Acciones del pago de ' + p.inquilinoNombre"
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="12" cy="19" r="1.7" /></svg>
+                    </button>
+                    @if (menuOpenId() === p.id) {
+                      <div class="card__menu-list" role="menu" (click)="$event.stopPropagation()">
+                        <button type="button" role="menuitem" (click)="openEdit(p)">Editar</button>
+                        <button type="button" role="menuitem" class="danger" (click)="askDelete(p)">Eliminar</button>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <app-pagination [pager]="pager" />
+  }
+</div>
+
+@if (formOpen()) {
+  <app-pago-form
+    [pago]="editing()"
+    [inquilinos]="inquilinos()"
+    [saving]="saving()"
+    [serverError]="formServerError()"
+    [serverField]="formServerField()"
+    (save)="saveForm($event)"
+    (cancel)="closeForm()"
+  />
+}
+
+@if (deleteTarget(); as target) {
+  <div class="modal-overlay" (click)="onOverlayClick($event)">
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="delPagoTitle" aria-describedby="delPagoDesc">
+      <h2 id="delPagoTitle">Eliminar pago</h2>
+      <p id="delPagoDesc" class="modal-text">
+        ¿Seguro que deseas eliminar el pago de <strong>{{ periodoLabel(target.periodo) }}</strong> de <strong>{{ target.inquilinoNombre }}</strong>? Esta acción no se puede deshacer.
+      </p>
+
+      @if (deleteError()) {
+        <p class="modal-error" role="alert">{{ deleteError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button #cancelDeleteBtn type="button" class="btn-text" (click)="closeDelete()" [disabled]="deleting()">CANCELAR</button>
+        <button type="button" class="btn btn--danger" (click)="confirmDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Eliminando...' : 'ELIMINAR' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

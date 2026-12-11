@@ -1,0 +1,137 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div #dialog class="modal-card" role="dialog" aria-modal="true" aria-labelledby="habFormTitle">
+    <div class="modal-card__header">
+      <h2 id="habFormTitle">{{ habitacion() ? 'Editar Habitación' : 'Crear Nueva Habitación con Fotos' }}</h2>
+      <button type="button" class="modal-card__close" (click)="cancel.emit()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+
+    <form class="modal-form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="habPropiedad">Propiedad *</label>
+        <select
+          #firstField
+          id="habPropiedad"
+          name="habPropiedad"
+          [ngModel]="propiedadId()"
+          (ngModelChange)="propiedadId.set($event)"
+          [attr.aria-invalid]="errors().propiedad || serverErrorFor('propiedad') ? 'true' : null"
+        >
+          <option [ngValue]="null" disabled>{{ propiedades().length ? 'Selecciona una propiedad' : 'No tienes propiedades registradas' }}</option>
+          @for (p of propiedades(); track p.id) {
+            <option [ngValue]="p.id">{{ label(p) }}</option>
+          }
+        </select>
+        @if (errors().propiedad || serverErrorFor('propiedad')) {
+          <small class="field__error" role="alert">{{ errors().propiedad || serverErrorFor('propiedad') }}</small>
+        }
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="habNumero">Número de habitación *</label>
+          <input id="habNumero" name="habNumero" type="text" placeholder="Ej. 101 o A-1" [attr.maxlength]="numeroMax"
+            [ngModel]="numero()" (ngModelChange)="numero.set($event)"
+            [attr.aria-invalid]="errors().numero || serverErrorFor('numero') ? 'true' : null" />
+          @if (errors().numero || serverErrorFor('numero')) {
+            <small class="field__error" role="alert">{{ errors().numero || serverErrorFor('numero') }}</small>
+          }
+        </div>
+        <div class="field">
+          <label for="habTipo">Tipo de habitación *</label>
+          <select id="habTipo" name="habTipo" [ngModel]="tipo()" (ngModelChange)="tipo.set($event)"
+            [attr.aria-invalid]="errors().tipo ? 'true' : null">
+            @for (t of tipos(); track t) { <option [value]="t">{{ t }}</option> }
+          </select>
+          @if (errors().tipo) { <small class="field__error" role="alert">{{ errors().tipo }}</small> }
+        </div>
+      </div>
+
+      <div class="field-row field-row--3">
+        <div class="field">
+          <label for="habPiso">Piso *</label>
+          <input id="habPiso" name="habPiso" type="text" inputmode="numeric"
+            [ngModel]="piso()" (ngModelChange)="piso.set($event)"
+            [attr.aria-invalid]="errors().piso || serverErrorFor('piso') ? 'true' : null" />
+          @if (errors().piso || serverErrorFor('piso')) {
+            <small class="field__error" role="alert">{{ errors().piso || serverErrorFor('piso') }}</small>
+          }
+        </div>
+        <div class="field">
+          <label for="habPrecio">Precio mensual (S/) *</label>
+          <input id="habPrecio" name="habPrecio" type="text" inputmode="decimal" placeholder="450.00"
+            [ngModel]="precio()" (ngModelChange)="precio.set($event)"
+            [attr.aria-invalid]="errors().precio || serverErrorFor('precio') ? 'true' : null" />
+          @if (errors().precio || serverErrorFor('precio')) {
+            <small class="field__error" role="alert">{{ errors().precio || serverErrorFor('precio') }}</small>
+          }
+        </div>
+        <div class="field">
+          <label for="habGarantia">Garantía (S/)</label>
+          <input id="habGarantia" name="habGarantia" type="text" inputmode="decimal" placeholder="Opcional"
+            [ngModel]="garantia()" (ngModelChange)="garantia.set($event)"
+            [attr.aria-invalid]="errors().garantia ? 'true' : null" />
+          @if (errors().garantia) { <small class="field__error" role="alert">{{ errors().garantia }}</small> }
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="habEstado">Estado</label>
+          <select id="habEstado" name="habEstado" [ngModel]="estado()" (ngModelChange)="estado.set($event)">
+            @for (e of estados; track e.value) { <option [value]="e.value">{{ e.label }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label for="habTelefono">Teléfono WhatsApp de contacto</label>
+          <input id="habTelefono" name="habTelefono" type="tel" placeholder="Ej. +51 987 654 321"
+            [ngModel]="telefono()" (ngModelChange)="telefono.set($event)"
+            [attr.aria-invalid]="errors().telefono ? 'true' : null" />
+          @if (errors().telefono) { <small class="field__error" role="alert">{{ errors().telefono }}</small> }
+        </div>
+      </div>
+
+      <app-photo-manager [(fotos)]="fotos" (busy)="uploading.set($event)" />
+
+      <div class="field">
+        <span class="field__title">Servicios y características ({{ servicios().length }}/{{ maxServicios }})</span>
+        <div class="chips" role="group" aria-label="Servicios y características">
+          @for (s of catalogo(); track s) {
+            <button type="button" class="chip" [class.is-on]="isSelected(s)" [attr.aria-pressed]="isSelected(s)" (click)="toggleServicio(s)">
+              {{ s }}
+            </button>
+          }
+        </div>
+        <div class="chip-add">
+          <input type="text" name="habCustomServicio" placeholder="Otro servicio..." aria-label="Agregar otro servicio"
+            [attr.maxlength]="servicioMax" [ngModel]="customServicio()" (ngModelChange)="customServicio.set($event)"
+            (keydown.enter)="$event.preventDefault(); addCustomServicio()" />
+          <button type="button" class="chip-add__btn" (click)="addCustomServicio()">Añadir</button>
+        </div>
+        @if (customServicioError()) { <small class="field__error" role="alert">{{ customServicioError() }}</small> }
+      </div>
+
+      <div class="field">
+        <label for="habDescripcion">Descripción detallada / Normas</label>
+        <textarea id="habDescripcion" name="habDescripcion" rows="4" [attr.maxlength]="descripcionMax"
+          placeholder="Describe la habitación, las normas de convivencia..."
+          [ngModel]="descripcion()" (ngModelChange)="descripcion.set($event)"
+          [attr.aria-invalid]="errors().descripcion ? 'true' : null"></textarea>
+        <small class="field__counter">{{ descripcion().length }}/{{ descripcionMax }}</small>
+        @if (errors().descripcion) { <small class="field__error" role="alert">{{ errors().descripcion }}</small> }
+      </div>
+
+      @if (serverError() && !serverField()) {
+        <p class="modal-error" role="alert">{{ serverError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="cancel.emit()" [disabled]="saving()">CANCELAR</button>
+        <button type="submit" class="btn btn--indigo" [disabled]="saving() || uploading()">
+          {{ saving() ? 'GUARDANDO...' : (uploading() ? 'SUBIENDO FOTOS...' : (habitacion() ? 'GUARDAR CAMBIOS' : 'CREAR HABITACIÓN')) }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

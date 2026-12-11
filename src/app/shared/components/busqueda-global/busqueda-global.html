@@ -1,0 +1,40 @@
+<div class="bg">
+  <div class="bg__field">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+    <input
+      type="search"
+      placeholder="Búsqueda global..."
+      aria-label="Búsqueda global"
+      autocomplete="off"
+      [value]="query()"
+      (input)="onInput($any($event.target).value)"
+      (focus)="onFocus()"
+    />
+  </div>
+
+  @if (open() && query().trim().length > 0) {
+    <div class="bg__panel" role="region" aria-label="Resultados de la búsqueda">
+      @if (!listo()) {
+        <p class="bg__msg">Escribe al menos {{ minCaracteres }} letras.</p>
+      } @else if (loading()) {
+        <p class="bg__msg">Buscando...</p>
+      } @else if (error()) {
+        <p class="bg__msg bg__msg--error">No se pudo cargar la información. Intenta de nuevo.</p>
+      } @else if (grupos().length === 0) {
+        <p class="bg__msg">Sin resultados para "{{ query().trim() }}".</p>
+      } @else {
+        @for (g of grupos(); track g.nombre) {
+          <div class="bg__group">
+            <span class="bg__group-title">{{ g.nombre }}</span>
+            @for (r of g.items; track $index) {
+              <button type="button" class="bg__item" (click)="ir(r)">
+                <strong>{{ r.titulo }}</strong>
+                <span>{{ r.detalle }}</span>
+              </button>
+            }
+          </div>
+        }
+      }
+    </div>
+  }
+</div>

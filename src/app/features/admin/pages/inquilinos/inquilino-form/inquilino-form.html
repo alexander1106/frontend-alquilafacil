@@ -1,0 +1,238 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div #dialog class="modal-card" role="dialog" aria-modal="true" aria-labelledby="inqFormTitle">
+    <div class="modal-card__header">
+      <h2 id="inqFormTitle">{{ inquilino() ? 'Editar Inquilino' : 'Registrar Nuevo Inquilino' }}</h2>
+      <button type="button" class="modal-card__close" (click)="cancel.emit()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+
+    <form class="modal-form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="inqNombre">Nombre completo *</label>
+        <input #firstField id="inqNombre" name="inqNombre" type="text" autocomplete="off" placeholder="Ej. Luis Torres Vela"
+          [attr.maxlength]="nombreMax" [ngModel]="nombre()" (ngModelChange)="nombre.set($event)"
+          [attr.aria-invalid]="errors().nombre ? 'true' : null" />
+        @if (errors().nombre) { <small class="field__error" role="alert">{{ errors().nombre }}</small> }
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="inqDni">DNI o Carné de Extranjería *</label>
+          <input id="inqDni" name="inqDni" type="text" autocomplete="off" maxlength="12" placeholder="DNI (8 dígitos) o C.E."
+            [value]="dni()" (input)="onDniInput($event)"
+            [attr.aria-invalid]="errors().dni || serverErrorFor('dni') ? 'true' : null" />
+          @if (errors().dni || serverErrorFor('dni')) {
+            <small class="field__error" role="alert">{{ errors().dni || serverErrorFor('dni') }}</small>
+          }
+        </div>
+        <div class="field">
+          <label for="inqTelefono">Teléfono *</label>
+          <input id="inqTelefono" name="inqTelefono" type="tel" placeholder="Ej. 987 654 321"
+            [ngModel]="telefono()" (ngModelChange)="telefono.set($event)"
+            [attr.aria-invalid]="errors().telefono || serverErrorFor('telefono') ? 'true' : null" />
+          @if (errors().telefono || serverErrorFor('telefono')) {
+            <small class="field__error" role="alert">{{ errors().telefono || serverErrorFor('telefono') }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inqEmail">Email (opcional)</label>
+        <input id="inqEmail" name="inqEmail" type="email" autocomplete="off" placeholder="correo@ejemplo.com"
+          [ngModel]="email()" (ngModelChange)="email.set($event)"
+          [attr.aria-invalid]="errors().email || serverErrorFor('email') ? 'true' : null" />
+        @if (errors().email || serverErrorFor('email')) {
+          <small class="field__error" role="alert">{{ errors().email || serverErrorFor('email') }}</small>
+        }
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="inqPropiedad">Propiedad *</label>
+          <select id="inqPropiedad" name="inqPropiedad" [disabled]="locked()"
+            [ngModel]="propiedadId()" (ngModelChange)="onPropiedadChange($event)"
+            [attr.aria-invalid]="errors().propiedad ? 'true' : null">
+            <option [ngValue]="null" disabled>{{ propiedades().length ? 'Selecciona una propiedad' : 'No tienes propiedades' }}</option>
+            @for (p of propiedades(); track p.id) {
+              <option [ngValue]="p.id">{{ propiedadLabel(p) }}</option>
+            }
+          </select>
+          @if (errors().propiedad) { <small class="field__error" role="alert">{{ errors().propiedad }}</small> }
+        </div>
+
+        <div class="field">
+          <label for="inqHabitacion">Habitación *</label>
+          @if (locked()) {
+            <select id="inqHabitacion" name="inqHabitacion" disabled>
+              <option>Hab. {{ inquilino()!.habitacionNumero }}</option>
+            </select>
+            <small class="field__hint">Un inquilino retirado no puede cambiar de habitación.</small>
+          } @else {
+            <select id="inqHabitacion" name="inqHabitacion" [disabled]="loadingHabitaciones()"
+              [ngModel]="habitacionId()" (ngModelChange)="onHabitacionChange($event)"
+              [attr.aria-invalid]="errors().habitacion || serverErrorFor('habitacion') ? 'true' : null">
+              <option [ngValue]="null" disabled>
+                {{ loadingHabitaciones() ? 'Cargando habitaciones...' : (habitacionOptions().length ? 'Selecciona una habitación' : 'Sin habitaciones disponibles') }}
+              </option>
+              @for (h of habitacionOptions(); track h.id) {
+                <option [ngValue]="h.id">{{ habitacionLabel(h) }}</option>
+              }
+            </select>
+            @if (habitacionesError()) {
+              <small class="field__error" role="alert">{{ habitacionesError() }}</small>
+            } @else if (!loadingHabitaciones() && propiedadId() && habitacionOptions().length === 0) {
+              <small class="field__hint">Esta propiedad no tiene habitaciones disponibles o reservadas.</small>
+            }
+            @if (errors().habitacion || serverErrorFor('habitacion')) {
+              <small class="field__error" role="alert">{{ errors().habitacion || serverErrorFor('habitacion') }}</small>
+            }
+          }
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="inqFecha">Fecha de ingreso *</label>
+          <input id="inqFecha" name="inqFecha" type="date"
+            [ngModel]="fechaIngreso()" (ngModelChange)="fechaIngreso.set($event)"
+            [attr.aria-invalid]="errors().fecha || serverErrorFor('fecha') ? 'true' : null" />
+          @if (errors().fecha || serverErrorFor('fecha')) {
+            <small class="field__error" role="alert">{{ errors().fecha || serverErrorFor('fecha') }}</small>
+          }
+        </div>
+        <div class="field">
+          <label for="inqDia">Día de pago (1-31) *</label>
+          <input id="inqDia" name="inqDia" type="text" inputmode="numeric" maxlength="2" placeholder="Ej. 15"
+            [ngModel]="diaPago()" (ngModelChange)="diaPago.set($event)"
+            [attr.aria-invalid]="errors().dia || serverErrorFor('dia') ? 'true' : null" />
+          @if (errors().dia || serverErrorFor('dia')) {
+            <small class="field__error" role="alert">{{ errors().dia || serverErrorFor('dia') }}</small>
+          }
+        </div>
+      </div>
+
+      @if (contratoDisponible()) {
+        <section class="contrato" aria-labelledby="contratoTitle">
+          <div class="contrato__toggle">
+            <div class="contrato__toggle-text">
+              <span id="contratoTitle" class="contrato__title">
+                Generar Contrato de Arrendamiento
+                <span class="contrato__badge">Recomendado</span>
+              </span>
+              <span class="contrato__desc">Crea el contrato junto con el inquilino, en un solo paso.</span>
+            </div>
+            <button type="button" role="switch" class="switch" [class.switch--on]="generarContrato()"
+              [attr.aria-checked]="generarContrato()" aria-labelledby="contratoTitle"
+              (click)="generarContrato.set(!generarContrato())">
+              <span class="switch__knob"></span>
+            </button>
+          </div>
+
+          @if (generarContrato()) {
+            <div class="contrato__body">
+              <div class="field">
+                <span class="label" id="plazoLabel">Plazo *</span>
+                <div class="plazos" role="radiogroup" aria-labelledby="plazoLabel">
+                  @for (p of plazos; track p.value) {
+                    <button type="button" role="radio" class="plazo" [class.plazo--active]="plazo() === p.value"
+                      [attr.aria-checked]="plazo() === p.value" (click)="plazo.set(p.value)">
+                      {{ p.label }}
+                      @if (p.value === 'SEIS_MESES') { <small>Estándar</small> }
+                    </button>
+                  }
+                </div>
+                @if (errors().plazo) { <small class="field__error" role="alert">{{ errors().plazo }}</small> }
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="ctoInicio">Fecha de inicio del contrato *</label>
+                  <input id="ctoInicio" name="ctoInicio" type="date"
+                    [ngModel]="fechaInicio()" (ngModelChange)="fechaInicio.set($event)"
+                    [attr.aria-invalid]="errors().fechaInicio ? 'true' : null" />
+                  @if (errors().fechaInicio) { <small class="field__error" role="alert">{{ errors().fechaInicio }}</small> }
+                </div>
+                <div class="field">
+                  <label for="ctoFin">Fecha de término del contrato{{ esPersonalizado() ? ' *' : '' }}</label>
+                  @if (esPersonalizado()) {
+                    <input id="ctoFin" name="ctoFin" type="date"
+                      [ngModel]="fechaFinPersonalizada()" (ngModelChange)="fechaFinPersonalizada.set($event)"
+                      [attr.aria-invalid]="errors().fechaFin ? 'true' : null" />
+                    @if (errors().fechaFin) { <small class="field__error" role="alert">{{ errors().fechaFin }}</small> }
+                  } @else {
+                    <input id="ctoFin" name="ctoFinCalculada" type="date" readonly tabindex="-1"
+                      [value]="fechaFinCalculada()" aria-describedby="ctoFinHint" />
+                    <small id="ctoFinHint" class="field__hint">Se calcula automáticamente según el plazo.</small>
+                  }
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="ctoRenta">Merced conductiva / Renta mensual (S/) *</label>
+                  <input id="ctoRenta" name="ctoRenta" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. 450"
+                    [value]="rentaMensual()" (input)="onRentaInput($event)"
+                    [attr.aria-invalid]="errors().renta ? 'true' : null" />
+                  @if (errors().renta) { <small class="field__error" role="alert">{{ errors().renta }}</small> }
+                </div>
+                <div class="field">
+                  <label for="ctoDeposito">Depósito en garantía (S/)</label>
+                  <input id="ctoDeposito" name="ctoDeposito" type="text" inputmode="decimal" autocomplete="off" placeholder="0 si no aplica"
+                    [value]="depositoGarantia()" (input)="onDepositoInput($event)"
+                    [attr.aria-invalid]="errors().deposito ? 'true' : null" />
+                  @if (errors().deposito) { <small class="field__error" role="alert">{{ errors().deposito }}</small> }
+                </div>
+              </div>
+
+              <fieldset class="clausulas">
+                <legend>Cláusulas del contrato</legend>
+                <label class="check">
+                  <input type="checkbox" name="ctoAllanamiento" [ngModel]="clausulaAllanamientoFuturo()" (ngModelChange)="clausulaAllanamientoFuturo.set($event)" />
+                  <span>Cláusula de Allanamiento a Futuro <small>(Ley N° 30933 / Art. 594 CPC)</small></span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="ctoServicios" [ngModel]="clausulaServiciosBasicos()" (ngModelChange)="clausulaServiciosBasicos.set($event)" />
+                  <span>Servicios Básicos Incluidos <small>(Luz, Agua Potable e Internet WiFi)</small></span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="ctoSubarriendo" [ngModel]="clausulaProhibicionSubarriendo()" (ngModelChange)="clausulaProhibicionSubarriendo.set($event)" />
+                  <span>Prohibición Expresa de Subarrendamiento</span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="ctoConvivencia" [ngModel]="clausulaNormasConvivencia()" (ngModelChange)="clausulaNormasConvivencia.set($event)" />
+                  <span>Normas de Convivencia y Silencio Nocturno <small>(10:00 PM)</small></span>
+                </label>
+              </fieldset>
+
+              <div class="field">
+                <label for="ctoCondiciones">Condiciones adicionales o notas (opcional)</label>
+                <textarea id="ctoCondiciones" name="ctoCondiciones" rows="3" [attr.maxlength]="condicionesMax"
+                  placeholder="Ej. Se entrega con cama y ropero."
+                  [ngModel]="condicionesAdicionales()" (ngModelChange)="condicionesAdicionales.set($event)"
+                  [attr.aria-invalid]="errors().condiciones ? 'true' : null"></textarea>
+                <small class="field__hint field__hint--right">{{ condicionesAdicionales().length }}/{{ condicionesMax }}</small>
+                @if (errors().condiciones) { <small class="field__error" role="alert">{{ errors().condiciones }}</small> }
+              </div>
+
+              @if (serverErrorFor('contrato')) {
+                <p class="modal-error" role="alert">{{ serverErrorFor('contrato') }}</p>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      @if (serverError() && !serverField()) {
+        <p class="modal-error" role="alert">{{ serverError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="cancel.emit()" [disabled]="saving()">CANCELAR</button>
+        <button type="submit" class="btn btn--indigo" [disabled]="saving()">
+          {{ saving() ? 'GUARDANDO...' : (inquilino() ? 'GUARDAR CAMBIOS' : (generarContrato() ? 'GUARDAR INQUILINO Y GENERAR CONTRATO OFICIAL' : 'GUARDAR INQUILINO')) }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

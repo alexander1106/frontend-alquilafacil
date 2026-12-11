@@ -1,0 +1,28 @@
+<div class="ad-layout">
+  <div class="ad-layout__sidebar" [class.is-open]="menuOpen()">
+    <app-toolbar-admin [active]="active()" [ownerName]="ownerName" [ownerPlan]="ownerPlan" (navigate)="onNavigate($event)" (logout)="onLogout()"></app-toolbar-admin>
+  </div>
+  <div class="ad-layout__backdrop" [class.is-visible]="menuOpen()" (click)="closeMenu()" aria-hidden="true"></div>
+
+  <div class="ad-layout__main">
+    <app-header-admin
+      [title]="title"
+      [menuOpen]="menuOpen()"
+      [ownerName]="ownerName"
+      [ownerPlan]="ownerPlan"
+      [notifications]="notificaciones.items()"
+      [notificationsLoading]="notificaciones.loading()"
+      (menuToggle)="toggleMenu()"
+      (notificationsOpened)="notificaciones.refresh(true)"
+      (notificationSelected)="onNotificationSelected($event)"
+      (markAllRead)="notificaciones.marcarTodasLeidas()"
+      (navigate)="onHeaderNavigate($event)"
+      (logout)="onLogout()"
+    ></app-header-admin>
+    <div class="ad-layout__content">
+      <div class="page-container">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>

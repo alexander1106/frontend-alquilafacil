@@ -1,0 +1,219 @@
+<div class="page">
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-card__head">
+        <span>RECAUDADO</span>
+        <span class="stat-card__icon stat-card__icon--green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+        </span>
+      </div>
+      <strong class="stat-card__value--green">{{ formatMoney(stats().recaudado) }}</strong>
+      <span class="stat-card__hint">Suscripciones abonadas a AlquilaFácil</span>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__head">
+        <span>PENDIENTE POR COBRAR</span>
+        <span class="stat-card__icon stat-card__icon--orange">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+        </span>
+      </div>
+      <strong class="stat-card__value--orange">{{ formatMoney(stats().pendiente) }}</strong>
+      <span class="stat-card__hint">Cobros dentro de su plazo</span>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__head">
+        <span>PROPIETARIOS MOROSOS</span>
+        <span class="stat-card__icon stat-card__icon--red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 8v5" /><path d="M12 16h.01" /></svg>
+        </span>
+      </div>
+      <strong class="stat-card__value--red">{{ stats().morosos }}</strong>
+      <span class="stat-card__hint stat-card__hint--red">Con suscripción vencida</span>
+    </div>
+  </section>
+
+  <section class="toolbar-row">
+    <div class="filters__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+      <input type="text" aria-label="Buscar por propietario" placeholder="Buscar por propietario..." [ngModel]="search()" (ngModelChange)="search.set($event); pager.reset()" />
+    </div>
+
+    <select class="filters__select" aria-label="Filtrar por mes" [ngModel]="mesFilter()" (ngModelChange)="mesFilter.set($event); pager.reset()">
+      <option value="todos">Todos los meses</option>
+      @for (m of meses(); track m) {
+        <option [value]="m">{{ periodoLabel(m + '-01') }}</option>
+      }
+    </select>
+
+    <select class="filters__select" aria-label="Filtrar por estado" [ngModel]="estadoFilter()" (ngModelChange)="estadoFilter.set($event); pager.reset()">
+      <option value="TODOS">Todos los estados</option>
+      <option value="PAGADO">Pagados</option>
+      <option value="PENDIENTE">Pendientes</option>
+      <option value="VENCIDO">Vencidos</option>
+    </select>
+
+    <button type="button" class="btn btn--indigo" (click)="openCreate()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+      Registrar Cobro de Suscripción
+    </button>
+  </section>
+
+  @if (loading()) {
+    <div class="table__empty" aria-busy="true">Cargando cobros...</div>
+  } @else if (loadError()) {
+    <div class="table__empty table__empty--error" role="alert">
+      {{ loadError() }}
+      <button type="button" class="btn btn--indigo" (click)="load()">Reintentar</button>
+    </div>
+  } @else {
+    <section class="table">
+      <div class="table__head">
+        <span>PROPIETARIO / CLIENTE</span>
+        <span>MES CUBIERTO</span>
+        <span>MONTO &amp; MÉTODO</span>
+        <span>ESTADO</span>
+        <span>FECHAS / ACCIONES</span>
+      </div>
+
+      @for (p of pager.items(); track p.id) {
+        <div class="table__row">
+          <div class="cell">
+            <strong>{{ p.propietarioNombre }}</strong>
+            @if (p.planNombre) { <span class="method">{{ p.planNombre }}</span> }
+          </div>
+          <div class="cell">{{ periodoLabel(p.periodo) }}</div>
+          <div class="cell">
+            <strong>{{ formatMoney(p.monto) }}</strong>
+            @if (p.metodo) { <span class="method">{{ metodoLabel(p.metodo) }}</span> }
+          </div>
+          <div class="cell">
+            @if (p.estado === 'PAGADO') {
+              <span class="status-badge status-badge--pagado">PAGADO</span>
+            } @else if (p.vencido) {
+              <span class="status-badge status-badge--vencido">VENCIDO</span>
+            } @else {
+              <span class="status-badge status-badge--pendiente">PENDIENTE</span>
+            }
+          </div>
+          <div class="cell cell--note">
+            <span>
+              Vence: {{ formatDate(p.fechaVencimiento) }}
+              @if (p.fechaPago) { · Pagó: {{ formatDate(p.fechaPago) }} }
+              @if (p.notas) { <br />{{ p.notas }} }
+            </span>
+            <span class="row-actions">
+              @if (p.estado === 'PENDIENTE') {
+                <button type="button" class="mini-btn mini-btn--ok" [disabled]="updatingIds().has(p.id)" (click)="marcarPagado(p)">Marcar pagado</button>
+              } @else {
+                <button type="button" class="mini-btn" [disabled]="updatingIds().has(p.id)" (click)="revertir(p)">Revertir</button>
+              }
+              <button type="button" class="mini-btn" (click)="openEdit(p)">Editar</button>
+              <button type="button" class="mini-btn mini-btn--danger" (click)="askDelete(p)">Eliminar</button>
+            </span>
+          </div>
+        </div>
+      }
+
+      @if (filtered().length === 0) {
+        <div class="table__empty">
+          {{ pagos().length === 0 ? 'Aún no registras cobros de suscripción.' : 'No se encontraron pagos para el filtro seleccionado.' }}
+        </div>
+      }
+    </section>
+
+    <app-pagination [pager]="pager" />
+  }
+</div>
+
+<!-- ============ MODAL: Registrar / editar cobro ============ -->
+@if (modalOpen()) {
+  <div class="modal-overlay" (click)="onOverlayClick($event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="newPaymentTitle">
+      <div class="modal-card__header">
+        <h2 id="newPaymentTitle">{{ editing() ? 'Editar Cobro de Suscripción' : 'Registrar Cobro de Suscripción' }}</h2>
+        <button class="modal-card__close" type="button" (click)="closeModal()" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+        </button>
+      </div>
+
+      <form class="modal-form" (ngSubmit)="submit()" novalidate>
+        <div class="modal-field">
+          <label for="payOwner">Propietario</label>
+          <select id="payOwner" name="payOwner" [ngModel]="formPropietario()" (ngModelChange)="formPropietario.set($event)" [attr.aria-invalid]="formErrors().propietario ? 'true' : null">
+            <option [ngValue]="null" disabled>Selecciona un propietario</option>
+            @for (o of propietariosActivos(); track o.id) {
+              <option [ngValue]="o.id">{{ o.nombre }} · {{ o.planNombre }}</option>
+            }
+          </select>
+          @if (formErrors().propietario) { <small class="field-error" role="alert">{{ formErrors().propietario }}</small> }
+        </div>
+
+        <div class="modal-field-row">
+          <div class="modal-field">
+            <label for="payMonth">Mes Cubierto</label>
+            <input id="payMonth" type="month" name="payMonth" [ngModel]="formMes()" (ngModelChange)="formMes.set($event)" [attr.aria-invalid]="formErrors().mes ? 'true' : null" />
+            @if (formErrors().mes) { <small class="field-error" role="alert">{{ formErrors().mes }}</small> }
+          </div>
+          <div class="modal-field">
+            <label for="payAmount">Monto (S/)</label>
+            <input id="payAmount" type="number" min="0" step="0.01" name="payAmount" placeholder="Vacío = precio del plan" [ngModel]="formMonto()" (ngModelChange)="formMonto.set($event)" [attr.aria-invalid]="formErrors().monto ? 'true' : null" />
+            @if (formErrors().monto) { <small class="field-error" role="alert">{{ formErrors().monto }}</small> }
+          </div>
+        </div>
+
+        <div class="modal-field-row">
+          <div class="modal-field">
+            <label for="payMethod">Método de Pago</label>
+            <select id="payMethod" name="payMethod" [disabled]="formEstado() !== 'PAGADO'" [ngModel]="formMetodo()" (ngModelChange)="formMetodo.set($event)">
+              @for (m of metodos; track m.value) { <option [value]="m.value">{{ m.label }}</option> }
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="payStatus">Estado</label>
+            <select id="payStatus" name="payStatus" [ngModel]="formEstado()" (ngModelChange)="formEstado.set($event)">
+              <option value="PAGADO">Pagado</option>
+              <option value="PENDIENTE">Pendiente</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <label for="payNote">Comprobante / Notas</label>
+          <input id="payNote" type="text" name="payNote" maxlength="300" placeholder="Ej. Abonado por Yape, comprobante #123" [ngModel]="formNota()" (ngModelChange)="formNota.set($event)" />
+        </div>
+
+        @if (serverError()) {
+          <p class="modal-error" role="alert">{{ serverError() }}</p>
+        }
+
+        <div class="modal-footer">
+          <button type="button" class="btn-text" (click)="closeModal()" [disabled]="saving()">CANCELAR</button>
+          <button type="submit" class="btn btn--indigo btn--full" [disabled]="saving()">{{ saving() ? 'GUARDANDO...' : 'GUARDAR COBRO' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- ============ MODAL: Eliminar cobro ============ -->
+@if (deleteTarget(); as target) {
+  <div class="modal-overlay" (click)="closeDelete()">
+    <div class="modal-card modal-card--small" role="alertdialog" aria-modal="true" aria-labelledby="delPayTitle" (click)="$event.stopPropagation()">
+      <h2 id="delPayTitle">Eliminar cobro</h2>
+      <p class="modal-text">
+        ¿Seguro que deseas eliminar el cobro de <strong>{{ periodoLabel(target.periodo) }}</strong> de <strong>{{ target.propietarioNombre }}</strong>? Esta acción no se puede deshacer.
+      </p>
+
+      @if (deleteError()) {
+        <p class="modal-error" role="alert">{{ deleteError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="closeDelete()" [disabled]="deleting()">CANCELAR</button>
+        <button type="button" class="btn btn--danger" (click)="confirmDelete()" [disabled]="deleting()">{{ deleting() ? 'Eliminando...' : 'ELIMINAR' }}</button>
+      </div>
+    </div>
+  </div>
+}

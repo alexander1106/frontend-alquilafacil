@@ -1,0 +1,213 @@
+<div class="page">
+
+  <div class="page__title">
+    <h2>Directorio de Propietarios Clientes</h2>
+    <p>Gestión de cuentas, accesos, planes y credenciales de todo el SaaS</p>
+  </div>
+
+  <p class="error-banner" *ngIf="errorMessage()">{{ errorMessage() }}</p>
+
+  <ng-container *ngIf="!loading(); else loadingTpl">
+    <section class="filters">
+      <div class="filters__search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+        <input type="text" placeholder="Buscar nombre, teléfono o email..." [ngModel]="search()" (ngModelChange)="search.set($event); pager.reset()" />
+      </div>
+
+      <select class="filters__select" [ngModel]="cityFilter()" (ngModelChange)="cityFilter.set($event); pager.reset()">
+        <option value="Todas">Ciudad: Todas</option>
+        <option *ngFor="let c of cityNames()" [value]="c">{{ c }}</option>
+      </select>
+
+      <select class="filters__select" [ngModel]="planFilter()" (ngModelChange)="planFilter.set($event); pager.reset()">
+        <option value="Todos">Todos los Planes</option>
+        <option *ngFor="let p of planNames()" [value]="p">{{ p }}</option>
+      </select>
+
+      <select class="filters__select" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); pager.reset()">
+        <option value="Todos">Todos los Estados</option>
+        <option value="activo">Activos</option>
+        <option value="inactivo">Suspendidos</option>
+      </select>
+    </section>
+
+    <section class="table">
+      <div class="table__scroll">
+        <table class="owners-table">
+          <thead>
+            <tr>
+              <th>Propietario</th>
+              <th>Acceso</th>
+              <th>Plan</th>
+              <th>Límites</th>
+              <th>Estado</th>
+              <th class="th-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let owner of pager.items()">
+              <td>
+                <div class="owner">
+                  <span class="avatar">{{ owner.nombre.charAt(0) }}</span>
+                  <div class="owner__info">
+                    <strong [title]="owner.nombre">{{ owner.nombre }}</strong>
+                    <span class="owner__sub">📍 {{ owner.ciudadNombre }} · {{ owner.telefono }}</span>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <div class="stack">
+                  <strong>{{ owner.usuario }}</strong>
+                  <span class="muted" [title]="owner.email">{{ owner.email }}</span>
+                </div>
+              </td>
+
+              <td>
+                <div class="stack">
+                  <span class="plan-badge">{{ owner.planNombre }}</span>
+                  <span class="muted">Registro: {{ owner.fechaRegistro | slice:0:10 }}</span>
+                </div>
+              </td>
+
+              <td>
+                <div class="stack">
+                  <span class="limit-line"><b>{{ planPropiedades(owner) }}</b> propiedades</span>
+                  <span class="limit-line"><b>{{ planCuartos(owner) }}</b> cuartos</span>
+                </div>
+              </td>
+
+              <td>
+                <span class="status-tag" [class.status-tag--warn]="owner.estadoCuenta === 'inactivo' || owner.estadoPagoPlan === 'VENCIDO'">
+                  {{ owner.estadoCuenta === 'activo' && owner.estadoPagoPlan !== 'VENCIDO' ? '✓' : '⚠' }} {{ statusLabel(owner) }}
+                </span>
+              </td>
+
+              <td>
+                <div class="row-actions">
+                  <button type="button" class="icon-action icon-action--whatsapp" (click)="sendWhatsApp(owner)" title="Escribir por WhatsApp" aria-label="Escribir por WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" /></svg>
+                  </button>
+                  <button type="button" class="icon-action" (click)="openEditModal(owner)" title="Editar" aria-label="Editar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
+                  </button>
+                  <button type="button" class="icon-action icon-action--danger" (click)="deleteOwner(owner)" title="Eliminar" aria-label="Eliminar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table__empty" *ngIf="filteredOwners().length === 0">
+        No se encontraron propietarios con los filtros seleccionados.
+      </div>
+    </section>
+
+    <app-pagination [pager]="pager" />
+  </ng-container>
+
+  <ng-template #loadingTpl>
+    <div class="loading-state">Cargando propietarios...</div>
+  </ng-template>
+</div>
+
+<!-- ============ MODAL: Crear / Editar Propietario ============ -->
+<div class="modal-overlay" *ngIf="modalOpen()" (click)="onOverlayClick($event)">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="newOwnerTitle">
+    <div class="modal-card__header">
+      <h2 id="newOwnerTitle">{{ editingId() ? 'Editar Propietario' : 'Registrar Nuevo Propietario' }}</h2>
+      <button class="modal-card__close" type="button" (click)="closeModal()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+
+
+
+    <form class="modal-form" (ngSubmit)="submitForm()">
+      <div class="modal-field">
+        <label for="ownerName">Nombre Completo del Propietario</label>
+        <input id="ownerName" type="text" placeholder="Ej. Manuel Panduro" [ngModel]="formName()" (ngModelChange)="formName.set($event)" name="ownerName" />
+      </div>
+
+      <div class="modal-field-row">
+        <div class="modal-field">
+          <label for="ownerUsuario">Usuario de Ingreso</label>
+          <input id="ownerUsuario" type="text" placeholder="Ej. mpanduro" [ngModel]="formUsuario()" (ngModelChange)="formUsuario.set($event)" name="ownerUsuario" />
+        </div>
+        <div class="modal-field">
+          <label for="ownerPhone">Teléfono / WhatsApp</label>
+          <input id="ownerPhone" type="tel" inputmode="numeric" maxlength="9" autocomplete="tel-national" placeholder="Ej. 987654321" [value]="formPhone()" (input)="onPhoneInput($event)" (blur)="phoneTouched.set(true)" [attr.aria-invalid]="phoneError() ? 'true' : null" aria-describedby="ownerPhoneError" name="ownerPhone" />
+          <small id="ownerPhoneError" class="field-hint field-hint--error" *ngIf="phoneError()" role="alert">{{ phoneError() }}</small>
+        </div>
+      </div>
+
+      <div class="modal-field">
+        <label for="ownerEmail">Correo Electrónico</label>
+        <input id="ownerEmail" type="email" placeholder="manuel@gmail.com" [ngModel]="formEmail()" (ngModelChange)="formEmail.set($event)" name="ownerEmail" />
+      </div>
+
+      <div class="modal-field">
+        <label for="ownerPassword">{{ editingId() ? 'Nueva Contraseña (opcional)' : 'Contraseña Inicial Asignada' }}</label>
+        <div class="password-row">
+          <input id="ownerPassword" type="text" class="modal-field--generated modal-field--indigo" [placeholder]="editingId() ? 'Dejar vacío para no cambiarla' : ''" [ngModel]="formPassword()" (ngModelChange)="formPassword.set($event)" name="ownerPassword" autocomplete="off" />
+          <button type="button" class="btn-generate" (click)="regeneratePassword()" title="Generar una contraseña aleatoria segura">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" /></svg>
+            Generar
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-field-row modal-field-row--plan">
+        <div class="modal-field">
+          <label for="ownerCity">Ciudad Principal</label>
+          <select id="ownerCity" [ngModel]="formCityId()" (ngModelChange)="formCityId.set($event)" name="ownerCity">
+            <option [ngValue]="null" disabled>{{ ciudades().length ? 'Selecciona una ciudad' : 'Sin ciudades disponibles' }}</option>
+            <option *ngFor="let c of ciudades()" [ngValue]="c.id">{{ c.nombre }}{{ c.activo ? '' : ' (inactiva)' }}</option>
+          </select>
+          <small class="field-hint field-hint--error" *ngIf="ciudadesError() || !ciudades().length">
+            {{ ciudadesError() || 'No hay ciudades registradas. Créalas en el módulo Ciudades.' }}
+            <button type="button" class="link-retry" (click)="loadCatalogs()">Reintentar</button>
+          </small>
+        </div>
+        <div class="modal-field">
+          <label for="ownerPlan">Plan de Suscripción</label>
+          <select id="ownerPlan" [ngModel]="formPlanId()" (ngModelChange)="formPlanId.set($event)" name="ownerPlan">
+            <option [ngValue]="null" disabled>{{ activePlanes().length ? 'Selecciona un plan' : 'Sin planes disponibles' }}</option>
+            <option *ngFor="let p of activePlanes()" [ngValue]="p.id">{{ planOptionLabel(p) }}</option>
+          </select>
+          <small class="field-hint field-hint--error" *ngIf="planesError() || !activePlanes().length">
+            {{ planesError() || 'No hay planes activos. Créalos en Planes y Suscripciones.' }}
+            <button type="button" class="link-retry" (click)="loadCatalogs()">Reintentar</button>
+          </small>
+        </div>
+      </div>
+
+      <p class="modal-error" *ngIf="formError()">{{ formError() }}</p>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="closeModal()">CANCELAR</button>
+        <button type="submit" class="btn btn--indigo btn--full" [disabled]="saving()">
+          {{ saving() ? 'Guardando...' : (editingId() ? 'GUARDAR CAMBIOS' : 'CREAR & GUARDAR ACCESO') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+@if (credenciales(); as c) {
+  <div class="modal-overlay">
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="credTitulo">
+      <h2 id="credTitulo">Credenciales de {{ c.nombre }}</h2>
+      <p>Guárdalas o envíalas ahora: <strong>no se volverán a mostrar</strong>.</p>
+      <p>Usuario: <strong>{{ c.usuario }}</strong><br />Contraseña: <strong>{{ c.password }}</strong></p>
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="cerrarCredenciales()">CERRAR</button>
+        <button type="button" class="btn-text" (click)="copiarCredenciales()">COPIAR</button>
+        <button type="button" class="btn btn--indigo" (click)="enviarCredenciales()">ENVIAR POR WHATSAPP</button>
+      </div>
+    </div>
+  </div>
+}

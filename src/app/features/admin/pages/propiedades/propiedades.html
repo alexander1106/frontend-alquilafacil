@@ -1,0 +1,224 @@
+<div class="page">
+  @if (isSuperAdmin) {
+    <div class="page__title">
+      <h2>Propiedades</h2>
+      <p>Todas las propiedades registradas en la plataforma</p>
+    </div>
+  }
+
+  <div class="filters-row">
+    <div class="filters__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+      <input
+        type="search"
+        aria-label="Buscar propiedad"
+        placeholder="Buscar propiedad..."
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event); pager.reset()"
+      />
+    </div>
+
+    <div class="filters__city">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+      <select aria-label="Filtrar por ciudad" [ngModel]="cityFilter()" (ngModelChange)="cityFilter.set($event); pager.reset()">
+        <option value="todas">Todas</option>
+        @for (c of ciudades(); track c.id) {
+          <option [value]="c.id">{{ c.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    @if (counterLabel(); as counter) {
+      <div class="quota">
+        <span class="quota__chip" [class.quota__chip--full]="limitReached()">{{ counter }}</span>
+        @if (cuartosLabel(); as cuartos) {
+          <span class="quota__chip quota__chip--rooms">Cuartos permitidos: {{ cuartos }}</span>
+        }
+      </div>
+    }
+
+    <button
+      type="button"
+      class="btn btn--indigo"
+      (click)="openCreateModal()"
+      [disabled]="limitReached()"
+      [attr.aria-describedby]="limitReached() ? 'limitMessage' : null"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+      Nueva Propiedad
+    </button>
+  </div>
+
+  @if (limitMessage(); as message) {
+    <p id="limitMessage" class="quota__alert" role="status">{{ message }}</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-banner" role="alert">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <section class="grid" aria-busy="true" aria-label="Cargando propiedades">
+      @for (n of [1, 2, 3, 4]; track n) {
+        <div class="skeleton-card">
+          <span class="skeleton skeleton--lg"></span>
+          <span class="skeleton skeleton--md"></span>
+          <span class="skeleton skeleton--tiles"></span>
+        </div>
+      }
+    </section>
+  } @else if (propiedades().length === 0) {
+    <div class="state">
+      <p>Aún no tienes propiedades registradas. Crea la primera con el botón "Nueva Propiedad".</p>
+    </div>
+  } @else if (filtered().length === 0) {
+    <div class="state">
+      <p>Ninguna propiedad coincide con la búsqueda o el filtro.</p>
+    </div>
+  } @else {
+    <section class="grid">
+      @for (p of pager.items(); track p.id) {
+        <article class="card">
+          <header class="card__head">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1" /><path d="M9 22v-4h6v4" /><path d="M8 6h.01" /><path d="M12 6h.01" /><path d="M16 6h.01" /><path d="M8 10h.01" /><path d="M12 10h.01" /><path d="M16 10h.01" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /></svg>
+            </span>
+
+            <div class="card__info">
+              <h3>{{ p.nombre }}</h3>
+              <p class="card__meta">
+                <span class="card__address">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+                  {{ p.direccion }}, {{ p.ciudad.nombre }}
+                </span>
+                <span class="card__floors">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5" /><path d="m3 17 9 5 9-5" /></svg>
+                  {{ p.numeroPisos }} {{ p.numeroPisos === 1 ? 'Piso' : 'Pisos' }}
+                </span>
+              </p>
+            </div>
+
+            <div class="card__menu">
+              <button
+                type="button"
+                class="card__menu-btn"
+                (click)="toggleMenu(p.id, $event)"
+                aria-haspopup="menu"
+                [attr.aria-expanded]="menuOpenId() === p.id"
+                [attr.aria-label]="'Acciones de ' + p.nombre"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="12" cy="19" r="1.7" /></svg>
+              </button>
+              @if (menuOpenId() === p.id) {
+                <div class="card__menu-list" role="menu" (click)="$event.stopPropagation()">
+                  <button type="button" role="menuitem" (click)="openEditModal(p)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
+                    Editar
+                  </button>
+                  <button type="button" role="menuitem" class="danger" (click)="askDelete(p)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /></svg>
+                    Eliminar
+                  </button>
+                </div>
+              }
+            </div>
+          </header>
+
+          <div class="tiles" [class.tiles--three]="isSuperAdmin">
+            <div class="tile">
+              <span class="tile__label">PISOS</span>
+              <strong>{{ p.numeroPisos }}</strong>
+            </div>
+            <div class="tile tile--green">
+              <span class="tile__label">CIUDAD</span>
+              <strong>{{ p.ciudad.nombre }}</strong>
+            </div>
+            @if (isSuperAdmin) {
+              <div class="tile tile--indigo">
+                <span class="tile__label">PROPIETARIO</span>
+                <strong>{{ p.propietario.nombre }}</strong>
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </section>
+
+    <app-pagination [pager]="pager" />
+  }
+</div>
+
+<!-- ============ MODAL: Crear / Editar propiedad ============ -->
+<div class="modal-overlay" *ngIf="modalOpen()" (click)="onOverlayClick($event)">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="propiedadModalTitle">
+    <div class="modal-card__header">
+      <h2 id="propiedadModalTitle">{{ editingId() ? 'Editar Propiedad' : 'Nueva Propiedad' }}</h2>
+      <button class="modal-card__close" type="button" (click)="closeModal()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+
+    <form class="modal-form" (ngSubmit)="submitForm()">
+      <div class="modal-field">
+        <label for="propNombre">Nombre de la Propiedad</label>
+        <input id="propNombre" type="text" placeholder="Ej. Edificio Los Pinos" [ngModel]="formNombre()" (ngModelChange)="formNombre.set($event)" name="propNombre" />
+      </div>
+
+      <div class="modal-field">
+        <label for="propDireccion">Dirección</label>
+        <input id="propDireccion" type="text" placeholder="Ej. Jr. Los Álamos 234" [ngModel]="formDireccion()" (ngModelChange)="formDireccion.set($event)" name="propDireccion" />
+      </div>
+
+      <div class="modal-field-row">
+        <div class="modal-field">
+          <label for="propCiudad">Ciudad</label>
+          <select id="propCiudad" [ngModel]="formCiudadId()" (ngModelChange)="formCiudadId.set($event)" name="propCiudad">
+            <option *ngFor="let c of ciudades()" [ngValue]="c.id">{{ c.nombre }}</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label for="propPisos">Número de Pisos</label>
+          <input id="propPisos" type="number" min="1" [ngModel]="formPisos()" (ngModelChange)="formPisos.set($event)" name="propPisos" />
+        </div>
+      </div>
+
+      <div class="modal-field" *ngIf="isSuperAdmin">
+        <label for="propPropietario">Propietario</label>
+        <select id="propPropietario" [ngModel]="formPropietarioId()" (ngModelChange)="formPropietarioId.set($event)" name="propPropietario">
+          <option *ngFor="let o of propietarios()" [ngValue]="o.id">{{ o.nombre }}</option>
+        </select>
+      </div>
+
+      <p class="modal-error" *ngIf="formError()">{{ formError() }}</p>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="closeModal()">CANCELAR</button>
+        <button type="submit" class="btn btn--indigo btn--full" [disabled]="saving()">
+          {{ saving() ? 'Guardando...' : (editingId() ? 'GUARDAR CAMBIOS' : 'CREAR PROPIEDAD') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+@if (deleteTarget(); as target) {
+  <div class="modal-overlay" (click)="onDeleteOverlayClick($event)">
+    <div class="modal-card modal-card--confirm" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle" aria-describedby="deleteDesc">
+      <h2 id="deleteTitle">Eliminar propiedad</h2>
+      <p id="deleteDesc" class="modal-text">
+        ¿Seguro que deseas eliminar <strong>{{ target.nombre }}</strong>? Esta acción no se puede deshacer.
+      </p>
+
+      @if (deleteError()) {
+        <p class="modal-error" role="alert">{{ deleteError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button #cancelDeleteBtn type="button" class="btn-text" (click)="closeDelete()" [disabled]="deleting()">CANCELAR</button>
+        <button type="button" class="btn btn--danger" (click)="confirmDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Eliminando...' : 'ELIMINAR' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

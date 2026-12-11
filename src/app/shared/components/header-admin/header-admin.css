@@ -1,0 +1,450 @@
+:host {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: block;
+}
+
+.ah-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 28px 32px 0;
+}
+
+.ah-header__title h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #1f2233;
+}
+.ah-header__title p {
+  margin: 4px 0 0;
+  color: #8a8fa3;
+  font-size: 0.88rem;
+}
+
+.ah-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ah-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #eef0f4;
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-width: 260px;
+}
+.ah-search svg {
+  width: 17px;
+  height: 17px;
+  color: #8a8fa3;
+  flex-shrink: 0;
+}
+.ah-search input {
+  border: none;
+  outline: none;
+  font-size: 0.88rem;
+  color: #1f2233;
+  width: 100%;
+  background: transparent;
+}
+.ah-search input::placeholder {
+  color: #b3b6c4;
+}
+
+.ah-bell {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid #eef0f4;
+  background: #fff;
+  color: #1f2233;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ah-bell svg {
+  width: 19px;
+  height: 19px;
+}
+.ah-bell__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+/* ---------- Botón de menú (solo pantallas pequeñas) ---------- */
+.ah-menu {
+  display: none;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #eef0f4;
+  background: #fff;
+  color: #1f2233;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.ah-menu svg {
+  width: 20px;
+  height: 20px;
+}
+.ah-menu:focus-visible,
+.ah-bell:focus-visible {
+  outline: 3px solid rgba(109, 94, 248, 0.45);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .ah-header {
+    justify-content: flex-start;
+    padding: 16px 16px 0;
+  }
+  .ah-menu {
+    display: inline-flex;
+  }
+  .ah-header__title {
+    flex: 1;
+    min-width: 0;
+  }
+  .ah-header__title h1 {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .ah-header__actions {
+    order: 3;
+    width: 100%;
+  }
+  .ah-search {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* ---------- Menús desplegables (notificaciones y perfil) ---------- */
+.ah-header__actions {
+  position: relative;
+}
+.ah-pop-anchor {
+  position: relative;
+}
+
+.ah-pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  background: #fff;
+  border: 1px solid #eef0f4;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(31, 34, 51, 0.14);
+  overflow: hidden;
+}
+.ah-pop--notif {
+  width: 380px;
+}
+.ah-pop--perfil {
+  width: 260px;
+  padding: 8px;
+}
+
+.ah-pop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f1f6;
+  font-size: 0.95rem;
+  color: #1f2233;
+}
+.ah-pop__link {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #5b4ff0;
+  cursor: pointer;
+}
+.ah-pop__link:hover {
+  text-decoration: underline;
+}
+.ah-pop__empty {
+  margin: 0;
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: #8a8fa3;
+}
+
+/* Lista de avisos */
+.ah-notif-list {
+  max-height: 380px;
+  overflow-y: auto;
+}
+.ah-notif {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+  border: none;
+  border-bottom: 1px solid #f6f6fa;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ah-notif:last-child {
+  border-bottom: none;
+}
+.ah-notif:hover {
+  background: #f8f8fc;
+}
+.ah-notif.is-unread {
+  background: #f6f5ff;
+}
+.ah-notif.is-unread:hover {
+  background: #efedff;
+}
+.ah-notif__dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+}
+.ah-notif__dot--critico {
+  background: #ef4444;
+}
+.ah-notif__dot--aviso {
+  background: #f59e0b;
+}
+.ah-notif:not(.is-unread) .ah-notif__dot {
+  background: #cfd2dc;
+}
+.ah-notif__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.ah-notif__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ah-notif__title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1f2233;
+}
+.ah-notif:not(.is-unread) .ah-notif__title {
+  font-weight: 600;
+  color: #6b6f80;
+}
+.ah-notif__tipo {
+  flex-shrink: 0;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a8fa3;
+}
+.ah-notif__detail {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #6b6f80;
+}
+
+/* Perfil */
+.ah-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 12px 0 6px;
+  border-radius: 12px;
+  border: 1px solid #eef0f4;
+  background: #fff;
+  color: #1f2233;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ah-profile__avatar {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #6d5ef8;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.ah-profile__avatar--lg {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+.ah-profile__name {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.ah-profile__chevron {
+  width: 15px;
+  height: 15px;
+  color: #8a8fa3;
+}
+.ah-profile[aria-expanded='true'] .ah-profile__chevron {
+  transform: rotate(180deg);
+}
+
+.ah-pop__user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 14px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f1f1f6;
+}
+.ah-pop__user-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ah-pop__user-text strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  color: #1f2233;
+}
+.ah-pop__user-text span {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #6d5ef8;
+}
+
+.ah-pop__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1f2233;
+  text-align: left;
+  cursor: pointer;
+}
+.ah-pop__item svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #6b6f80;
+}
+.ah-pop__item:hover {
+  background: #f5f5fa;
+}
+.ah-pop__item--danger,
+.ah-pop__item--danger svg {
+  color: #b91c1c;
+}
+.ah-pop__item--danger:hover {
+  background: #fef2f2;
+}
+.ah-pop__count {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.ah-pop__sep {
+  height: 1px;
+  margin: 6px 0;
+  background: #f1f1f6;
+}
+
+.ah-profile:focus-visible,
+.ah-notif:focus-visible,
+.ah-pop__item:focus-visible,
+.ah-pop__link:focus-visible {
+  outline: 3px solid rgba(109, 94, 248, 0.45);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  /* En pantallas angostas los menús ocupan el ancho de la fila de acciones. */
+  .ah-pop-anchor {
+    position: static;
+  }
+  .ah-pop,
+  .ah-pop--notif,
+  .ah-pop--perfil {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+  .ah-profile__name,
+  .ah-profile__chevron {
+    display: none;
+  }
+  .ah-profile {
+    padding: 0 6px;
+  }
+}
+
+/* La búsqueda global es un componente propio: en pantallas angostas ocupa el ancho disponible. */
+@media (max-width: 700px) {
+  .ah-header__actions app-busqueda-global {
+    flex: 1;
+    min-width: 0;
+  }
+}

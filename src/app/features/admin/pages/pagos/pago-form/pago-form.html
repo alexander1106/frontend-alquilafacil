@@ -1,0 +1,102 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div #dialog class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pagoFormTitle">
+    <div class="modal-card__header">
+      <h2 id="pagoFormTitle">{{ pago() ? 'Editar Pago' : 'Registrar Pago' }}</h2>
+      <button type="button" class="modal-card__close" (click)="cancel.emit()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+
+    <form class="modal-form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="pagoInquilino">Inquilino *</label>
+        <select #firstField id="pagoInquilino" name="pagoInquilino"
+          [ngModel]="inquilinoId()" (ngModelChange)="onInquilinoChange($event)"
+          [attr.aria-invalid]="errors().inquilino || serverErrorFor('inquilino') ? 'true' : null">
+          <option [ngValue]="null" disabled>{{ opciones().length ? 'Selecciona un inquilino' : 'No hay inquilinos activos' }}</option>
+          @for (i of opciones(); track i.id) {
+            <option [ngValue]="i.id">{{ inquilinoLabel(i) }}</option>
+          }
+        </select>
+        @if (errors().inquilino || serverErrorFor('inquilino')) {
+          <small class="field__error" role="alert">{{ errors().inquilino || serverErrorFor('inquilino') }}</small>
+        }
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="pagoPeriodo">Mes a cobrar *</label>
+          <input id="pagoPeriodo" name="pagoPeriodo" type="month"
+            [ngModel]="periodo()" (ngModelChange)="onPeriodoChange($event)"
+            [attr.aria-invalid]="errors().periodo || serverErrorFor('periodo') ? 'true' : null" />
+          @if (errors().periodo || serverErrorFor('periodo')) {
+            <small class="field__error" role="alert">{{ errors().periodo || serverErrorFor('periodo') }}</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="pagoMonto">Monto (S/) *</label>
+          <input id="pagoMonto" name="pagoMonto" type="number" min="0" step="0.01" inputmode="decimal" placeholder="350.00"
+            [ngModel]="monto()" (ngModelChange)="monto.set($event)"
+            [attr.aria-invalid]="errors().monto || serverErrorFor('monto') ? 'true' : null" />
+          @if (errors().monto || serverErrorFor('monto')) {
+            <small class="field__error" role="alert">{{ errors().monto || serverErrorFor('monto') }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="pagoVence">Fecha de vencimiento</label>
+          <input id="pagoVence" name="pagoVence" type="date"
+            [ngModel]="fechaVencimiento()" (ngModelChange)="fechaVencimiento.set($event)" />
+          <small class="field__counter">Vacía = según el día de pago del inquilino</small>
+        </div>
+
+        <div class="field">
+          <label for="pagoEstado">Estado</label>
+          <select id="pagoEstado" name="pagoEstado" [ngModel]="estado()" (ngModelChange)="estado.set($event)">
+            @for (e of estados; track e.value) { <option [value]="e.value">{{ e.label }}</option> }
+          </select>
+        </div>
+      </div>
+
+      @if (estado() === 'PAGADO') {
+        <div class="field-row">
+          <div class="field">
+            <label for="pagoFecha">Fecha de pago</label>
+            <input id="pagoFecha" name="pagoFecha" type="date"
+              [ngModel]="fechaPago()" (ngModelChange)="fechaPago.set($event)" />
+            <small class="field__counter">Vacía = hoy</small>
+          </div>
+
+          <div class="field">
+            <label for="pagoMetodo">Método de pago</label>
+            <select id="pagoMetodo" name="pagoMetodo" [ngModel]="metodo()" (ngModelChange)="metodo.set($event)">
+              @for (m of metodos; track m.value) { <option [value]="m.value">{{ m.label }}</option> }
+            </select>
+          </div>
+        </div>
+      }
+
+      <div class="field">
+        <label for="pagoNotas">Notas (opcional)</label>
+        <textarea id="pagoNotas" name="pagoNotas" rows="3" [attr.maxlength]="notasMax"
+          placeholder="Ej. Pagó con un día de retraso..."
+          [ngModel]="notas()" (ngModelChange)="notas.set($event)"></textarea>
+        <small class="field__counter">{{ notas().length }}/{{ notasMax }}</small>
+      </div>
+
+      @if (serverError() && !serverField()) {
+        <p class="modal-error" role="alert">{{ serverError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="cancel.emit()" [disabled]="saving()">CANCELAR</button>
+        <button type="submit" class="btn btn--indigo" [disabled]="saving()">
+          {{ saving() ? 'GUARDANDO...' : (pago() ? 'GUARDAR CAMBIOS' : 'REGISTRAR PAGO') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

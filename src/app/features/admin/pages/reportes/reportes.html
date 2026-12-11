@@ -1,0 +1,234 @@
+<div class="page">
+  <div class="filters-row">
+    <div class="filters__right filters__right--start">
+      <select class="filters__select" aria-label="Periodo del reporte" [ngModel]="rango()" (ngModelChange)="rango.set(+$event)">
+        @for (r of rangos; track r.value) {
+          <option [ngValue]="r.value">{{ r.label }}</option>
+        }
+      </select>
+      <select class="filters__select" aria-label="Filtrar por propiedad" [ngModel]="propiedadFilter()" (ngModelChange)="propiedadFilter.set($event)">
+        <option value="todas">Todas las propiedades</option>
+        @for (p of propiedades(); track p.id) {
+          <option [value]="p.id">{{ p.nombre }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="state" aria-busy="true"><p>Cargando reportes...</p></div>
+  } @else if (loadError()) {
+    <div class="state state--error" role="alert">
+      <p>{{ loadError() }}</p>
+      <button type="button" class="btn btn--indigo" (click)="load()">Reintentar</button>
+    </div>
+  } @else {
+    <!-- Cifras principales -->
+    <section class="summary summary--5" aria-label="Resumen del periodo">
+      <div class="summary__card summary__card--ok">
+        <span class="summary__label">Ingresos cobrados</span>
+        <span class="summary__value">{{ formatMoney(totales().ingresos) }}</span>
+      </div>
+      <div class="summary__card summary__card--bad">
+        <span class="summary__label">Gastos</span>
+        <span class="summary__value">{{ formatMoney(totales().gastos) }}</span>
+      </div>
+      <div class="summary__card" [class.summary__card--ok]="totales().utilidad >= 0" [class.summary__card--bad]="totales().utilidad < 0">
+        <span class="summary__label">Utilidad neta</span>
+        <span class="summary__value">{{ formatMoney(totales().utilidad) }}</span>
+      </div>
+      <div class="summary__card summary__card--warn">
+        <span class="summary__label">Vencido hoy</span>
+        <span class="summary__value">{{ formatMoney(vencido()) }}</span>
+      </div>
+      <div class="summary__card">
+        <span class="summary__label">Ocupación</span>
+        <span class="summary__value">{{ ocupacion().pct }}%</span>
+        <span class="summary__hint">{{ ocupacion().ocupadas }} de {{ ocupacion().total }} habitaciones</span>
+      </div>
+    </section>
+
+    <!-- Ingresos vs gastos por mes -->
+    <section class="card" aria-labelledby="repMesesTitulo">
+      <div class="card__head">
+        <div>
+          <h2 id="repMesesTitulo">Ingresos y gastos por mes</h2>
+          <p>Lo cobrado en cada mes frente a lo gastado.</p>
+        </div>
+        <button type="button" class="btn-text" (click)="verTabla.set(!verTabla())" [attr.aria-pressed]="verTabla()">
+          {{ verTabla() ? 'VER GRÁFICO' : 'VER TABLA' }}
+        </button>
+      </div>
+
+      <div class="legend" aria-label="Leyenda">
+        <span class="legend__item"><span class="legend__key legend__key--ingresos"></span>Ingresos</span>
+        <span class="legend__item"><span class="legend__key legend__key--gastos"></span>Gastos</span>
+      </div>
+
+      @if (verTabla()) {
+        <div class="table-wrap">
+          <table class="rp-table">
+            <thead>
+              <tr><th>Mes</th><th class="num">Ingresos</th><th class="num">Gastos</th><th class="num">Utilidad</th></tr>
+            </thead>
+            <tbody>
+              @for (m of meses(); track m.clave) {
+                <tr>
+                  <td>{{ m.largo }}</td>
+                  <td class="num">{{ formatMoney(m.ingresos) }}</td>
+                  <td class="num">{{ formatMoney(m.gastos) }}</td>
+                  <td class="num" [class.neg]="m.utilidad < 0">{{ formatMoney(m.utilidad) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="chart" role="group" aria-label="Gráfico de columnas: ingresos y gastos por mes">
+          <div class="chart__axis" aria-hidden="true">
+            @for (t of eje().ticks; track t.valor) {
+              <span [style.bottom.%]="alto(t.valor)">{{ t.texto }}</span>
+            }
+          </div>
+
+          <div class="chart__plot">
+            <div class="chart__grid" aria-hidden="true">
+              @for (t of eje().ticks; track t.valor) {
+                <span [style.bottom.%]="alto(t.valor)"></span>
+              }
+            </div>
+
+            <div class="chart__cols">
+              @for (m of meses(); track m.clave) {
+                <div class="col" tabindex="0" [attr.aria-label]="m.largo + ': ingresos ' + formatMoney(m.ingresos) + ', gastos ' + formatMoney(m.gastos)">
+                  <div class="col__bars">
+                    <div class="bar bar--ingresos" [style.height.%]="alto(m.ingresos)">
+                      @if (esUltimo(m) && m.ingresos > 0) { <span class="bar__label">{{ compacto(m.ingresos) }}</span> }
+                    </div>
+                    <div class="bar bar--gastos" [style.height.%]="alto(m.gastos)">
+                      @if (esUltimo(m) && m.gastos > 0) { <span class="bar__label">{{ compacto(m.gastos) }}</span> }
+                    </div>
+                  </div>
+
+                  <div class="tip" role="tooltip">
+                    <span class="tip__title">{{ m.largo }}</span>
+                    <span class="tip__row"><span class="legend__key legend__key--ingresos"></span><strong>{{ formatMoney(m.ingresos) }}</strong><span>Ingresos</span></span>
+                    <span class="tip__row"><span class="legend__key legend__key--gastos"></span><strong>{{ formatMoney(m.gastos) }}</strong><span>Gastos</span></span>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="chart__months" aria-hidden="true">
+              @for (m of meses(); track m.clave) {
+                <span>{{ m.corto }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </section>
+
+    <div class="two-cols">
+      <!-- Gastos por categoría -->
+      <section class="card" aria-labelledby="repCatTitulo">
+        <div class="card__head">
+          <div>
+            <h2 id="repCatTitulo">Gastos por categoría</h2>
+            <p>En el periodo elegido, de mayor a menor.</p>
+          </div>
+        </div>
+
+        @if (categorias().length === 0) {
+          <p class="empty">No hay gastos en este periodo.</p>
+        } @else {
+          <ul class="rank">
+            @for (c of categorias(); track c.etiqueta) {
+              <li class="rank__row">
+                <span class="rank__name">{{ c.etiqueta }}</span>
+                <span class="rank__track" [title]="c.etiqueta + ': ' + formatMoney(c.valor) + ' (' + c.pct + '%)'">
+                  <span class="rank__bar" [style.--w]="c.ancho / 100"></span>
+                  <span class="rank__value">{{ formatMoney(c.valor) }} <small>{{ c.pct }}%</small></span>
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <!-- Habitaciones por estado -->
+      <section class="card" aria-labelledby="repEstadoTitulo">
+        <div class="card__head">
+          <div>
+            <h2 id="repEstadoTitulo">Habitaciones por estado</h2>
+            <p>Cómo está repartida hoy tu oferta.</p>
+          </div>
+        </div>
+
+        @if (estados().length === 0) {
+          <p class="empty">Aún no hay habitaciones registradas.</p>
+        } @else {
+          <div class="seg" role="img" [attr.aria-label]="'Habitaciones por estado. ' + estadosResumen()">
+            @for (e of estados(); track e.estado) {
+              <div [class]="'seg__part seg__part--' + e.estado.toLowerCase()" [style.flex]="e.valor" [title]="e.etiqueta + ': ' + e.valor + ' (' + e.pct + '%)'">
+                @if (e.conEtiqueta) { {{ e.pct }}% }
+              </div>
+            }
+          </div>
+
+          <div class="legend legend--seg" aria-label="Leyenda">
+            @for (e of estados(); track e.estado) {
+              <span class="legend__item"><span [class]="'legend__key legend__key--box seg__part--' + e.estado.toLowerCase()"></span>{{ e.etiqueta }}</span>
+            }
+          </div>
+
+          <table class="sr-only">
+            <caption>Habitaciones por estado</caption>
+            <thead><tr><th>Estado</th><th>Habitaciones</th><th>Porcentaje</th></tr></thead>
+            <tbody>
+              @for (e of estados(); track e.estado) {
+                <tr><td>{{ e.etiqueta }}</td><td>{{ e.valor }}</td><td>{{ e.pct }}%</td></tr>
+              }
+            </tbody>
+          </table>
+        }
+      </section>
+    </div>
+
+    <!-- Morosidad -->
+    <section class="card" aria-labelledby="repMorosTitulo">
+      <div class="card__head">
+        <div>
+          <h2 id="repMorosTitulo">Inquilinos con pagos vencidos</h2>
+          <p>Quién te debe hoy y desde cuándo.</p>
+        </div>
+      </div>
+
+      @if (morosos().length === 0) {
+        <p class="empty">Ningún inquilino tiene pagos vencidos. ¡Todo al día!</p>
+      } @else {
+        <div class="table-wrap">
+          <table class="rp-table">
+            <thead>
+              <tr><th>Inquilino</th><th>Ubicación</th><th>Meses adeudados</th><th class="num">Monto vencido</th></tr>
+            </thead>
+            <tbody>
+              @for (f of morosos(); track $index) {
+                <tr>
+                  <td><strong>{{ f.nombre }}</strong></td>
+                  <td>{{ f.lugar }}</td>
+                  <td>
+                    @for (mes of f.meses; track mes; let last = $last) {
+                      {{ periodoLabel(mes) }}@if (!last) {, }
+                    }
+                  </td>
+                  <td class="num neg"><strong>{{ formatMoney(f.monto) }}</strong></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+</div>

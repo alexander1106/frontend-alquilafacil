@@ -1,0 +1,124 @@
+<div class="dash">
+  <div class="dash-state" *ngIf="loading()" aria-busy="true">Cargando datos de la plataforma...</div>
+  <div class="dash-state dash-state--error" *ngIf="loadError()" role="alert">
+    {{ loadError() }}
+    <button type="button" class="btn btn--dark" (click)="load()">Reintentar</button>
+  </div>
+
+  <section class="hero">
+    <div class="hero__copy">
+      <span class="pill pill--gold">👑 PANEL CONTROL DE NEGOCIO SAAS</span>
+      <h1>Consola Super Admin</h1>
+      <p>
+        Facturación recurrente (MRR), estado de las cuentas y red de propietarios de la plataforma.
+      </p>
+    </div>
+    <div class="hero__actions">
+      <button type="button" class="btn btn--green" (click)="goTo('/super-admin/pagos')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 10h20" /></svg>
+        Registrar Cobro SaaS
+      </button>
+      <button type="button" class="btn btn--dark" (click)="goToClientes()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+        Ver Propietarios ({{ stats().owners }})
+      </button>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-card__head">
+        <span>MRR PLATAFORMA</span>
+        <span class="stat-card__icon stat-card__icon--green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+        </span>
+      </div>
+      <strong>{{ stats().mrr }}</strong>
+      <span class="stat-card__hint stat-card__hint--up">{{ stats().mrrDetail }}</span>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__head">
+        <span>PROPIETARIOS CLIENTES</span>
+        <span class="stat-card__icon stat-card__icon--indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>
+        </span>
+      </div>
+      <strong>{{ stats().owners }}</strong>
+      <span class="stat-card__hint">{{ stats().ownersDetail }}</span>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__head">
+        <span>CUARTOS GESTIONADOS</span>
+        <span class="stat-card__icon stat-card__icon--purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /></svg>
+        </span>
+      </div>
+      <strong>{{ stats().rooms }}</strong>
+      <span class="stat-card__hint stat-card__hint--up">{{ stats().roomsDetail }}</span>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__head">
+        <span>CUENTAS INACTIVAS</span>
+        <span class="stat-card__icon stat-card__icon--gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5l-8-3Z" /></svg>
+        </span>
+      </div>
+      <strong>{{ stats().inactivas }}</strong>
+      <span class="stat-card__hint stat-card__hint--up">{{ stats().inactivasDetail }}</span>
+    </div>
+  </section>
+
+  <section class="alert-banner" *ngIf="overdueOwners().length > 0">
+    <div class="alert-banner__icon">⚠️</div>
+    <div class="alert-banner__body">
+      <h3>Alertas de Suscripciones Vencidas ({{ overdueOwners().length }})</h3>
+      <p>Hay {{ overdueOwners().length }} propietarios con mensualidad pendiente. Envía un recordatorio por WhatsApp o registra su cobro.</p>
+      <div class="alert-banner__chips">
+        <span class="chip" *ngFor="let o of overdueOwners()">{{ o.name }} ({{ o.city }}) - {{ o.plan }}</span>
+      </div>
+    </div>
+    <button type="button" class="btn btn--red" (click)="goTo('/super-admin/pagos')">Gestionar Cobros SaaS</button>
+  </section>
+
+  <section class="lower-grid">
+    <div class="panel">
+      <div class="panel__head">
+        <div>
+          <h3>Distribución por Plan SaaS</h3>
+          <p>Volumen de clientes suscritos según nivel</p>
+        </div>
+        <a href="javascript:void(0)" (click)="goTo('/super-admin/planes')">Configurar Planes ↗</a>
+      </div>
+
+      <div class="plan-row" *ngFor="let plan of plans()">
+        <div class="plan-row__label">
+          <span>{{ plan.name }}</span>
+          <strong>{{ plan.clients }} clientes</strong>
+        </div>
+        <div class="plan-row__bar">
+          <div class="plan-row__fill" [style.width.%]="plan.percent"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <div>
+          <h3>Alcance Geográfico</h3>
+          <p>Ubicación de propiedades conectadas a AlquilaFácil</p>
+        </div>
+      </div>
+
+      <div class="city-grid">
+        <div class="city-card" *ngFor="let city of cities()">
+          <span class="city-card__icon">📍</span>
+          <strong>{{ city.name }}</strong>
+          <span>{{ city.owners }}<br />PROPIETARIOS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

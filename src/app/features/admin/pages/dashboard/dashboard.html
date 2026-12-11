@@ -1,0 +1,135 @@
+@if (loading()) {
+  <div class="dash-state" aria-busy="true"><p>Cargando tu resumen...</p></div>
+} @else if (loadError()) {
+  <div class="dash-state dash-state--error" role="alert">
+    <p>{{ loadError() }}</p>
+    <button type="button" class="dash-state__btn" (click)="load()">Reintentar</button>
+  </div>
+} @else {
+  <div class="dash">
+    <section class="stats-grid" aria-label="Resumen del mes">
+      <div class="stat-card">
+        <div class="stat-card__head">
+          <span class="stat-card__icon stat-card__icon--green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+          </span>
+          @if (stats().ingresos.delta; as d) {
+            <span class="stat-card__badge" [class.stat-card__badge--up]="d.bueno" [class.stat-card__badge--down]="!d.bueno" title="Frente al mes anterior">{{ d.subio ? '↗' : '↘' }} {{ d.texto }}</span>
+          }
+        </div>
+        <span class="stat-card__label">INGRESOS DEL MES</span>
+        <strong>{{ stats().ingresos.valor }}</strong>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card__head">
+          <span class="stat-card__icon stat-card__icon--red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 17-8.5-8.5-5 5L2 7" /><path d="M16 17h6v-6" /></svg>
+          </span>
+          @if (stats().gastos.delta; as d) {
+            <span class="stat-card__badge" [class.stat-card__badge--up]="d.bueno" [class.stat-card__badge--down]="!d.bueno" title="Frente al mes anterior">{{ d.subio ? '↗' : '↘' }} {{ d.texto }}</span>
+          }
+        </div>
+        <span class="stat-card__label">GASTOS DEL MES</span>
+        <strong>{{ stats().gastos.valor }}</strong>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card__head">
+          <span class="stat-card__icon stat-card__icon--indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17" /><path d="M16 7h6v6" /></svg>
+          </span>
+          @if (stats().utilidad.delta; as d) {
+            <span class="stat-card__badge" [class.stat-card__badge--up]="d.bueno" [class.stat-card__badge--down]="!d.bueno" title="Frente al mes anterior">{{ d.subio ? '↗' : '↘' }} {{ d.texto }}</span>
+          }
+        </div>
+        <span class="stat-card__label">UTILIDAD NETA</span>
+        <strong>{{ stats().utilidad.valor }}</strong>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card__head">
+          <span class="stat-card__icon stat-card__icon--purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+          </span>
+        </div>
+        <span class="stat-card__label">OCUPACIÓN</span>
+        <strong>{{ stats().ocupacion.valor }}</strong>
+        <span class="stat-card__sub">{{ stats().ocupacion.hint }}</span>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel panel--chart">
+        <div class="panel__head">
+          <div>
+            <h3>Flujo de Caja</h3>
+            <p>Ingresos vs gastos de los últimos {{ months.length }} meses</p>
+          </div>
+          <div class="legend">
+            <span class="legend__item"><i class="legend__dot legend__dot--indigo"></i>Ingresos</span>
+            <span class="legend__item"><i class="legend__dot legend__dot--muted"></i>Gastos</span>
+          </div>
+        </div>
+
+        <svg class="chart" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" [attr.aria-label]="chartResumen()">
+          <polyline [attr.points]="buildLinePoints(ingresosSerie())" class="chart__line chart__line--main" />
+          <polyline [attr.points]="buildLinePoints(gastosSerie())" class="chart__line chart__line--muted" />
+        </svg>
+        <div class="chart__labels" aria-hidden="true">
+          @for (m of months; track $index) {
+            <span>{{ m }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="side-column">
+        <div class="panel panel--dark">
+          <h3>Acciones Rápidas</h3>
+          <div class="quick-actions">
+            <button type="button" class="quick-actions__item quick-actions__item--indigo" (click)="go('/admin/pagos')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /><path d="M17 12h4v4h-4a2 2 0 0 1 0-4Z" /></svg>
+              <span>COBRAR</span>
+            </button>
+            <button type="button" class="quick-actions__item quick-actions__item--green" (click)="go('/admin/inquilinos')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>
+              <span>INQUILINO</span>
+            </button>
+            <button type="button" class="quick-actions__item quick-actions__item--orange" (click)="go('/admin/gastos')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></svg>
+              <span>GASTO</span>
+            </button>
+            <button type="button" class="quick-actions__item quick-actions__item--purple" (click)="go('/admin/reportes')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="M7 16V9" /><path d="M12 16V5" /><path d="M17 16v-4" /></svg>
+              <span>REPORTES</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <h3>Próximos Vencimientos</h3>
+            <a href="javascript:void(0)" (click)="go('/admin/pagos')">VER TODOS</a>
+          </div>
+          <div class="due-list">
+            @for (item of dueItems(); track $index) {
+              <div class="due-item">
+                <span class="due-item__avatar" [class.due-item__avatar--warn]="item.status === 'VENCIDO'">{{ item.initial }}</span>
+                <span class="due-item__info">
+                  <strong>{{ item.name }}</strong>
+                  <span>{{ item.detail }}</span>
+                </span>
+                <span class="due-item__amount">
+                  <strong>{{ item.amount }}</strong>
+                  <span [class.is-overdue]="item.status === 'VENCIDO'">{{ item.status }}</span>
+                </span>
+              </div>
+            } @empty {
+              <p class="due-empty">No tienes cobros pendientes. ¡Todo al día!</p>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+}

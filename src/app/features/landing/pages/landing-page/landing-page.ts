@@ -1,0 +1,230 @@
+import { Component, ElementRef, ViewChild, computed, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../../core/services/auth';
+
+interface PlanFeature {
+  text: string;
+  included: boolean;
+}
+
+interface Plan {
+  badge: string;
+  name: string;
+  price: string;
+  period: string;
+  features: PlanFeature[];
+  cta: string;
+  featured: boolean;
+  tag?: string;
+}
+
+interface Feature {
+  icon: 'zap' | 'phone' | 'shield';
+  title: string;
+  description: string;
+}
+
+@Component({
+  selector: 'app-landing-page',
+  imports: [CommonModule, FormsModule, RouterLink],
+  templateUrl: './landing-page.html',
+  styleUrl: './landing-page.css',
+})
+export class LandingPage {
+  constructor(private readonly auth: AuthService) {}
+
+  // ---------- Modal de Ingreso ----------
+  loginModalOpen = signal(false);
+
+  // Campos de ingreso
+  loginUsuario = signal('');
+  loginPassword = signal('');
+  loginSubmitted = signal(false);
+  loginLoading = signal(false);
+  demoLoading = signal(false);
+  loginError = signal<string | null>(null);
+
+  readonly loginUsuarioError = computed(() =>
+    this.loginSubmitted() && !this.loginUsuario().trim() ? 'Ingresa tu usuario.' : null
+  );
+  readonly loginPasswordError = computed(() =>
+    this.loginSubmitted() && !this.loginPassword() ? 'Ingresa tu contraseña.' : null
+  );
+
+  @ViewChild('loginPasswordInput') loginPasswordInput?: ElementRef<HTMLInputElement>;
+
+  /** Autofoco en Usuario cuando se abre el modal de ingreso. */
+  @ViewChild('loginUsuarioInput') set loginUsuarioInput(el: ElementRef<HTMLInputElement> | undefined) {
+    el?.nativeElement.focus();
+  }
+
+  openLoginModal(): void {
+    this.loginModalOpen.set(true);
+  }
+
+  closeLoginModal(): void {
+    this.loginModalOpen.set(false);
+    this.loginUsuario.set('');
+    this.loginPassword.set('');
+    this.loginSubmitted.set(false);
+    this.loginError.set(null);
+  }
+
+  onOverlayClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) {
+      this.closeLoginModal();
+    }
+  }
+
+  /** Mismo login único que /login: el backend decide el rol y se redirige a su panel. */
+  submitLogin(): void {
+    if (this.loginLoading()) return;
+
+    this.loginError.set(null);
+    this.loginSubmitted.set(true);
+    if (this.loginUsuarioError() || this.loginPasswordError()) return;
+
+    this.loginLoading.set(true);
+    this.auth.signIn(this.loginUsuario(), this.loginPassword()).subscribe({
+      next: () => {
+        this.loginLoading.set(false);
+        this.closeLoginModal();
+        this.auth.goHome();
+      },
+      error: (err) => {
+        this.loginLoading.set(false);
+        this.loginError.set(this.auth.describeLoginError(err));
+        // Se conserva el usuario escrito; solo se limpia la contraseña.
+        this.loginPassword.set('');
+        this.loginSubmitted.set(false);
+        this.loginPasswordInput?.nativeElement.focus();
+      },
+    });
+  }
+
+  /** Entra como el propietario demo (cuenta real en la BD) y va a su panel. */
+  enterAsDemoOwner(): void {
+    if (this.demoLoading() || this.loginLoading()) return;
+
+    this.loginError.set(null);
+    this.demoLoading.set(true);
+    this.auth.signInDemo().subscribe({
+      next: () => {
+        this.demoLoading.set(false);
+        this.closeLoginModal();
+        this.auth.goHome();
+      },
+      error: (err) => {
+        this.demoLoading.set(false);
+        this.loginError.set(this.auth.describeLoginError(err));
+      },
+    });
+  }
+
+  // ---------- Resto del estado existente ----------
+  habitaciones = signal(10);
+  alquilerPromedio = signal(450);
+  horasPerdidas = signal(15);
+
+  readonly habitacionesRange = { min: 1, max: 50 };
+  readonly alquilerRange = { min: 100, max: 2000, step: 10 };
+  readonly horasRange = { min: 1, max: 40 };
+
+  readonly cities: string[] = ['Tarapoto', 'Moyobamba', 'Rioja', 'Chachapoyas', 'Iquitos', 'Chiclayo'];
+
+  readonly avatars: string[] = [
+    'https://i.pravatar.cc/80?img=12',
+    'https://i.pravatar.cc/80?img=32',
+    'https://i.pravatar.cc/80?img=47',
+    'https://i.pravatar.cc/80?img=5'
+  ];
+
+  readonly features: Feature[] = [
+    {
+      icon: 'zap',
+      title: 'Cobranzas Automatizadas',
+      description:
+        'Envía recordatorios inteligentes de pago por WhatsApp y correo con un solo toque. Evita conversaciones incómodas con inquilinos retrasados.'
+    },
+    {
+      icon: 'phone',
+      title: 'Contratos Digitales & Alertas',
+      description:
+        'Guarda las fotos de los contratos físicos de tus inquilinos, controla fechas de vencimiento y recibe avisos automáticos antes de que expiren.'
+    },
+    {
+      icon: 'shield',
+      title: 'Control de Servicios y Gastos',
+      description:
+        'Calcula de forma automática los gastos compartidos de luz, agua o internet entre tus inquilinos y repártelo justamente sin calculadora.'
+    }
+  ];
+
+  readonly plans: Plan[] = [
+    {
+      badge: 'EMPRENDEDOR',
+      name: 'Plan Inicial',
+      price: 'S/ 0',
+      period: '/ de por vida',
+      featured: false,
+      cta: 'Empezar Gratis',
+      features: [
+        { text: 'Hasta 3 habitaciones', included: true },
+        { text: 'Registro básico de inquilinos', included: true },
+        { text: 'Historial de pagos', included: true },
+        { text: 'Soporte prioritario', included: false }
+      ]
+    },
+    {
+      badge: 'INVERSIONISTA',
+      name: 'Plan Pro',
+      price: 'S/ 49',
+      period: '/mes',
+      featured: true,
+      tag: 'EL MÁS VENDIDO',
+      cta: 'Comenzar Plan Pro',
+      features: [
+        { text: 'Habitaciones ilimitadas', included: true },
+        { text: 'Avisos automáticos de WhatsApp', included: true },
+        { text: 'Generador de Recibos PDF', included: true },
+        { text: 'Reportes Financieros Avanzados', included: true },
+        { text: 'Soporte técnico por WhatsApp', included: true }
+      ]
+    },
+    {
+      badge: 'DUEÑO DE EDIFICIOS',
+      name: 'Plan Multi-Propiedad',
+      price: 'S/ 99',
+      period: '/mes',
+      featured: false,
+      cta: 'Elegir Plan Premium',
+      features: [
+        { text: 'Múltiples propiedades / ciudades', included: true },
+        { text: 'Control de medidores de luz/agua', included: true },
+        { text: 'Multi-usuario (co-administradores)', included: true },
+        { text: 'Conciliación bancaria automatizada', included: true }
+      ]
+    }
+  ];
+
+
+  dineroRecuperado = computed(() => {
+    const rentaAnual = this.habitaciones() * this.alquilerPromedio() * 12;
+    return Math.round(rentaAnual * 0.12);
+  });
+
+  tiempoLibreMensual = computed(() => Math.round(this.horasPerdidas() * 0.8));
+
+  diasLibresAnual = computed(() => Math.round((this.tiempoLibreMensual() * 12) / 8));
+
+  valorTotalAnual = computed(() => {
+    const valorTiempo = this.tiempoLibreMensual() * 12 * 25;
+    return Math.round(this.dineroRecuperado() + valorTiempo);
+  });
+
+  formatSoles(value: number): string {
+    return 'S/ ' + value.toLocaleString('es-PE');
+  }
+}

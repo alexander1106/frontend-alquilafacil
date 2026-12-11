@@ -1,0 +1,78 @@
+<div class="page">
+  <div class="page__head">
+    <div class="page__title">
+      <h2>Atención a Propietarios / Tickets</h2>
+      <p>Consultas técnicas y soporte de clientes del SaaS · {{ openCount() }} {{ openCount() === 1 ? 'abierto' : 'abiertos' }}</p>
+    </div>
+
+    <select class="filters__select" aria-label="Filtrar por estado" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+      <option value="Todos">Todos los Estados</option>
+      <option value="ABIERTO">Abiertos</option>
+      <option value="RESUELTO">Resueltos</option>
+    </select>
+  </div>
+
+  @if (loading()) {
+    <div class="tickets__empty" aria-busy="true">Cargando tickets...</div>
+  } @else if (loadError()) {
+    <div class="tickets__empty tickets__empty--error" role="alert">
+      {{ loadError() }}
+      <button type="button" class="btn btn--resolve" (click)="load()">Reintentar</button>
+    </div>
+  } @else {
+    <section class="tickets">
+      @for (ticket of filteredTickets(); track ticket.id) {
+        <article class="ticket-card">
+          <div class="ticket-card__top">
+            <div class="ticket-card__meta">
+              <span class="priority" [class]="'priority--' + ticket.prioridad.toLowerCase()">PRIORIDAD {{ prioridadLabel(ticket.prioridad).toUpperCase() }}</span>
+              <h3>{{ ticket.asunto }}</h3>
+              <p>Propietario: {{ ticket.propietarioNombre }} • {{ formatDate(ticket.createdAt) }}</p>
+            </div>
+
+            <div class="ticket-card__actions">
+              <span class="status" [class.status--open]="ticket.estado === 'ABIERTO'" [class.status--resolved]="ticket.estado === 'RESUELTO'">
+                {{ ticket.estado }}
+              </span>
+              @if (ticket.estado === 'ABIERTO') {
+                <button type="button" class="btn btn--resolve" [disabled]="savingIds().has(ticket.id)" (click)="toggleEstado(ticket)">Marcar Resuelto</button>
+              } @else {
+                <button type="button" class="btn btn--reopen" [disabled]="savingIds().has(ticket.id)" (click)="toggleEstado(ticket)">Reabrir</button>
+              }
+            </div>
+          </div>
+
+          <div class="ticket-card__body">{{ ticket.mensaje }}</div>
+
+          @if (ticket.respuesta && replyingId() !== ticket.id) {
+            <div class="reply reply--sent">
+              <strong>Tu respuesta · {{ formatDate(ticket.respondidoEn) }}</strong>
+              <p>{{ ticket.respuesta }}</p>
+              <button type="button" class="link-btn" (click)="startReply(ticket)">Editar respuesta</button>
+            </div>
+          }
+
+          @if (replyingId() === ticket.id) {
+            <div class="reply">
+              <label [for]="'reply-' + ticket.id">Respuesta al propietario</label>
+              <textarea [id]="'reply-' + ticket.id" rows="4" [attr.maxlength]="respuestaMax" placeholder="Escribe la respuesta..."
+                [ngModel]="replyText()" (ngModelChange)="replyText.set($event)"></textarea>
+              <div class="reply__actions">
+                <span class="reply__counter">{{ replyText().length }}/{{ respuestaMax }}</span>
+                <button type="button" class="link-btn" (click)="cancelReply()">Cancelar</button>
+                <button type="button" class="btn btn--reopen" [disabled]="!replyText().trim() || savingIds().has(ticket.id)" (click)="sendReply(ticket, false)">Enviar</button>
+                <button type="button" class="btn btn--resolve" [disabled]="!replyText().trim() || savingIds().has(ticket.id)" (click)="sendReply(ticket, true)">Enviar y resolver</button>
+              </div>
+            </div>
+          } @else if (!ticket.respuesta) {
+            <button type="button" class="link-btn link-btn--block" (click)="startReply(ticket)">Responder</button>
+          }
+        </article>
+      } @empty {
+        <div class="tickets__empty">
+          {{ tickets().length === 0 ? 'Aún no hay consultas de propietarios.' : 'No hay tickets para el filtro seleccionado.' }}
+        </div>
+      }
+    </section>
+  }
+</div>

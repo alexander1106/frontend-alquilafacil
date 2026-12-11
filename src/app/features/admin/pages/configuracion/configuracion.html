@@ -1,0 +1,191 @@
+<div class="page">
+  <div class="grid-2">
+    <!-- Mi cuenta -->
+    <section class="card" aria-labelledby="cfgCuentaTitulo">
+      <div class="card__head">
+        <h2 id="cfgCuentaTitulo">Mi cuenta</h2>
+      </div>
+
+      @if (auth.cuenta(); as c) {
+        <div class="profile">
+          <span class="profile__avatar">{{ inicial() }}</span>
+          <div class="profile__text">
+            <strong>{{ c.nombre }}</strong>
+            <span>Propietario</span>
+          </div>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Usuario</dt><dd>{{ c.usuario }}</dd></div>
+          <div><dt>Correo</dt><dd>{{ c.email || '—' }}</dd></div>
+          <div><dt>Teléfono</dt><dd>{{ c.telefono || '—' }}</dd></div>
+          <div><dt>Ciudad</dt><dd>{{ c.ciudadNombre || '—' }}</dd></div>
+        </dl>
+      } @else {
+        <p class="muted">Cargando tu cuenta...</p>
+      }
+    </section>
+
+    <!-- Mi plan -->
+    <section class="card" aria-labelledby="cfgPlanTitulo">
+      <div class="card__head">
+        <h2 id="cfgPlanTitulo">Mi plan</h2>
+        @if (estadoPlan(); as e) {
+          <span [class]="'pill pill--' + e.clase">{{ e.texto }}</span>
+        }
+      </div>
+
+      @if (auth.cuenta(); as c) {
+        <p class="plan-name">{{ c.planNombre || 'Sin plan asignado' }}</p>
+
+        <div class="meter-block">
+          <div class="meter__top">
+            <span>Propiedades</span>
+            <strong>{{ usoPropiedades().actual }}{{ usoPropiedades().limite ? ' de ' + usoPropiedades().limite : ' · sin límite' }}</strong>
+          </div>
+          @if (usoPropiedades().limite) {
+            <div class="meter" [class]="'meter meter--' + usoPropiedades().nivel" role="meter" aria-label="Propiedades usadas"
+              [attr.aria-valuenow]="usoPropiedades().actual" aria-valuemin="0" [attr.aria-valuemax]="usoPropiedades().limite">
+              <span class="meter__fill" [style.width.%]="usoPropiedades().pct"></span>
+            </div>
+          }
+        </div>
+
+        <div class="meter-block">
+          <div class="meter__top">
+            <span>Habitaciones</span>
+            <strong>{{ usoHabitaciones().actual }}{{ usoHabitaciones().limite ? ' de ' + usoHabitaciones().limite : ' · sin límite' }}</strong>
+          </div>
+          @if (usoHabitaciones().limite) {
+            <div class="meter" [class]="'meter meter--' + usoHabitaciones().nivel" role="meter" aria-label="Habitaciones usadas"
+              [attr.aria-valuenow]="usoHabitaciones().actual" aria-valuemin="0" [attr.aria-valuemax]="usoHabitaciones().limite">
+              <span class="meter__fill" [style.width.%]="usoHabitaciones().pct"></span>
+            </div>
+          }
+        </div>
+
+        @if (usoPropiedades().nivel === 'full' || usoHabitaciones().nivel === 'full') {
+          <p class="note note--warn">Llegaste al límite de tu plan. Para agregar más, pide cambiar de plan.</p>
+        }
+      } @else {
+        <p class="muted">Cargando tu plan...</p>
+      }
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <!-- Contraseña -->
+    <section class="card" aria-labelledby="cfgPassTitulo">
+      <div class="card__head">
+        <h2 id="cfgPassTitulo">Cambiar contraseña</h2>
+      </div>
+
+      <app-cambiar-password />
+    </section>
+
+    <!-- Avisos -->
+    <section class="card" aria-labelledby="cfgAvisosTitulo">
+      <div class="card__head">
+        <h2 id="cfgAvisosTitulo">Notificaciones</h2>
+      </div>
+      <p class="muted muted--tight">Elige qué avisos quieres ver en la campana.</p>
+
+      <ul class="toggles">
+        @for (a of avisos; track a.tipo) {
+          <li class="toggle-row">
+            <div class="toggle-row__text">
+              <strong id="cfgAviso-{{ a.tipo }}">{{ a.titulo }}</strong>
+              <span>{{ a.descripcion }}</span>
+            </div>
+            <button type="button" class="switch" role="switch"
+              [attr.aria-checked]="notificaciones.preferencias()[a.tipo]"
+              [attr.aria-labelledby]="'cfgAviso-' + a.tipo"
+              [class.is-on]="notificaciones.preferencias()[a.tipo]"
+              (click)="toggleAviso(a.tipo)">
+              <span class="switch__knob"></span>
+            </button>
+          </li>
+        }
+      </ul>
+
+      <button type="button" class="btn-text btn-text--left" (click)="restablecerLeidos()">VOLVER A MOSTRAR AVISOS LEÍDOS</button>
+    </section>
+  </div>
+
+  <!-- Ayuda y soporte -->
+  <section class="card" aria-labelledby="cfgSoporteTitulo">
+    <div class="card__head">
+      <h2 id="cfgSoporteTitulo">Ayuda y soporte</h2>
+    </div>
+    <p class="muted muted--tight">¿Tienes una duda o un problema? Escríbenos y te respondemos por aquí.</p>
+
+    <div class="support">
+      <form class="form" (ngSubmit)="enviarConsulta()" novalidate>
+        <div class="field">
+          <label for="spAsunto">Asunto</label>
+          <input id="spAsunto" name="spAsunto" type="text" autocomplete="off" [attr.maxlength]="asuntoMax"
+            placeholder="Ej. No puedo agregar una habitación"
+            [ngModel]="asunto()" (ngModelChange)="asunto.set($event)"
+            [attr.aria-invalid]="consultaErrors().asunto ? 'true' : null" />
+          @if (consultaErrors().asunto) { <small class="field__error" role="alert">{{ consultaErrors().asunto }}</small> }
+        </div>
+
+        <div class="field">
+          <label for="spPrioridad">Prioridad</label>
+          <select id="spPrioridad" name="spPrioridad" [ngModel]="prioridad()" (ngModelChange)="prioridad.set($event)">
+            @for (p of prioridades; track p.value) { <option [value]="p.value">{{ p.label }}</option> }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="spMensaje">Mensaje</label>
+          <textarea id="spMensaje" name="spMensaje" rows="4" [attr.maxlength]="mensajeMax"
+            placeholder="Cuéntanos qué pasó y qué esperabas que pasara..."
+            [ngModel]="mensaje()" (ngModelChange)="mensaje.set($event)"
+            [attr.aria-invalid]="consultaErrors().mensaje ? 'true' : null"></textarea>
+          <small class="field__hint">{{ mensaje().length }}/{{ mensajeMax }}</small>
+          @if (consultaErrors().mensaje) { <small class="field__error" role="alert">{{ consultaErrors().mensaje }}</small> }
+        </div>
+
+        @if (consultaServerError()) {
+          <p class="modal-error" role="alert">{{ consultaServerError() }}</p>
+        }
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn--indigo" [disabled]="enviando()">{{ enviando() ? 'ENVIANDO...' : 'ENVIAR CONSULTA' }}</button>
+        </div>
+      </form>
+
+      <div class="support__list">
+        <h3>Tus consultas</h3>
+
+        @if (consultasLoading()) {
+          <p class="muted">Cargando...</p>
+        } @else if (consultasError()) {
+          <p class="muted muted--error" role="alert">{{ consultasError() }}</p>
+        } @else if (consultas().length === 0) {
+          <p class="muted">Aún no has enviado consultas.</p>
+        } @else {
+          @for (c of consultas(); track c.id) {
+            <article class="ticket">
+              <div class="ticket__top">
+                <strong>{{ c.asunto }}</strong>
+                <span class="pill" [class.pill--ok]="c.estado === 'RESUELTO'" [class.pill--info]="c.estado === 'ABIERTO'">
+                  {{ c.estado === 'RESUELTO' ? 'Resuelta' : 'Abierta' }}
+                </span>
+              </div>
+              <span class="ticket__meta">{{ formatDate(c.createdAt) }} · Prioridad {{ prioridadLabel(c.prioridad).toLowerCase() }}</span>
+              <p class="ticket__msg">{{ c.mensaje }}</p>
+              @if (c.respuesta) {
+                <div class="ticket__reply">
+                  <strong>Respuesta del equipo · {{ formatDate(c.respondidoEn) }}</strong>
+                  <p>{{ c.respuesta }}</p>
+                </div>
+              }
+            </article>
+          }
+        }
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,112 @@
+<div class="page">
+  <section class="summary" aria-label="Resumen de contratos">
+    <div class="summary__card summary__card--ok">
+      <span class="summary__label">Contratos activos</span>
+      <span class="summary__value">{{ activos() }}</span>
+    </div>
+    <div class="summary__card summary__card--warn">
+      <span class="summary__label">Por vencer (30 días)</span>
+      <span class="summary__value">{{ porVencer() }}</span>
+    </div>
+    <div class="summary__card">
+      <span class="summary__label">Total de contratos</span>
+      <span class="summary__value">{{ contratos().length }}</span>
+    </div>
+  </section>
+
+  <div class="filters-row">
+    <div class="filters__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+      <input
+        type="search"
+        aria-label="Buscar por inquilino"
+        placeholder="Buscar por inquilino..."
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event); pager.reset()"
+      />
+    </div>
+
+    <div class="filters__right">
+      <select class="filters__select" aria-label="Filtrar por propiedad" [ngModel]="propiedadFilter()" (ngModelChange)="propiedadFilter.set($event); pager.reset()">
+        <option value="todas">Todas las propiedades</option>
+        @for (p of propiedades(); track p.id) {
+          <option [value]="p.id">{{ p.nombre }}</option>
+        }
+      </select>
+      <select class="filters__select" aria-label="Filtrar por estado" [ngModel]="estadoFilter()" (ngModelChange)="estadoFilter.set($event); pager.reset()">
+        <option value="TODOS">Todos los estados</option>
+        <option value="ACTIVO">Activos</option>
+        <option value="FINALIZADO">Finalizados</option>
+        <option value="RESCINDIDO">Rescindidos</option>
+      </select>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <section class="grid" aria-busy="true" aria-label="Cargando contratos">
+      @for (n of [1, 2, 3, 4]; track n) {
+        <div class="skeleton-card"><span class="skeleton skeleton--sm"></span><span class="skeleton skeleton--lg"></span><span class="skeleton skeleton--md"></span></div>
+      }
+    </section>
+  } @else if (loadError()) {
+    <div class="state state--error" role="alert">
+      <p>{{ loadError() }}</p>
+      <button type="button" class="btn btn--indigo" (click)="load()">Reintentar</button>
+    </div>
+  } @else if (contratos().length === 0) {
+    <div class="state"><p>No hay contratos registrados. Se crean al registrar un inquilino.</p></div>
+  } @else if (filtered().length === 0) {
+    <div class="state"><p>Ningún contrato coincide con la búsqueda o los filtros.</p></div>
+  } @else {
+    <section class="table">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Inquilino</th>
+            <th>Ubicación</th>
+            <th>Vigencia</th>
+            <th>Renta / Garantía</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of pager.items(); track c.id) {
+            <tr>
+              <td data-label="Inquilino"><strong>{{ c.inquilinoNombre }}</strong></td>
+
+              <td data-label="Ubicación">
+                <div class="lugar">
+                  <strong>{{ c.propiedadNombre }}</strong>
+                  <span>Hab. {{ c.habitacionNumero }}</span>
+                </div>
+              </td>
+
+              <td data-label="Vigencia">
+                <div class="fechas">
+                  <span>{{ plazoLabel(c.plazo) }}</span>
+                  <span>{{ formatDate(c.fechaInicio) }} – {{ formatDate(c.fechaFin) }}</span>
+                  @if (aviso(c); as a) {
+                    <span [class]="a.vencido ? 'aviso aviso--vencido' : 'aviso aviso--pronto'">{{ a.texto }}</span>
+                  }
+                </div>
+              </td>
+
+              <td data-label="Renta / Garantía">
+                <div class="fechas">
+                  <span><strong class="money">{{ formatMoney(c.rentaMensual ?? 0) }}</strong> / mes</span>
+                  <span>Garantía: {{ formatMoney(c.depositoGarantia ?? 0) }}</span>
+                </div>
+              </td>
+
+              <td data-label="Estado">
+                <span [class]="'badge badge--contrato-' + c.estado.toLowerCase()">{{ estadoLabel(c.estado) }}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <app-pagination [pager]="pager" />
+  }
+</div>

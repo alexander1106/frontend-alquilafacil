@@ -1,0 +1,116 @@
+<header class="ah-header">
+  <button type="button" class="ah-menu" (click)="menuToggle.emit()" [attr.aria-expanded]="menuOpen" aria-label="Abrir menú de navegación">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg>
+  </button>
+
+  <div class="ah-header__title">
+    <h1>{{ title }}</h1>
+    <p>{{ today }}</p>
+  </div>
+
+  <div class="ah-header__actions">
+    <app-busqueda-global />
+
+    <!-- Notificaciones -->
+    <div class="ah-pop-anchor">
+      <button
+        type="button"
+        class="ah-bell"
+        (click)="toggle('notificaciones')"
+        aria-haspopup="dialog"
+        [attr.aria-expanded]="panel() === 'notificaciones'"
+        [attr.aria-label]="unread > 0 ? 'Notificaciones, ' + unread + ' sin leer' : 'Notificaciones'"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
+        @if (unread > 0) {
+          <span class="ah-bell__badge">{{ unread > 9 ? '9+' : unread }}</span>
+        }
+      </button>
+
+      @if (panel() === 'notificaciones') {
+        <div class="ah-pop ah-pop--notif" role="dialog" aria-label="Notificaciones">
+          <div class="ah-pop__head">
+            <strong>Notificaciones</strong>
+            @if (unread > 0) {
+              <button type="button" class="ah-pop__link" (click)="markAllRead.emit()">Marcar todas como leídas</button>
+            }
+          </div>
+
+          <div class="ah-notif-list">
+            @if (notificationsLoading && notifications.length === 0) {
+              <p class="ah-pop__empty">Buscando avisos...</p>
+            } @else if (notifications.length === 0) {
+              <p class="ah-pop__empty">Estás al día: no tienes avisos pendientes.</p>
+            } @else {
+              @for (n of notifications; track n.id) {
+                <button type="button" class="ah-notif" [class.is-unread]="!n.leida" (click)="select(n)">
+                  <span [class]="'ah-notif__dot ah-notif__dot--' + n.nivel" aria-hidden="true"></span>
+                  <span class="ah-notif__body">
+                    <span class="ah-notif__top">
+                      <span class="ah-notif__title">{{ n.titulo }}</span>
+                      <span class="ah-notif__tipo">{{ tipoLabel[n.tipo] }}</span>
+                    </span>
+                    <span class="ah-notif__detail">{{ n.detalle }}</span>
+                  </span>
+                </button>
+              }
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Perfil -->
+    <div class="ah-pop-anchor">
+      <button
+        type="button"
+        class="ah-profile"
+        (click)="toggle('perfil')"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="panel() === 'perfil'"
+        aria-label="Menú de perfil"
+      >
+        <span class="ah-profile__avatar">{{ initial }}</span>
+        <span class="ah-profile__name">{{ ownerName }}</span>
+        <svg class="ah-profile__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+
+      @if (panel() === 'perfil') {
+        <div class="ah-pop ah-pop--perfil" role="menu">
+          <div class="ah-pop__user">
+            <span class="ah-profile__avatar ah-profile__avatar--lg">{{ initial }}</span>
+            <span class="ah-pop__user-text">
+              <strong>{{ ownerName }}</strong>
+              @if (ownerPlan) {
+                <span>{{ ownerPlan }}</span>
+              }
+            </span>
+          </div>
+
+          <button type="button" role="menuitem" class="ah-pop__item" (click)="openNotifications()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
+            Notificaciones
+            @if (unread > 0) {
+              <span class="ah-pop__count">{{ unread }}</span>
+            }
+          </button>
+          <button type="button" role="menuitem" class="ah-pop__item" (click)="goTo('/admin/propiedades')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 9h1" /><path d="M9 13h1" /><path d="M14 9h1" /><path d="M14 13h1" /></svg>
+            Mis propiedades
+          </button>
+          <button type="button" role="menuitem" class="ah-pop__item" (click)="goTo('/catalogo')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+            Ver catálogo público
+          </button>
+
+          <div class="ah-pop__sep"></div>
+
+          <button type="button" role="menuitem" class="ah-pop__item ah-pop__item--danger" (click)="signOut()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
+            Cerrar sesión
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</header>

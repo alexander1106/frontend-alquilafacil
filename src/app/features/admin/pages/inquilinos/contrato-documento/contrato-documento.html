@@ -1,0 +1,148 @@
+<div class="overlay" (click)="onOverlayClick($event)">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ctoDocTitle">
+    <header class="dialog__head">
+      <div class="dialog__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /><path d="M8 13h8" /><path d="M8 17h8" /></svg>
+      </div>
+      <div class="dialog__title">
+        <h2 id="ctoDocTitle">Contrato Oficial de Arrendamiento</h2>
+        <span>Hab. {{ inquilino().habitacionNumero }} • {{ inquilino().nombre }}</span>
+      </div>
+      <div class="dialog__actions">
+        <button type="button" class="act" (click)="print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></svg>
+          Imprimir / PDF
+        </button>
+        <a class="act act--wa" [href]="whatsappUrl()" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" /></svg>
+          WhatsApp
+        </a>
+        <button #closeBtn type="button" class="act act--icon" (click)="close.emit()" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="dialog__body">
+      <article class="doc">
+        <div class="doc__top">
+          <span class="doc__badge">Conforme a la legislación peruana • Ley N° 30933</span>
+          <h1>CONTRATO PRIVADO DE ARRENDAMIENTO DE HABITACIÓN</h1>
+          <p class="doc__sub">INMUEBLE: {{ inquilino().propiedadNombre }}{{ ciudad() ? ' • ' + ciudad() : '' }}</p>
+        </div>
+
+        <div class="doc__resumen">
+          <p><b>Inmueble:</b> {{ inquilino().propiedadNombre }}{{ propiedad()?.direccion ? ' (' + propiedad()!.direccion + ')' : '' }}</p>
+          <p><b>Habitación:</b> N° {{ inquilino().habitacionNumero }}{{ habitacion() ? ' (Piso ' + habitacion()!.piso + ', Tipo ' + habitacion()!.tipo + ')' : '' }}</p>
+          <p><b>Renta Mensual:</b> {{ renta() != null ? formatMoney(renta()!) : '—' }}</p>
+          <p><b>Garantía:</b> {{ formatMoney(deposito()) }}</p>
+          <p class="doc__resumen-wide"><b>Vigencia:</b> {{ fechaLarga(contrato().fechaInicio) }} al {{ fechaLarga(contrato().fechaFin) }}</p>
+        </div>
+
+        <p class="doc__p">
+          Conste por el presente documento privado el <b>Contrato de Arrendamiento de Habitación</b> que celebran de una parte
+          don/doña <b>{{ propietarioNombre() || '________________' }} (Propietario)</b>{{ propietarioDni() ? ', con DNI N° ' + propietarioDni() : '' }}{{ propiedad()?.direccion ? ', con domicilio en ' + propiedad()!.direccion : '' }},
+          a quien en adelante se le denominará <b>EL ARRENDADOR</b>; y de otra parte don/doña <b>{{ inquilino().nombre }}</b>,
+          identificado(a) con documento N° <b>{{ inquilino().dni }}</b> y teléfono de contacto <b>{{ inquilino().telefono }}</b>,
+          a quien en adelante se le denominará <b>EL ARRENDATARIO</b>; en los términos y condiciones siguientes:
+        </p>
+
+        <h3>PRIMERA: OBJETO DEL ARRENDAMIENTO</h3>
+        <p class="doc__p">
+          EL ARRENDADOR otorga en arrendamiento a favor de EL ARRENDATARIO la <b>Habitación N° {{ inquilino().habitacionNumero }}</b>
+          ubicada en el inmueble {{ propiedad()?.direccion ? 'sito en ' : 'denominado ' }}<b>{{ propiedad()?.direccion || inquilino().propiedadNombre }}</b>{{ ciudad() ? ', ciudad de ' : '' }}<b>{{ ciudad() }}</b>.
+          La habitación se entrega para uso estrictamente habitacional personal.
+        </p>
+
+        <h3>SEGUNDA: PLAZO DE VIGENCIA</h3>
+        <p class="doc__p">
+          El plazo forzoso del presente contrato es del <b>{{ fechaLarga(contrato().fechaInicio) }}</b> hasta el <b>{{ fechaLarga(contrato().fechaFin) }}</b>.
+          Llegada la fecha de vencimiento, el contrato concluye de pleno derecho sin necesidad de aviso previo judicial ni extrajudicial,
+          salvo renovación acordada por escrito.
+        </p>
+
+        <h3>TERCERA: MERCED CONDUCTIVA (RENTA) Y FECHA DE PAGO</h3>
+        <p class="doc__p">
+          El monto mensual de la merced conductiva se fija de mutuo acuerdo en la suma de <b>{{ renta() != null ? formatMoney(renta()!) + ' (soles)' : '________' }}</b>.
+          Dicha renta será cancelada por mensualidades adelantadas a más tardar el <b>día {{ inquilino().diaPago }} de cada mes</b>
+          mediante efectivo, transferencia bancaria o aplicativos de pago autorizados (Yape / Plin).
+        </p>
+
+        <h3>CUARTA: DEPÓSITO DE GARANTÍA</h3>
+        @if (deposito() > 0) {
+          <p class="doc__p">
+            A la firma del presente contrato, EL ARRENDATARIO entrega la suma de <b>{{ formatMoney(deposito()) }} (soles)</b> en calidad de garantía,
+            que servirá para responder ante cualquier daño imputable a la habitación, desperfectos o deudas pendientes. Este fondo no devengará
+            intereses y será devuelto al concluir el contrato previa verificación de entrega del bien en las mismas condiciones recibidas.
+          </p>
+        } @else {
+          <p class="doc__p">Las partes acuerdan que no se pacta depósito de garantía para el presente arrendamiento.</p>
+        }
+
+        @for (c of extras(); track c.key) {
+          @switch (c.key) {
+            @case ('allanamiento') {
+              <h3>{{ c.ordinal }}: CLÁUSULA DE ALLANAMIENTO A FUTURO Y LEY N° 30933</h3>
+              <p class="doc__p">
+                Conforme al <b>Artículo 594 del Código Procesal Civil</b> y a los alcances de la <b>Ley N° 30933</b> (Ley que regula el procedimiento
+                especial de desalojo con intervención notarial y judicial), EL ARRENDATARIO se allana de forma voluntaria, expresa e incondicional
+                a la inmediata restitución y desocupación de la habitación arrendada ante el vencimiento del plazo convenido o por resolución de
+                contrato debido al incumplimiento de pago de la renta mensual.
+              </p>
+            }
+            @case ('servicios') {
+              <h3>{{ c.ordinal }}: SERVICIOS BÁSICOS INCLUIDOS</h3>
+              <p class="doc__p">La renta incluye los servicios de luz, agua potable y conexión de internet WiFi.</p>
+            }
+            @case ('subarriendo') {
+              <h3>{{ c.ordinal }}: PROHIBICIÓN EXPRESA DE SUBARRENDAMIENTO</h3>
+              <p class="doc__p">
+                Queda expresamente prohibido a EL ARRENDATARIO subarrendar, ceder o transferir total o parcialmente la habitación, así como
+                darle un uso distinto al pactado.
+              </p>
+            }
+            @case ('convivencia') {
+              <h3>{{ c.ordinal }}: NORMAS DE CONVIVENCIA Y SILENCIO NOCTURNO</h3>
+              <p class="doc__p">
+                EL ARRENDATARIO se obliga a respetar las normas de convivencia del inmueble y a guardar silencio a partir de las
+                <b>10:00 PM</b>, evitando cualquier perturbación a los demás ocupantes.
+              </p>
+            }
+            @case ('condiciones') {
+              <h3>{{ c.ordinal }}: CONDICIONES ADICIONALES</h3>
+              <p class="doc__p doc__p--pre">{{ contrato().condicionesAdicionales }}</p>
+            }
+          }
+        }
+
+        <p class="doc__cierre">
+          En señal de conformidad y pleno conocimiento de todas y cada una de las cláusulas, ambas partes firman el presente contrato
+          en duplicado{{ ciudad() ? ' en la ciudad de ' + ciudad() : '' }}, el {{ fechaLarga(contrato().fechaInicio) }}.
+        </p>
+
+        <div class="doc__firmas">
+          <div class="firma">
+            <span class="firma__linea"></span>
+            <strong>{{ (propietarioNombre() || 'EL ARRENDADOR').toUpperCase() }}{{ propietarioNombre() ? ' (PROPIETARIO)' : '' }}</strong>
+            @if (propietarioDni()) { <span class="firma__dni">DNI: {{ propietarioDni() }}</span> }
+            <span class="firma__rol">EL ARRENDADOR</span>
+          </div>
+          <div class="firma">
+            <span class="firma__linea"></span>
+            <strong>{{ inquilino().nombre.toUpperCase() }}</strong>
+            <span class="firma__dni">DNI: {{ inquilino().dni }}</span>
+            <span class="firma__rol">EL ARRENDATARIO</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <footer class="dialog__foot">
+      <span class="dialog__note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg>
+        Documento privado de arrendamiento generado a partir de los datos del contrato
+      </span>
+      <button type="button" class="btn-close" (click)="close.emit()">Cerrar</button>
+    </footer>
+  </div>
+</div>

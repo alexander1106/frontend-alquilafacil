@@ -1,0 +1,117 @@
+:host {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: block;
+}
+
+.sh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #0b0a1f;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 16px 28px;
+}
+
+/* Botón hamburguesa: solo en pantallas pequeñas */
+.sh-menu {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f3f8;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.sh-menu svg {
+  width: 20px;
+  height: 20px;
+}
+.sh-menu:focus-visible,
+.sh-btn:focus-visible {
+  outline: 3px solid rgba(139, 92, 246, 0.6);
+  outline-offset: 2px;
+}
+
+.sh-header__status {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c8cad9;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.sh-header__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sh-header__dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+}
+
+.sh-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.sh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.sh-btn:hover {
+  opacity: 0.9;
+}
+.sh-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.sh-btn--dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f3f8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 900px) {
+  .sh-header {
+    padding: 12px 16px;
+  }
+  .sh-menu {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .sh-header__sedes {
+    display: none;
+  }
+  .sh-btn {
+    padding: 10px 12px;
+  }
+  .sh-btn__label {
+    display: none;
+  }
+}

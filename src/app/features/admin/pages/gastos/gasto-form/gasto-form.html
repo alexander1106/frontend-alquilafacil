@@ -1,0 +1,80 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div #dialog class="modal-card" role="dialog" aria-modal="true" aria-labelledby="gastoFormTitle">
+    <div class="modal-card__header">
+      <h2 id="gastoFormTitle">{{ gasto() ? 'Editar Gasto' : 'Nuevo Gasto' }}</h2>
+      <button type="button" class="modal-card__close" (click)="cancel.emit()" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+
+    <form class="modal-form" (ngSubmit)="submit()" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="gastoPropiedad">Propiedad *</label>
+          <select #firstField id="gastoPropiedad" name="gastoPropiedad"
+            [ngModel]="propiedadId()" (ngModelChange)="propiedadId.set($event)"
+            [attr.aria-invalid]="errors().propiedad || serverErrorFor('propiedad') ? 'true' : null">
+            <option [ngValue]="null" disabled>{{ propiedades().length ? 'Selecciona una propiedad' : 'No tienes propiedades' }}</option>
+            @for (p of propiedades(); track p.id) {
+              <option [ngValue]="p.id">{{ propiedadLabel(p) }}</option>
+            }
+          </select>
+          @if (errors().propiedad || serverErrorFor('propiedad')) {
+            <small class="field__error" role="alert">{{ errors().propiedad || serverErrorFor('propiedad') }}</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="gastoCategoria">Categoría</label>
+          <select id="gastoCategoria" name="gastoCategoria" [ngModel]="categoria()" (ngModelChange)="categoria.set($event)">
+            @for (c of categorias; track c.value) { <option [value]="c.value">{{ c.label }}</option> }
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="gastoDescripcion">Descripción *</label>
+        <input id="gastoDescripcion" name="gastoDescripcion" type="text" autocomplete="off" placeholder="Ej. Recibo de luz de octubre"
+          [attr.maxlength]="descripcionMax" [ngModel]="descripcion()" (ngModelChange)="descripcion.set($event)"
+          [attr.aria-invalid]="errors().descripcion || serverErrorFor('descripcion') ? 'true' : null" />
+        <small class="field__counter">{{ descripcion().length }}/{{ descripcionMax }}</small>
+        @if (errors().descripcion || serverErrorFor('descripcion')) {
+          <small class="field__error" role="alert">{{ errors().descripcion || serverErrorFor('descripcion') }}</small>
+        }
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="gastoMonto">Monto (S/) *</label>
+          <input id="gastoMonto" name="gastoMonto" type="number" min="0" step="0.01" inputmode="decimal" placeholder="120.00"
+            [ngModel]="monto()" (ngModelChange)="monto.set($event)"
+            [attr.aria-invalid]="errors().monto || serverErrorFor('monto') ? 'true' : null" />
+          @if (errors().monto || serverErrorFor('monto')) {
+            <small class="field__error" role="alert">{{ errors().monto || serverErrorFor('monto') }}</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="gastoFecha">Fecha *</label>
+          <input id="gastoFecha" name="gastoFecha" type="date"
+            [ngModel]="fecha()" (ngModelChange)="fecha.set($event)"
+            [attr.aria-invalid]="errors().fecha || serverErrorFor('fecha') ? 'true' : null" />
+          @if (errors().fecha || serverErrorFor('fecha')) {
+            <small class="field__error" role="alert">{{ errors().fecha || serverErrorFor('fecha') }}</small>
+          }
+        </div>
+      </div>
+
+      @if (serverError() && !serverField()) {
+        <p class="modal-error" role="alert">{{ serverError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button type="button" class="btn-text" (click)="cancel.emit()" [disabled]="saving()">CANCELAR</button>
+        <button type="submit" class="btn btn--indigo" [disabled]="saving()">
+          {{ saving() ? 'GUARDANDO...' : (gasto() ? 'GUARDAR CAMBIOS' : 'REGISTRAR GASTO') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

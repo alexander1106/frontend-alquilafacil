@@ -1,0 +1,95 @@
+<div class="sa-login">
+  <div class="sa-login__glow sa-login__glow--top"></div>
+  <div class="sa-login__glow sa-login__glow--bottom"></div>
+
+  <main class="sa-card">
+    <div class="sa-card__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Z" />
+        <path d="M5 19h14" />
+      </svg>
+    </div>
+
+    <h1 class="sa-card__title">Iniciar Sesión Super Admin</h1>
+    <p class="sa-card__subtitle">Ingresa tus credenciales maestras para acceder al panel de control de la plataforma.</p>
+
+    @if (notice) {
+      <p class="sa-notice" role="status">{{ notice }}</p>
+    }
+
+    <form class="sa-form" (ngSubmit)="submit()" novalidate>
+      <div class="sa-field">
+        <label for="loginUsuario">Usuario o Correo Electrónico</label>
+        <div class="sa-input" [class.is-invalid]="usuarioError()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 7 10 6 10-6" /></svg>
+          <input
+            #usuarioInput
+            id="loginUsuario"
+            name="loginUsuario"
+            placeholder="usuario o correo@ejemplo.com"
+            type="text"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            [ngModel]="usuario()"
+            (ngModelChange)="usuario.set($event)"
+            [attr.aria-invalid]="usuarioError() ? 'true' : null"
+            [attr.aria-describedby]="usuarioError() ? 'loginUsuarioError' : null"
+          />
+        </div>
+        @if (usuarioError()) {
+          <small id="loginUsuarioError" class="sa-field__error" role="alert">{{ usuarioError() }}</small>
+        }
+      </div>
+
+      <div class="sa-field">
+        <label for="loginPassword">Contraseña</label>
+        <div class="sa-input" [class.is-invalid]="passwordError()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          <input
+            #passwordInput
+            id="loginPassword"
+            name="loginPassword"
+            placeholder="••••••••••••"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            autocomplete="current-password"
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+            [attr.aria-invalid]="passwordError() ? 'true' : null"
+            [attr.aria-describedby]="passwordError() ? 'loginPasswordError' : null"
+          />
+          <button
+            type="button"
+            class="sa-input__toggle"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="passwordVisible() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            [attr.aria-pressed]="passwordVisible()"
+          >
+            @if (!passwordVisible()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" /><path d="M6.61 6.61A13.53 13.53 0 0 0 2 11s3.5 7 10 7a9.24 9.24 0 0 0 5.39-1.61" /><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" /><path d="m2 2 20 20" /></svg>
+            }
+          </button>
+        </div>
+        @if (passwordError()) {
+          <small id="loginPasswordError" class="sa-field__error" role="alert">{{ passwordError() }}</small>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <p class="sa-error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" class="sa-submit" [disabled]="loading()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg>
+        <span>{{ loading() ? 'Verificando...' : 'Ingresar como Super Administrador' }}</span>
+        @if (!loading()) {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        }
+      </button>
+
+
+    </form>
+  </main>
+</div>

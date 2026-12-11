@@ -1,0 +1,203 @@
+<div class="page">
+  <div class="filters-row">
+    <div class="filters__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+      <input
+        type="search"
+        aria-label="Buscar habitación por número o tipo"
+        placeholder="Buscar por número o tipo..."
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event); pager.reset()"
+      />
+    </div>
+
+    <div class="filters__right">
+      <select class="filters__select" aria-label="Filtrar por propiedad" [ngModel]="propiedadFilter()" (ngModelChange)="propiedadFilter.set($event); pager.reset()">
+        <option value="todas">Todas las propiedades</option>
+        @for (p of propiedades(); track p.id) {
+          <option [value]="p.id">{{ p.nombre }}</option>
+        }
+      </select>
+      <select class="filters__select" aria-label="Filtrar por estado" [ngModel]="estadoFilter()" (ngModelChange)="estadoFilter.set($event); pager.reset()">
+        <option value="todos">Todos los estados</option>
+        @for (e of estados; track e.value) {
+          <option [value]="e.value">{{ e.label }}</option>
+        }
+      </select>
+      @if (counterLabel(); as counter) {
+        <span class="quota__chip" [class.quota__chip--full]="limitReached()" title="Habitaciones usadas de tu plan">{{ counter }}</span>
+      }
+      <button
+        type="button"
+        class="btn btn--indigo"
+        (click)="openCreate()"
+        [disabled]="limitReached()"
+        [attr.aria-describedby]="limitReached() ? 'habLimitMessage' : null"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+        Nueva Habitación
+      </button>
+    </div>
+  </div>
+
+  @if (limitReached()) {
+    <p id="habLimitMessage" class="quota__alert" role="status">
+      Alcanzaste el límite de habitaciones de tu plan. Contacta al administrador para ampliarlo.
+    </p>
+  }
+
+  @if (loading()) {
+    <section class="grid" aria-busy="true" aria-label="Cargando habitaciones">
+      @for (n of [1, 2, 3, 4]; track n) {
+        <div class="skeleton-card"><span class="skeleton skeleton--photo"></span><span class="skeleton skeleton--md"></span><span class="skeleton skeleton--sm"></span></div>
+      }
+    </section>
+  } @else if (loadError()) {
+    <div class="state state--error" role="alert">
+      <p>{{ loadError() }}</p>
+      <button type="button" class="btn btn--indigo" (click)="load()">Reintentar</button>
+    </div>
+  } @else if (habitaciones().length === 0) {
+    <div class="state"><p>No hay habitaciones registradas</p></div>
+  } @else if (filtered().length === 0) {
+    <div class="state"><p>Ninguna habitación coincide con la búsqueda o los filtros.</p></div>
+  } @else {
+    <section class="grid">
+      @for (h of pager.items(); track h.id) {
+        <article class="card">
+          <div class="card__photo" [style.--hue]="photoHue(h)">
+            @if (h.portada) {
+              <img class="card__img" [src]="fotoUrl(h.portada)" [alt]="'Foto de la habitación ' + h.numero" loading="lazy" (error)="$any($event.target).style.display = 'none'" />
+            }
+            <svg class="card__photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16" /><path d="M2 8h18a2 2 0 0 1 2 2v10" /><path d="M2 17h20" /><path d="M6 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2" /></svg>
+            <span class="card__number">Hab. {{ h.numero }}</span>
+            <span class="card__photos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" /></svg>
+              {{ h.fotos.length }} {{ h.fotos.length === 1 ? 'foto' : 'fotos' }}
+            </span>
+            <span class="card__property">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+              {{ h.propiedadNombre }}{{ h.ciudadNombre ? ' · ' + h.ciudadNombre : '' }}
+            </span>
+          </div>
+
+          <div class="card__body">
+            <div class="card__pills">
+              <select
+                class="estado-select"
+                [class]="'estado-select estado-select--' + h.estado.toLowerCase()"
+                [value]="h.estado"
+                [disabled]="updatingIds().has(h.id)"
+                [attr.aria-label]="'Estado de la habitación ' + h.numero"
+                (change)="changeEstado(h, $any($event.target).value, $any($event.target))"
+              >
+                @for (e of estados; track e.value) {
+                  <option [value]="e.value" [selected]="e.value === h.estado">{{ e.label }}</option>
+                }
+              </select>
+              <span class="pill pill--plain">{{ h.tipo }}</span>
+              <span class="pill pill--plain">Piso {{ h.piso }}</span>
+
+              <div class="card__menu">
+                <button
+                  type="button"
+                  class="card__menu-btn"
+                  (click)="toggleMenu(h.id, $event)"
+                  aria-haspopup="menu"
+                  [attr.aria-expanded]="menuOpenId() === h.id"
+                  [attr.aria-label]="'Acciones de ' + h.numero"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="12" cy="19" r="1.7" /></svg>
+                </button>
+                @if (menuOpenId() === h.id) {
+                  <div class="card__menu-list" role="menu" (click)="$event.stopPropagation()">
+                    <button type="button" role="menuitem" (click)="openEdit(h)">Editar</button>
+                    <button type="button" role="menuitem" class="danger" (click)="askDelete(h)">Eliminar</button>
+                  </div>
+                }
+              </div>
+            </div>
+
+            @if (h.descripcion) {
+              <p class="card__desc">{{ h.descripcion }}</p>
+            }
+
+            <div class="card__tags">
+              @for (s of visibleServicios(h); track s) {
+                <span class="tag">{{ s }}</span>
+              }
+              @if (extraServicios(h) > 0) {
+                <span class="tag-more">+{{ extraServicios(h) }}</span>
+              }
+            </div>
+
+            <div class="card__price-row">
+              <div>
+                <span class="card__price-label">ALQUILER</span>
+                <strong class="card__price">{{ formatMoney(h.precioMensual) }}</strong>
+              </div>
+              <div class="card__buttons">
+                <button type="button" class="round-btn" (click)="share(h)" [attr.aria-label]="'Compartir habitación ' + h.numero">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4" /><path d="m15.4 6.5-6.8 4" /></svg>
+                </button>
+                <button type="button" class="round-btn" (click)="openEdit(h)" [attr.aria-label]="'Editar ' + h.numero">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="card__footer">
+            <button type="button" class="link" (click)="viewPublic(h)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+              Ver vista pública
+            </button>
+            <button type="button" class="link link--muted" (click)="openHistory(h)">Historial</button>
+          </footer>
+        </article>
+      }
+    </section>
+
+    <app-pagination [pager]="pager" />
+  }
+</div>
+
+@if (formOpen()) {
+  <app-habitacion-form
+    [habitacion]="editing()"
+    [propiedades]="propiedades()"
+    [saving]="saving()"
+    [serverError]="formServerError()"
+    [serverField]="formServerField()"
+    (save)="saveForm($event)"
+    (cancel)="closeForm()"
+  />
+}
+
+@if (deleteTarget(); as target) {
+  <div class="modal-overlay" (click)="onDeleteOverlayClick($event)">
+    <div class="modal-card modal-card--confirm" role="alertdialog" aria-modal="true" aria-labelledby="habDeleteTitle" aria-describedby="habDeleteDesc">
+      <h2 id="habDeleteTitle">Eliminar habitación</h2>
+      <p id="habDeleteDesc" class="modal-text">
+        ¿Seguro que deseas eliminar la habitación <strong>{{ target.numero }}</strong> de {{ target.propiedadNombre }}? Esta acción no se puede deshacer.
+      </p>
+
+      @if (deleteError()) {
+        <p class="modal-error" role="alert">{{ deleteError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button #cancelDeleteBtn type="button" class="btn-text" (click)="closeDelete()" [disabled]="deleting()">CANCELAR</button>
+        @if (deleteConflict()) {
+          <button type="button" class="btn btn--indigo" (click)="markAvailable()" [disabled]="deleting()">
+            {{ deleting() ? 'Cambiando...' : 'Marcar como Disponible' }}
+          </button>
+        } @else {
+          <button type="button" class="btn btn--danger" (click)="confirmDelete()" [disabled]="deleting()">
+            {{ deleting() ? 'Eliminando...' : 'ELIMINAR' }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}

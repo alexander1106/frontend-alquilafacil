@@ -1,0 +1,195 @@
+<div class="page">
+  <header class="page__head">
+    <div class="page__title">
+      <span class="page__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+      </span>
+      <div>
+        <h2>Gestión de Ciudades</h2>
+        <p>Define las ciudades oficiales autorizadas en el sistema para registro de inmuebles y filtros del catálogo público.</p>
+      </div>
+    </div>
+    @if (canWrite) {
+      <button type="button" class="btn btn--indigo" (click)="openCreate()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+        Agregar Nueva Ciudad
+      </button>
+    }
+  </header>
+
+  <section class="stats" aria-label="Resumen de ciudades">
+    <div class="stat">
+      <span class="stat__label stat__label--gray">TOTAL CIUDADES</span>
+      <strong>{{ stats().total }}</strong>
+      <small>Registradas en el sistema</small>
+    </div>
+    <div class="stat">
+      <span class="stat__label stat__label--green">CIUDADES ACTIVAS</span>
+      <strong class="stat__value--green">{{ stats().activas }}</strong>
+      <small>Visibles para propietarios</small>
+    </div>
+    <div class="stat">
+      <span class="stat__label stat__label--orange">DESTACADAS CATÁLOGO</span>
+      <strong class="stat__value--orange">{{ stats().destacadas }}</strong>
+      <small>Prioridad en búsquedas</small>
+    </div>
+    <div class="stat">
+      <span class="stat__label stat__label--indigo">DEPARTAMENTOS</span>
+      <strong class="stat__value--indigo">{{ stats().departamentos }}</strong>
+      <small>Regiones con cobertura</small>
+    </div>
+  </section>
+
+  <section class="filters">
+    <div class="filters__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+      <input
+        type="search"
+        aria-label="Buscar por ciudad, departamento o notas"
+        placeholder="Buscar por ciudad, departamento o notas..."
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event); pager.reset()"
+      />
+    </div>
+
+    <div class="filters__right">
+      <div class="segmented" role="group" aria-label="Filtrar por estado">
+        <button type="button" [class.is-active]="statusFilter() === 'todas'" [attr.aria-pressed]="statusFilter() === 'todas'" (click)="setStatus('todas')">Todas ({{ stats().total }})</button>
+        <button type="button" [class.is-active]="statusFilter() === 'activas'" [attr.aria-pressed]="statusFilter() === 'activas'" (click)="setStatus('activas')">Activas ({{ stats().activas }})</button>
+        <button type="button" [class.is-active]="statusFilter() === 'pausa'" [attr.aria-pressed]="statusFilter() === 'pausa'" (click)="setStatus('pausa')">En Pausa ({{ stats().pausa }})</button>
+      </div>
+
+      <select class="filters__select" aria-label="Filtrar por departamento" [ngModel]="departamentoFilter()" (ngModelChange)="departamentoFilter.set($event); pager.reset()">
+        <option value="todos">Todos los Departamentos</option>
+        @for (d of departamentos; track d) {
+          <option [value]="d">{{ d }}</option>
+        }
+      </select>
+    </div>
+  </section>
+
+  @if (loading()) {
+    <section class="grid" aria-busy="true" aria-label="Cargando ciudades">
+      @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+        <div class="skeleton-card">
+          <span class="skeleton skeleton--md"></span>
+          <span class="skeleton skeleton--sm"></span>
+          <span class="skeleton skeleton--lg"></span>
+        </div>
+      }
+    </section>
+  } @else if (loadError()) {
+    <div class="state state--error" role="alert">
+      <p>{{ loadError() }}</p>
+      <button type="button" class="btn btn--indigo" (click)="load()">Reintentar</button>
+    </div>
+  } @else if (ciudades().length === 0) {
+    <div class="state">
+      <p>No hay ciudades registradas</p>
+      @if (canWrite) {
+        <button type="button" class="btn btn--indigo" (click)="openCreate()">Agregar Nueva Ciudad</button>
+      }
+    </div>
+  } @else if (filtered().length === 0) {
+    <div class="state">
+      <p>Ninguna ciudad coincide con la búsqueda o los filtros.</p>
+    </div>
+  } @else {
+    <section class="grid">
+      @for (c of pager.items(); track c.id) {
+        <article class="card" [class.card--paused]="!c.activo">
+          <header class="card__head">
+            <div class="card__name">
+              <h3>{{ c.nombre }}</h3>
+              @if (c.destacado) {
+                <span class="tag-star">★ Destacada</span>
+              }
+            </div>
+            <span class="badge" [class.badge--on]="c.activo" [class.badge--off]="!c.activo">
+              {{ c.activo ? 'ACTIVA' : 'EN PAUSA' }}
+            </span>
+          </header>
+
+          @if (c.departamento) {
+            <p class="card__dep">Dep. {{ c.departamento }}</p>
+          } @else {
+            <p class="card__dep card__dep--missing">Sin departamento</p>
+          }
+
+          @if (c.notas) {
+            <p class="card__notes">{{ c.notas }}</p>
+          }
+
+          @if (canWrite) {
+            <footer class="card__actions">
+              <button
+                type="button"
+                class="pause-btn"
+                (click)="toggleActivo(c)"
+                [disabled]="togglingIds().has(c.id)"
+                [attr.aria-label]="(c.activo ? 'Pausar ' : 'Activar ') + c.nombre"
+              >
+                @if (c.activo) {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg>
+                } @else {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+                }
+                {{ togglingIds().has(c.id) ? '...' : (c.activo ? 'Pausar' : 'Activar') }}
+              </button>
+
+              <div class="card__buttons">
+                <button type="button" class="icon-btn" (click)="openEdit(c)" [attr.aria-label]="'Editar ' + c.nombre">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
+                </button>
+                <button type="button" class="icon-btn icon-btn--danger" (click)="askDelete(c)" [attr.aria-label]="'Eliminar ' + c.nombre">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /></svg>
+                </button>
+              </div>
+            </footer>
+          }
+        </article>
+      }
+    </section>
+
+    <app-pagination [pager]="pager" />
+  }
+</div>
+
+@if (formOpen()) {
+  <app-ciudad-form
+    [ciudad]="editing()"
+    [saving]="saving()"
+    [serverError]="formServerError()"
+    [serverField]="formServerField()"
+    (save)="saveForm($event)"
+    (cancel)="closeForm()"
+  />
+}
+
+@if (deleteTarget(); as target) {
+  <div class="modal-overlay" (click)="onDeleteOverlayClick($event)">
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle" aria-describedby="deleteDesc">
+      <h2 id="deleteTitle">Eliminar ciudad</h2>
+      <p id="deleteDesc" class="modal-text">
+        ¿Seguro que deseas eliminar <strong>{{ target.nombre }}</strong>? Esta acción no se puede deshacer.
+      </p>
+
+      @if (deleteError()) {
+        <p class="modal-error" role="alert">{{ deleteError() }}</p>
+      }
+
+      <div class="modal-footer">
+        <button #cancelDeleteBtn type="button" class="btn-text" (click)="closeDelete()" [disabled]="deleting()">CANCELAR</button>
+        @if (deleteConflict() && target.activo) {
+          <button type="button" class="btn btn--indigo" (click)="deactivateInstead()" [disabled]="deleting()">
+            {{ deleting() ? 'Desactivando...' : 'Desactivar en su lugar' }}
+          </button>
+        } @else if (!deleteConflict()) {
+          <button type="button" class="btn btn--danger" (click)="confirmDelete()" [disabled]="deleting()">
+            {{ deleting() ? 'Eliminando...' : 'ELIMINAR' }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}
