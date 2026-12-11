@@ -1,12 +1,12 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #0f2a57;
+  color: #1a1b1e;
 }
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(9, 24, 50, 0.55);
+  background: rgba(20, 22, 24, 0.55);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
@@ -96,7 +96,7 @@
   padding: 12px 14px;
   font-family: inherit;
   font-size: 0.88rem;
-  color: #0f2a57;
+  color: #1a1b1e;
   outline: none;
   text-overflow: ellipsis;
 }
@@ -238,7 +238,7 @@
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #253c63;
+  color: #222428;
   cursor: pointer;
 }
 .plazo small {

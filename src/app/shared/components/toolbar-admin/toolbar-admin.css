@@ -3,7 +3,7 @@
   --ad-border: #edf0f5;
   --ad-purple: #0b8a8f;
   --ad-purple-2: #0b8a8f;
-  --ad-text: #0f2a57;
+  --ad-text: #1a1b1e;
   --ad-text-muted: #8893a5;
   --ad-radius-md: 12px;
   --ad-radius-lg: 16px;
@@ -227,8 +227,8 @@
 
 /* ---------- Menu azul marino ---------- */
 .ad-sidebar {
-  background: #08204a;
-  border-color: #08204a;
+  background: #111214;
+  border-color: #111214;
 }
 .ad-sidebar .ad-sidebar__brand-name,
 .ad-sidebar .ad-sidebar__name {
@@ -237,10 +237,10 @@
 .ad-sidebar .ad-sede-select {
   background: rgba(255, 255, 255, 0.07);
   border-color: rgba(255, 255, 255, 0.12);
-  color: #dbe4f5;
+  color: #e6e7ea;
 }
 .ad-sidebar .ad-nav__item {
-  color: #b9c6e0;
+  color: #c8cbd1;
 }
 .ad-sidebar .ad-nav__item:hover {
   background: rgba(255, 255, 255, 0.07);
@@ -256,5 +256,5 @@
 }
 .ad-sidebar .ad-sidebar__plan,
 .ad-sidebar .ad-sidebar__logout {
-  color: #8fa0c4;
+  color: #a3a7b0;
 }

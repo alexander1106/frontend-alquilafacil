@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  color: #0f2a57;
+  color: #1a1b1e;
 }
 
 .page {
@@ -66,7 +66,7 @@
   font-family: inherit;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #0f2a57;
+  color: #1a1b1e;
   cursor: pointer;
 }
 
@@ -128,7 +128,7 @@
   position: relative;
   height: 166px;
   background:
-    linear-gradient(rgba(9, 24, 50, 0.65), rgba(9, 24, 50, 0.65)),
+    linear-gradient(rgba(20, 22, 24, 0.65), rgba(20, 22, 24, 0.65)),
     linear-gradient(135deg, hsl(var(--hue) 45% 38%), hsl(calc(var(--hue) + 40) 40% 24%));
   color: #fff;
 }
@@ -146,7 +146,7 @@
   top: 12px;
   left: 12px;
   background: #fff;
-  color: #0f2a57;
+  color: #1a1b1e;
   border-radius: 12px;
   padding: 7px 14px;
   font-size: 0.78rem;
@@ -159,7 +159,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(9, 24, 50, 0.7);
+  background: rgba(20, 22, 24, 0.7);
   border-radius: 999px;
   padding: 5px 10px;
   font-size: 0.66rem;
@@ -277,7 +277,7 @@
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #253c63;
+  color: #222428;
   text-align: left;
   cursor: pointer;
 }
@@ -412,7 +412,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(9, 24, 50, 0.55);
+  background: rgba(20, 22, 24, 0.55);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
@@ -478,7 +478,7 @@ app-pagination {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(9, 24, 50, 0.68), rgba(9, 24, 50, 0.68));
+  background: linear-gradient(rgba(20, 22, 24, 0.68), rgba(20, 22, 24, 0.68));
   pointer-events: none;
 }
 .card__number,

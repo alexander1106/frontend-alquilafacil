@@ -1,7 +1,7 @@
 /* ============ TOKENS ============ */
 :host {
-  --sa-bg: #08152c;
-  --sa-bg-2: #0a1a36;
+  --sa-bg: #121315;
+  --sa-bg-2: #16171a;
   --sa-border: rgba(255, 255, 255, 0.07);
   --sa-purple: #0b8a8f;
   --sa-purple-2: #0b8a8f;
@@ -302,7 +302,7 @@
 
 /* ---------- Menu azul marino ---------- */
 .sa-sidebar {
-  background: #08204a;
+  background: #111214;
 }
 .sa-sidebar .sa-nav__item.is-active {
   background: #0b8a8f;

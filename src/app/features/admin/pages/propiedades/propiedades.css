@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  color: #0f2a57;
+  color: #1a1b1e;
 }
 
 .page {
@@ -62,7 +62,7 @@
   background: transparent;
   font-family: inherit;
   font-size: 0.85rem;
-  color: #253c63;
+  color: #222428;
   width: 100%;
   min-width: 0;
 }
@@ -252,7 +252,7 @@
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #253c63;
+  color: #222428;
   cursor: pointer;
   text-align: left;
 }
@@ -396,7 +396,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(9, 24, 50, 0.55);
+  background: rgba(20, 22, 24, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -469,7 +469,7 @@
   border-radius: 10px;
   padding: 12px 14px;
   font-size: 0.9rem;
-  color: #0f2a57;
+  color: #1a1b1e;
   background: #fff;
   outline: none;
 }

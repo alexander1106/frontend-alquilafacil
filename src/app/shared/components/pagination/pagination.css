@@ -27,7 +27,7 @@
   color: #657186;
 }
 .pagination__info strong {
-  color: #0f2a57;
+  color: #1a1b1e;
 }
 
 .pagination__controls {
@@ -50,7 +50,7 @@
   border-radius: 8px;
   padding: 6px 8px;
   font-size: 0.8rem;
-  color: #0f2a57;
+  color: #1a1b1e;
   background: #fff;
   cursor: pointer;
 }

@@ -76,7 +76,7 @@
     position: fixed;
     inset: 0;
     z-index: 70;
-    background: rgba(9, 24, 50, 0.55);
+    background: rgba(20, 22, 24, 0.55);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.22s ease;
