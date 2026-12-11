@@ -293,13 +293,6 @@
           <svg *ngIf="!loginLoading()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </button>
       </form>
-
-      <div class="modal-divider"><span>O PRUEBA SIN INGRESAR DATOS</span></div>
-
-      <button type="button" class="btn btn--dark btn--full" (click)="enterDemo('propietario')" [disabled]="demoLoading() || loginLoading()">
-        <svg *ngIf="!demoLoading()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 9h1" /><path d="M9 13h1" /><path d="M9 17h1" /><path d="M14 9h1" /><path d="M14 13h1" /><path d="M14 17h1" /></svg>
-        {{ demoLoading() ? 'Entrando a la demo...' : 'Entrar como Propietario (Demo Directa)' }}
-      </button>
   </div>
 </div>
 
