@@ -6,16 +6,6 @@
     #f5f7fb;
 }
 
-/* Encabezado translúcido */
-:host(.claro) .ch-header {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 8px 24px -18px rgba(17, 24, 39, 0.35);
-}
-:host(.claro) .ch-btn--ghost {
-  background: #fff;
-}
-
 /* Portada */
 :host(.claro) .cp-hero {
   max-width: 960px;

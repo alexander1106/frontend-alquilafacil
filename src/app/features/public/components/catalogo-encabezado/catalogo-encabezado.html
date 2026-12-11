@@ -1,0 +1,19 @@
+<header class="barra">
+  <a routerLink="/" class="marca">Alquila<b>Fácil</b></a>
+
+  <nav class="enlaces" aria-label="Navegación">
+    <a routerLink="/">Inicio</a>
+    <a routerLink="/catalogo" class="actual">Cuartos disponibles</a>
+  </nav>
+
+  <div class="acciones">
+    <app-boton-tema />
+    @if (conCompartir()) {
+      <button type="button" class="compartir" (click)="compartir.emit()" aria-label="Compartir catálogo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4" /><path d="m15.4 6.5-6.8 4" /></svg>
+        <span>Compartir</span>
+      </button>
+    }
+    <a routerLink="/" class="propietario">Soy propietario <span aria-hidden="true">→</span></a>
+  </div>
+</header>

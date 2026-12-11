@@ -1,6 +1,6 @@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TemaCatalogo } from '../../../../core/services/tema-catalogo';
-import { BotonTema } from '../../components/boton-tema/boton-tema';
+import { CatalogoEncabezado } from '../../components/catalogo-encabezado/catalogo-encabezado';
 import { Component, HostListener, signal, inject } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -14,7 +14,7 @@ import { formatMoney } from '../../../../core/utils/format';
 @Component({
   selector: 'app-cuarto-detalle',
   standalone: true,
-  imports: [RouterLink, BotonTema],
+  imports: [RouterLink, CatalogoEncabezado],
   host: { '[class.claro]': 'tema.claro()' },
   templateUrl: './cuarto-detalle.html',
   styleUrls: ['./cuarto-detalle.css', './cuarto-detalle.extra.css'],

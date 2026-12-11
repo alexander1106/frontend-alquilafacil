@@ -352,17 +352,6 @@
   }
 }
 @media (max-width: 560px) {
-  .ch-header__inner {
-    gap: 10px;
-    padding: 12px 14px;
-  }
-  .ch-brand__pill,
-  .ch-brand__tag {
-    display: none;
-  }
-  .ch-btn {
-    padding: 9px 12px;
-  }
   .cd-page {
     padding: 20px 16px 48px;
   }
