@@ -1,7 +1,7 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   display: block;
-  color: #e5e7eb;
+  color: #1f2233;
 }
 
 .dash {
@@ -17,10 +17,10 @@
   gap: 18px;
 }
 .stat-card {
-  background: #141b28;
+  background: #fff;
   border-radius: 18px;
   padding: 20px 22px;
-  border: 1px solid #243049;
+  border: 1px solid #eef0f4;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -43,30 +43,30 @@
   height: 17px;
 }
 .stat-card__icon--green {
-  background: #123f22;
-  color: #66ea97;
+  background: #dcfce7;
+  color: #16a34a;
 }
 .stat-card__icon--red {
-  background: #3f1212;
-  color: #e76a6a;
+  background: #fee2e2;
+  color: #dc2626;
 }
 .stat-card__icon--indigo {
-  background: #121c3f;
-  color: #22d3ee;
+  background: #e0e7ff;
+  color: #4f46e5;
 }
 .stat-card__icon--purple {
-  background: #12243f;
-  color: #22d3ee;
+  background: #ede9fe;
+  color: #7c3aed;
 }
 .stat-card__badge {
   font-size: 0.76rem;
   font-weight: 700;
 }
 .stat-card__badge--up {
-  color: #66ea97;
+  color: #16a34a;
 }
 .stat-card__label {
-  color: #94a3b8;
+  color: #9497ab;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -85,8 +85,8 @@
 }
 
 .panel {
-  background: #141b28;
-  border: 1px solid #243049;
+  background: #fff;
+  border: 1px solid #eef0f4;
   border-radius: 18px;
   padding: 22px 24px;
 }
@@ -104,11 +104,11 @@
 }
 .panel__head p {
   margin: 0;
-  color: #94a3b8;
+  color: #9497ab;
   font-size: 0.82rem;
 }
 .panel__head a {
-  color: #22d3ee;
+  color: #6d5ef8;
   font-size: 0.8rem;
   font-weight: 700;
   text-decoration: none;
@@ -124,7 +124,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: #6b6f80;
   font-weight: 600;
 }
 .legend__dot {
@@ -134,11 +134,10 @@
   display: inline-block;
 }
 .legend__dot--indigo {
-  background: #22d3ee;
-  color: #06202a;
+  background: #6d5ef8;
 }
 .legend__dot--muted {
-  background: #f59e0b;
+  background: #d7d8e3;
 }
 
 .chart {
@@ -152,16 +151,16 @@
   vector-effect: non-scaling-stroke;
 }
 .chart__line--main {
-  stroke: #22d3ee;
+  stroke: #6d5ef8;
 }
 .chart__line--muted {
-  stroke: #f6bc5a;
+  stroke: #d7d8e3;
 }
 .chart__labels {
   display: flex;
   justify-content: space-between;
   margin-top: 10px;
-  color: #94a3b8;
+  color: #9497ab;
   font-size: 0.78rem;
 }
 
@@ -173,7 +172,7 @@
 }
 
 .panel--dark {
-  background: #111827;
+  background: #14132b;
   color: #fff;
   border: none;
 }
@@ -207,8 +206,7 @@
   height: 20px;
 }
 .quick-actions__item--indigo {
-  background: #22d3ee;
-  color: #06202a;
+  background: #6d5ef8;
 }
 .quick-actions__item--green {
   background: #22c55e;
@@ -217,8 +215,7 @@
   background: #f59e0b;
 }
 .quick-actions__item--purple {
-  background: #22d3ee;
-  color: #06202a;
+  background: #7c3aed;
 }
 
 .due-list {
@@ -235,8 +232,8 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #12243f;
-  color: #22d3ee;
+  background: #ede9fe;
+  color: #6d5ef8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -244,8 +241,8 @@
   flex-shrink: 0;
 }
 .due-item__avatar--warn {
-  background: #3f1212;
-  color: #e76a6a;
+  background: #fee2e2;
+  color: #dc2626;
 }
 .due-item__info {
   display: flex;
@@ -259,7 +256,7 @@
 }
 .due-item__info span {
   font-size: 0.76rem;
-  color: #94a3b8;
+  color: #9497ab;
 }
 .due-item__amount {
   display: flex;
@@ -274,10 +271,10 @@
 .due-item__amount span {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #f6ae5a;
+  color: #d97706;
 }
 .due-item__amount span.is-overdue {
-  color: #e76a6a;
+  color: #dc2626;
 }
 
 @media (max-width: 960px) {
@@ -291,35 +288,35 @@
 
 /* ---------- Variación negativa, subtexto y estados ---------- */
 .stat-card__badge--down {
-  color: #e76a6a;
+  color: #dc2626;
 }
 .stat-card__sub {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: #8a8fa3;
 }
 .due-empty {
   margin: 0;
   padding: 18px 4px;
   font-size: 0.86rem;
-  color: #94a3b8;
+  color: #8a8fa3;
 }
 .dash-state {
   padding: 48px 24px;
   text-align: center;
-  color: #94a3b8;
+  color: #8a8fa3;
 }
 .dash-state p {
   margin: 0 0 14px;
 }
 .dash-state--error p {
-  color: #e86868;
+  color: #b91c1c;
 }
 .dash-state__btn {
   border: none;
   border-radius: 12px;
   padding: 10px 18px;
-  background: #22d3ee;
-  color: #06202a;
+  background: #6d5ef8;
+  color: #fff;
   font: inherit;
   font-weight: 800;
   cursor: pointer;

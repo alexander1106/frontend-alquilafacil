@@ -19,23 +19,3 @@
     width: 100%;
   }
 }
-
-/* ---------- Tema oscuro con neon ---------- */
-html {
-  color-scheme: dark;
-}
-body {
-  background: #0b0f17;
-  color: #e5e7eb;
-}
-/* El contrato es una hoja: se ve y se imprime en blanco. */
-app-contrato-documento {
-  color-scheme: light;
-  color: #111827;
-}
-@media print {
-  html,
-  body {
-    background: #fff;
-  }
-}

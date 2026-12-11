@@ -16,11 +16,11 @@
   margin: 0;
   font-size: 1.7rem;
   font-weight: 800;
-  color: #e5e7eb;
+  color: #1f2233;
 }
 .ah-header__title p {
   margin: 4px 0 0;
-  color: #94a3b8;
+  color: #8a8fa3;
   font-size: 0.88rem;
 }
 
@@ -34,8 +34,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #141b28;
-  border: 1px solid #243049;
+  background: #fff;
+  border: 1px solid #eef0f4;
   border-radius: 12px;
   padding: 10px 16px;
   min-width: 260px;
@@ -43,19 +43,19 @@
 .ah-search svg {
   width: 17px;
   height: 17px;
-  color: #94a3b8;
+  color: #8a8fa3;
   flex-shrink: 0;
 }
 .ah-search input {
   border: none;
   outline: none;
   font-size: 0.88rem;
-  color: #e5e7eb;
+  color: #1f2233;
   width: 100%;
   background: transparent;
 }
 .ah-search input::placeholder {
-  color: #94a3b8;
+  color: #b3b6c4;
 }
 
 .ah-bell {
@@ -63,9 +63,9 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  border: 1px solid #243049;
-  background: #141b28;
-  color: #e5e7eb;
+  border: 1px solid #eef0f4;
+  background: #fff;
+  color: #1f2233;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -91,7 +91,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #243049;
+  border: 2px solid #fff;
 }
 
 /* ---------- Botón de menú (solo pantallas pequeñas) ---------- */
@@ -102,9 +102,9 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1px solid #243049;
-  background: #141b28;
-  color: #e5e7eb;
+  border: 1px solid #eef0f4;
+  background: #fff;
+  color: #1f2233;
   border-radius: 12px;
   cursor: pointer;
 }
@@ -114,7 +114,7 @@
 }
 .ah-menu:focus-visible,
 .ah-bell:focus-visible {
-  outline: 3px solid rgba(34, 211, 238, 0.45);
+  outline: 3px solid rgba(109, 94, 248, 0.45);
   outline-offset: 2px;
 }
 
@@ -159,10 +159,10 @@
   top: calc(100% + 10px);
   right: 0;
   z-index: 40;
-  background: #141b28;
-  border: 1px solid #243049;
+  background: #fff;
+  border: 1px solid #eef0f4;
   border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(31, 39, 51, 0.14);
+  box-shadow: 0 18px 40px rgba(31, 34, 51, 0.14);
   overflow: hidden;
 }
 .ah-pop--notif {
@@ -179,9 +179,9 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-bottom: 1px solid #243049;
+  border-bottom: 1px solid #f1f1f6;
   font-size: 0.95rem;
-  color: #e5e7eb;
+  color: #1f2233;
 }
 .ah-pop__link {
   border: none;
@@ -189,7 +189,7 @@
   padding: 0;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #22d3ee;
+  color: #5b4ff0;
   cursor: pointer;
 }
 .ah-pop__link:hover {
@@ -200,7 +200,7 @@
   padding: 28px 16px;
   text-align: center;
   font-size: 0.86rem;
-  color: #94a3b8;
+  color: #8a8fa3;
 }
 
 /* Lista de avisos */
@@ -215,8 +215,8 @@
   gap: 12px;
   padding: 13px 16px;
   border: none;
-  border-bottom: 1px solid #243049;
-  background: #141b28;
+  border-bottom: 1px solid #f6f6fa;
+  background: #fff;
   text-align: left;
   cursor: pointer;
   font-family: inherit;
@@ -225,13 +225,13 @@
   border-bottom: none;
 }
 .ah-notif:hover {
-  background: #121e3f;
+  background: #f8f8fc;
 }
 .ah-notif.is-unread {
-  background: #12243f;
+  background: #f6f5ff;
 }
 .ah-notif.is-unread:hover {
-  background: #12243f;
+  background: #efedff;
 }
 .ah-notif__dot {
   flex-shrink: 0;
@@ -247,7 +247,7 @@
   background: #f59e0b;
 }
 .ah-notif:not(.is-unread) .ah-notif__dot {
-  background: #1f2a3d;
+  background: #cfd2dc;
 }
 .ah-notif__body {
   display: flex;
@@ -264,11 +264,11 @@
 .ah-notif__title {
   font-size: 0.86rem;
   font-weight: 700;
-  color: #e5e7eb;
+  color: #1f2233;
 }
 .ah-notif:not(.is-unread) .ah-notif__title {
   font-weight: 600;
-  color: #94a3b8;
+  color: #6b6f80;
 }
 .ah-notif__tipo {
   flex-shrink: 0;
@@ -276,12 +276,12 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: #8a8fa3;
 }
 .ah-notif__detail {
   font-size: 0.8rem;
   line-height: 1.35;
-  color: #94a3b8;
+  color: #6b6f80;
 }
 
 /* Perfil */
@@ -292,9 +292,9 @@
   height: 42px;
   padding: 0 12px 0 6px;
   border-radius: 12px;
-  border: 1px solid #243049;
-  background: #141b28;
-  color: #e5e7eb;
+  border: 1px solid #eef0f4;
+  background: #fff;
+  color: #1f2233;
   cursor: pointer;
   font-family: inherit;
 }
@@ -306,8 +306,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #22d3ee;
-  color: #06202a;
+  background: #6d5ef8;
+  color: #fff;
   font-size: 0.85rem;
   font-weight: 800;
 }
@@ -327,7 +327,7 @@
 .ah-profile__chevron {
   width: 15px;
   height: 15px;
-  color: #94a3b8;
+  color: #8a8fa3;
 }
 .ah-profile[aria-expanded='true'] .ah-profile__chevron {
   transform: rotate(180deg);
@@ -339,7 +339,7 @@
   gap: 12px;
   padding: 10px 10px 14px;
   margin-bottom: 6px;
-  border-bottom: 1px solid #243049;
+  border-bottom: 1px solid #f1f1f6;
 }
 .ah-pop__user-text {
   display: flex;
@@ -351,13 +351,13 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 0.92rem;
-  color: #e5e7eb;
+  color: #1f2233;
 }
 .ah-pop__user-text span {
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.05em;
-  color: #22d3ee;
+  color: #6d5ef8;
 }
 
 .ah-pop__item {
@@ -372,7 +372,7 @@
   font-family: inherit;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #e5e7eb;
+  color: #1f2233;
   text-align: left;
   cursor: pointer;
 }
@@ -380,17 +380,17 @@
   width: 17px;
   height: 17px;
   flex-shrink: 0;
-  color: #94a3b8;
+  color: #6b6f80;
 }
 .ah-pop__item:hover {
-  background: #0f1522;
+  background: #f5f5fa;
 }
 .ah-pop__item--danger,
 .ah-pop__item--danger svg {
-  color: #e86868;
+  color: #b91c1c;
 }
 .ah-pop__item--danger:hover {
-  background: #3f1212;
+  background: #fef2f2;
 }
 .ah-pop__count {
   margin-left: auto;
@@ -409,14 +409,14 @@
 .ah-pop__sep {
   height: 1px;
   margin: 6px 0;
-  background: #1f2a3d;
+  background: #f1f1f6;
 }
 
 .ah-profile:focus-visible,
 .ah-notif:focus-visible,
 .ah-pop__item:focus-visible,
 .ah-pop__link:focus-visible {
-  outline: 3px solid rgba(34, 211, 238, 0.45);
+  outline: 3px solid rgba(109, 94, 248, 0.45);
   outline-offset: 2px;
 }
 

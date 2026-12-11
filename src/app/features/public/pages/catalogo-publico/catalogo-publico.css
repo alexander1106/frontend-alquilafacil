@@ -1,10 +1,10 @@
 :host {
-  --color-primary: #22d3ee;
-  --color-primary-dark: #22d3ee;
-  --color-dark: #111827;
-  --color-dark-2: #111827;
+  --color-primary: #6d5ef8;
+  --color-primary-dark: #4f46e5;
+  --color-dark: #0b0a1f;
+  --color-dark-2: #14122b;
   --color-border: rgba(255, 255, 255, 0.1);
-  --color-text-muted: #94a3b8;
+  --color-text-muted: #9ca3af;
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 10px;
@@ -54,8 +54,8 @@
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #22d3ee, #22d3ee);
-  color: #06202a;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -79,9 +79,9 @@
   font-size: 1.05rem;
 }
 .ch-brand__pill {
-  background: rgba(34, 211, 238, 0.18);
-  color: #bfd8ff;
-  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: rgba(109, 94, 248, 0.18);
+  color: #c7bfff;
+  border: 1px solid rgba(124, 58, 237, 0.4);
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 0.68rem;
@@ -125,9 +125,9 @@
   background: rgba(255, 255, 255, 0.12);
 }
 .ch-btn--primary {
-  background: linear-gradient(100deg, #22d3ee, #22d3ee);
-  color: #06202a;
-  box-shadow: 0 12px 24px -12px rgba(34, 211, 238, 0.7);
+  background: linear-gradient(100deg, #6d5ef8, #4f46e5);
+  color: #fff;
+  box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.7);
 }
 
 /* ---------- Página ---------- */
@@ -147,9 +147,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(34, 211, 238, 0.14);
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  color: #bfd8ff;
+  background: rgba(109, 94, 248, 0.14);
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  color: #c7bfff;
   border-radius: 999px;
   padding: 8px 16px;
   font-size: 0.78rem;
@@ -159,7 +159,7 @@
 .cp-hero__pill svg {
   width: 14px;
   height: 14px;
-  color: #f6cb5a;
+  color: #fbbf24;
 }
 .cp-hero__title {
   font-size: 2.6rem;
@@ -169,7 +169,7 @@
   letter-spacing: -0.02em;
 }
 .cp-hero__title span {
-  background: linear-gradient(100deg, #86b4ff, #22d3ee);
+  background: linear-gradient(100deg, #a78bfa, #818cf8);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -239,15 +239,15 @@
   outline: none;
 }
 .cp-select option {
-  color: #e5e7eb;
+  color: #0f0e1a;
 }
 .cp-select:focus,
 .cp-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+  box-shadow: 0 0 0 3px rgba(109, 94, 248, 0.25);
 }
 .cp-input::placeholder {
-  color: #94a3b8;
+  color: #6b7280;
 }
 .cp-field--slider input[type='range'] {
   width: 100%;
@@ -267,18 +267,16 @@
   height: 18px;
   border-radius: 50%;
   background: var(--color-primary);
-  border: 3px solid #243049;
+  border: 3px solid #fff;
   cursor: pointer;
-  color: #06202a;
 }
 .cp-field--slider input[type='range']::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
   background: var(--color-primary);
-  border: 3px solid #243049;
+  border: 3px solid #fff;
   cursor: pointer;
-  color: #06202a;
 }
 
 .cp-chips {
@@ -311,7 +309,7 @@
 .cp-chip.is-active {
   background: var(--color-primary);
   border-color: var(--color-primary);
-  color: #06202a;
+  color: #fff;
 }
 
 .cp-checkbox {
@@ -349,8 +347,8 @@
   flex-wrap: wrap;
 }
 .cp-results__badge {
-  background: rgba(34, 211, 238, 0.18);
-  color: #bfd8ff;
+  background: rgba(109, 94, 248, 0.18);
+  color: #c7bfff;
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 0.72rem;
@@ -367,7 +365,7 @@
   gap: 8px;
   background: transparent;
   border: none;
-  color: #a2c6ff;
+  color: #a5b4fc;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 700;
@@ -379,7 +377,7 @@
   height: 15px;
 }
 .cp-link:hover {
-  color: #c6dcff;
+  color: #c7d2fe;
 }
 
 /* ---------- Tarjetas ---------- */
@@ -441,11 +439,11 @@
 }
 .cp-badge--reservada {
   background: #f59e0b;
-  color: #e5e7eb;
+  color: #1f1300;
 }
 .cp-badge--mantenimiento {
   background: #f97316;
-  color: #e5e7eb;
+  color: #1f1300;
 }
 .cp-badge--tipo {
   left: auto;
@@ -546,7 +544,7 @@
 .cp-card__desc {
   margin: 0;
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: #c4c2d6;
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -619,13 +617,13 @@
 }
 .cp-btn--disabled {
   background: rgba(255, 255, 255, 0.05);
-  color: #94a3b8;
+  color: #6b7280;
   flex: 1;
   cursor: not-allowed;
 }
 .cp-btn--primary {
-  background: linear-gradient(100deg, #22d3ee, #22d3ee);
-  color: #06202a;
+  background: linear-gradient(100deg, #6d5ef8, #4f46e5);
+  color: #fff;
 }
 .cp-round-btn {
   width: 38px;

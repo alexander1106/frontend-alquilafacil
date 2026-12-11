@@ -2,10 +2,10 @@
 :host {
   display: block;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #141b28;
+  background: #fff;
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 6px 20px -10px rgba(31, 39, 51, 0.18);
+  box-shadow: 0 6px 20px -10px rgba(31, 34, 51, 0.18);
 }
 :host:empty {
   display: none;
@@ -18,16 +18,16 @@
   gap: 14px;
   flex-wrap: wrap;
   padding: 14px 24px;
-  background: #141b28;
+  background: #fff;
 }
 
 .pagination__info {
   margin: 0;
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: #6b6f80;
 }
 .pagination__info strong {
-  color: #e5e7eb;
+  color: #1f2233;
 }
 
 .pagination__controls {
@@ -43,15 +43,15 @@
   gap: 8px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: #6b6f80;
 }
 .pagination__size select {
-  border: 1px solid #243049;
+  border: 1px solid #eef0f4;
   border-radius: 8px;
   padding: 6px 8px;
   font-size: 0.8rem;
-  color: #e5e7eb;
-  background: #141b28;
+  color: #1f2233;
+  background: #fff;
   cursor: pointer;
 }
 
@@ -64,22 +64,22 @@
   min-width: 34px;
   height: 34px;
   padding: 0 8px;
-  border: 1px solid #243049;
+  border: 1px solid #eef0f4;
   border-radius: 8px;
-  background: #141b28;
-  color: #cbd5e1;
+  background: #fff;
+  color: #4b4f61;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
 }
 .pagination__btn:hover:not(:disabled):not(.is-active) {
-  border-color: #274068;
-  color: #22d3ee;
+  border-color: #c7d2fe;
+  color: #4f46e5;
 }
 .pagination__btn.is-active {
-  background: linear-gradient(100deg, #22d3ee, #22d3ee);
+  background: linear-gradient(100deg, #6d5ef8, #4f46e5);
   border-color: transparent;
-  color: #06202a;
+  color: #fff;
 }
 .pagination__btn:disabled {
   opacity: 0.4;
@@ -87,12 +87,12 @@
 }
 .pagination__btn:focus-visible,
 .pagination__size select:focus-visible {
-  outline: 3px solid rgba(34, 211, 238, 0.45);
+  outline: 3px solid rgba(109, 94, 248, 0.45);
   outline-offset: 2px;
 }
 .pagination__gap {
   padding: 0 4px;
-  color: #94a3b8;
+  color: #9497ab;
 }
 
 @media (max-width: 600px) {
