@@ -85,9 +85,17 @@
 <app-como-funciona />
 
 <section class="roi-section">
-  <h2 class="section-title">¿Cuánto podrías ahorrar?</h2>
-  <p class="section-subtitle">Mueve las barras con los datos de tu negocio.</p>
-    <div class="roi-card">
+  <div class="roi-section__texto">
+    <h2 class="section-title">¿Cuánto podrías ahorrar?</h2>
+    <p class="section-subtitle">Mueve las barras con los datos de tu negocio.</p>
+    <ul>
+      <li>Deja el cuaderno: cada cobro queda registrado</li>
+      <li>Detecta a tiempo los pagos vencidos</li>
+      <li>Sabe cuánto ganas después de los gastos</li>
+    </ul>
+    <button type="button" class="btn btn--primary btn--lg" (click)="enterDemo('propietario')">Probar la demo</button>
+  </div>
+  <div class="roi-card">
       <div class="roi-card__header">
         <div>
           <h2>Calculadora de Retorno (ROI)</h2>
@@ -179,6 +187,9 @@
         <svg *ngIf="f.icon === 'zap'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>
         <svg *ngIf="f.icon === 'phone'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M11 18h2" /></svg>
         <svg *ngIf="f.icon === 'shield'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5l-8-3Z" /><path d="m9 12 2 2 4-4" /></svg>
+        <svg *ngIf="f.icon === 'doc'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /><path d="M8 13h8M8 17h5" /></svg>
+        <svg *ngIf="f.icon === 'tool'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-3-3z" /></svg>
+        <svg *ngIf="f.icon === 'chart'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="M7 16V10M12 16V6M17 16v-4" /></svg>
       </div>
       <h3>{{ f.title }}</h3>
       <p>{{ f.description }}</p>
@@ -187,7 +198,7 @@
 </section>
 
 <section class="cities">
-  <span class="eyebrow">PRESENCIA LÍDER EN CIUDADES CLAVE</span>
+  <span class="eyebrow">PENSADO PARA PROPIETARIOS DE</span>
   <div class="cities__list">
     <span class="city" *ngFor="let c of cities">{{ c }}</span>
   </div>

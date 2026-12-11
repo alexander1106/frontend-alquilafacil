@@ -23,7 +23,7 @@ interface Plan {
 }
 
 interface Feature {
-  icon: 'zap' | 'phone' | 'shield';
+  icon: 'zap' | 'phone' | 'shield' | 'doc' | 'tool' | 'chart';
   title: string;
   description: string;
 }
@@ -146,21 +146,33 @@ export class LandingPage {
   readonly features: Feature[] = [
     {
       icon: 'zap',
-      title: 'Cobranzas Automatizadas',
-      description:
-        'Envía recordatorios inteligentes de pago por WhatsApp y correo con un solo toque. Evita conversaciones incómodas con inquilinos retrasados.'
+      title: 'Cobros del mes automáticos',
+      description: 'El pago de cada inquilino se genera solo y ves al instante quién pagó, quién debe y cuánto.',
     },
     {
       icon: 'phone',
-      title: 'Contratos Digitales & Alertas',
-      description:
-        'Guarda las fotos de los contratos físicos de tus inquilinos, controla fechas de vencimiento y recibe avisos automáticos antes de que expiren.'
+      title: 'Recordatorios por correo',
+      description: 'Avisa antes del vencimiento, el mismo día y cuando ya venció, sin repetir mensajes.',
+    },
+    {
+      icon: 'doc',
+      title: 'Contratos y alertas',
+      description: 'Genera el contrato listo para imprimir y entérate antes de que venza.',
     },
     {
       icon: 'shield',
-      title: 'Control de Servicios y Gastos',
-      description:
-        'Calcula de forma automática los gastos compartidos de luz, agua o internet entre tus inquilinos y repártelo justamente sin calculadora.'
+      title: 'Control de gastos',
+      description: 'Registra luz, agua, internet y reparaciones por propiedad.',
+    },
+    {
+      icon: 'tool',
+      title: 'Mantenimiento',
+      description: 'Anota cada problema con su prioridad y sigue su estado hasta resolverlo.',
+    },
+    {
+      icon: 'chart',
+      title: 'Reportes claros',
+      description: 'Ingresos contra gastos, morosidad y ocupación en una sola pantalla.',
     }
   ];
 

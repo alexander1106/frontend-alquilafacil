@@ -1243,3 +1243,87 @@
     justify-content: center;
   }
 }
+
+/* ---------- Pagina mas compacta ---------- */
+.features,
+.pricing {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+.section-subtitle {
+  margin-bottom: 32px;
+}
+.features .feature-card {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  padding: 24px;
+}
+.cities {
+  background: #111214;
+  padding: 34px 24px;
+  text-align: center;
+}
+.cities .eyebrow {
+  color: #8d939c;
+  margin-bottom: 18px;
+}
+.cities .city {
+  color: #fff;
+  border: 1px solid #2c2f34;
+  border-radius: 999px;
+  padding: 8px 18px;
+}
+.cities .cities__list {
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.final-cta-wrap {
+  padding-bottom: 56px;
+}
+.roi-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 48px;
+  align-items: center;
+}
+.roi-section .roi-card {
+  max-width: none;
+  margin: 0;
+  width: 100%;
+}
+.roi-section .roi-section__texto .section-title,
+.roi-section .roi-section__texto .section-subtitle {
+  margin-left: 0;
+  text-align: left;
+  max-width: none;
+}
+.roi-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: grid;
+  gap: 14px;
+  font-weight: 600;
+}
+.roi-section li::before {
+  content: '✓';
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+
+.roi-section .roi-card {
+  box-sizing: border-box;
+  min-width: 0;
+}
