@@ -15,12 +15,11 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renders the router outlet and the toast container', () => {
+  it('renders the router outlet', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('router-outlet')).toBeTruthy();
-    expect(compiled.querySelector('app-toast-container')).toBeTruthy();
   });
 });

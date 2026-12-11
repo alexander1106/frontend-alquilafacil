@@ -1,37 +1,31 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
+import Swal, { SweetAlertIcon } from 'sweetalert2';
 
-export type ToastType = 'success' | 'error' | 'info';
-
-export interface Toast {
-  id: number;
-  type: ToastType;
-  message: string;
-}
-
+/** Avisos al usuario con SweetAlert: los de éxito se cierran solos, los de error esperan. */
 @Injectable({ providedIn: 'root' })
 export class ToastService {
-  readonly toasts = signal<Toast[]>([]);
-  private nextId = 1;
-
   success(message: string): void {
-    this.show('success', message);
+    this.mostrar('success', '¡Listo!', message, 2200);
   }
 
   info(message: string): void {
-    this.show('info', message);
+    this.mostrar('info', 'Aviso', message, 3000);
   }
 
   error(message: string): void {
-    this.show('error', message, 6000);
+    this.mostrar('error', 'No se pudo completar', message);
   }
 
-  dismiss(id: number): void {
-    this.toasts.update((list) => list.filter((t) => t.id !== id));
-  }
-
-  private show(type: ToastType, message: string, durationMs = 4000): void {
-    const id = this.nextId++;
-    this.toasts.update((list) => [...list, { id, type, message }]);
-    setTimeout(() => this.dismiss(id), durationMs);
+  private mostrar(icon: SweetAlertIcon, title: string, text: string, timer?: number): void {
+    void Swal.fire({
+      icon,
+      title,
+      text,
+      timer,
+      timerProgressBar: !!timer,
+      showConfirmButton: !timer,
+      confirmButtonText: 'Entendido',
+      confirmButtonColor: '#0b8a8f',
+    });
   }
 }

@@ -10,7 +10,6 @@ import { RouterLink } from '@angular/router';
 })
 export class Encabezado {
   readonly ingresar = output<void>();
-  readonly probar = output<void>();
 
   readonly desplazado = signal(false);
 

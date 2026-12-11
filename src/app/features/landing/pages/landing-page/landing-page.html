@@ -1,5 +1,5 @@
 <div class="landing-page">
-<app-encabezado (ingresar)="openLoginModal()" (probar)="enterDemo('propietario')" />
+<app-encabezado (ingresar)="openLoginModal()" />
 
 <section class="hero">
   <div class="hero__grid">
@@ -21,21 +21,13 @@
         control total de inquilinos, contratos, recibos digitales y mantenimiento desde tu celular.
       </p>
 
-      <div class="hero__cta-row">
-        <button class="btn btn--primary btn--lg" (click)="enterDemo('propietario')">
-          Comenzar Prueba Gratis
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-        </button>
-        <button class="btn btn--outline btn--lg" (click)="openLoginModal()">Ingresar a mi Cuenta</button>
-      </div>
-
       <ul class="ventajas">
         <li>Sin instalar nada</li>
         <li>Funciona en el celular</li>
         <li>Cada dueño ve solo lo suyo</li>
       </ul>
 
-      <div class="demo-box">
+      <div class="demo-box" id="demo">
         <p class="demo-box__title">¿Eres reclutador? Mira el sistema por dentro, sin registrarte</p>
         <div class="demo-box__buttons">
           <button type="button" class="demo-box__btn" (click)="enterDemo('propietario')" [disabled]="demoLoading()">
@@ -58,7 +50,7 @@
 
 <app-como-funciona id="como-funciona" />
 
-<app-calculadora-roi (probar)="enterDemo('propietario')" />
+<app-calculadora-roi />
 
 <section class="features">
   <span class="pill pill--indigo pill--center">¿POR QUÉ ALQUILAFÁCIL?</span>
@@ -111,7 +103,7 @@
         </li>
       </ul>
 
-      <button class="btn btn--full" [class.btn--dark]="!plan.featured" [class.btn--light]="plan.featured" (click)="enterDemo('propietario')">
+      <button class="btn btn--full" [class.btn--dark]="!plan.featured" [class.btn--light]="plan.featured" (click)="irADemo()">
         {{ plan.cta }}
       </button>
     </div>
@@ -125,7 +117,7 @@
       Únete a cientos de propietarios exitosos de Tarapoto, Moyobamba y todo el Perú<br class="hide-mobile" />
       que ya automatizaron sus cobros y optimizaron sus rentas con AlquilaFácil.
     </p>
-    <button class="btn btn--primary btn--lg" (click)="enterDemo('propietario')">Comenzar Prueba de 15 Días Gratis</button>
+    <button class="btn btn--primary btn--lg" (click)="irADemo()">Ver la demo</button>
 
     <div class="final-cta__trust">
       <span>Sin tarjeta requerida</span>

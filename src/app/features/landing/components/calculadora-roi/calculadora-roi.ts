@@ -1,4 +1,4 @@
-import { Component, computed, output, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 
 /** Estimación de lo que un propietario podría recuperar al ordenar sus cobros. */
 @Component({
@@ -7,8 +7,6 @@ import { Component, computed, output, signal } from '@angular/core';
   styleUrl: './calculadora-roi.css',
 })
 export class CalculadoraRoi {
-  readonly probar = output<void>();
-
   readonly habitaciones = signal(10);
   readonly alquiler = signal(450);
   readonly horas = signal(15);

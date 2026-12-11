@@ -177,21 +177,6 @@ dd {
   color: #fff;
 }
 
-.resultado button {
-  margin-top: auto;
-  border: 0;
-  border-radius: 999px;
-  background: #0b8a8f;
-  color: #fff;
-  font: inherit;
-  font-weight: 700;
-  padding: 14px;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-.resultado button:hover {
-  background: #0fa0a6;
-}
 .resultado small {
   margin-top: 12px;
   text-align: center;

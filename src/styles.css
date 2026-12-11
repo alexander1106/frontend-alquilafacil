@@ -31,3 +31,17 @@
     opacity: 0;
   }
 }
+
+/* Avisos de SweetAlert con la letra y las formas de la app. */
+.swal2-popup.swal2-modal {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  border-radius: 20px;
+}
+.swal2-popup .swal2-title {
+  font-size: 1.4rem;
+  color: #17181b;
+}
+.swal2-popup .swal2-actions button {
+  border-radius: 999px;
+  padding-inline: 28px;
+}

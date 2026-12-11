@@ -107,6 +107,11 @@ export class LandingPage {
     });
   }
 
+  /** Los demás botones llevan a los dos accesos de demo de la portada. */
+  irADemo(): void {
+    document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   /** Entra a una cuenta demo (real en la BD) y va a su panel. */
   enterDemo(tipo: 'propietario' | 'superadmin'): void {
     if (this.demoLoading() || this.loginLoading()) return;
