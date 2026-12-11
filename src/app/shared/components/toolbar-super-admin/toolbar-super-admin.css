@@ -1,14 +1,14 @@
 /* ============ TOKENS ============ */
 :host {
-  --sa-bg: #141414;
-  --sa-bg-2: #1a1a1a;
+  --sa-bg: #091220;
+  --sa-bg-2: #0c1628;
   --sa-border: rgba(255, 255, 255, 0.07);
-  --sa-purple: #1b1b1b;
-  --sa-purple-2: #1c1c1c;
+  --sa-purple: #1a71ff;
+  --sa-purple-2: #2173f8;
   --sa-gold: #f59e0b;
-  --sa-text: #f5f5f5;
-  --sa-text-muted: #a0a0a0;
-  --sa-text-dim: #767676;
+  --sa-text: #f3f5f8;
+  --sa-text-muted: #949dab;
+  --sa-text-dim: #6b7482;
   --sa-radius-lg: 18px;
   --sa-radius-md: 12px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -40,7 +40,7 @@
   height: 44px;
   flex-shrink: 0;
   border-radius: 14px;
-  background: linear-gradient(160deg, #1e1e1e, #1a1a1a 55%, #1c1c1c);
+  background: linear-gradient(160deg, #059ee6, #1a71ff 55%, #2173f8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,8 +92,8 @@
   height: 36px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: rgba(28, 28, 28, 0.18);
-  color: #d0d0d0;
+  background: rgba(33, 115, 248, 0.18);
+  color: #a2c6ff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -179,10 +179,10 @@
   color: var(--sa-text);
 }
 .sa-nav__item.is-active {
-  background: #fff;
-  color: #111;
+  background: linear-gradient(100deg, var(--sa-purple), var(--sa-purple-2));
+  color: #fff;
   font-weight: 800;
-  box-shadow: none;
+  box-shadow: 0 12px 28px -12px rgba(26, 113, 255, 0.55);
 }
 .sa-nav__icon {
   width: 19px;
@@ -213,8 +213,8 @@
   justify-content: center;
 }
 .sa-nav__item.is-active .sa-nav__badge {
-  background: #111;
-  color: #fff;
+  background: #fff;
+  color: var(--sa-purple-2);
 }
 
 /* ---------- Footer ---------- */

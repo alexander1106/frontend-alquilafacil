@@ -1,12 +1,12 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #292929;
+  color: #1f2733;
 }
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(24, 24, 24, 0.55);
+  background: rgba(13, 21, 34, 0.55);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
@@ -35,7 +35,7 @@
   margin: -28px -30px 18px;
   padding: 24px 30px 14px;
   background: #fff;
-  border-bottom: 1px solid #f3f3f3;
+  border-bottom: 1px solid #f1f3f6;
 }
 .modal-card__header h2 {
   margin: 0;
@@ -44,14 +44,14 @@
 }
 .modal-card__close {
   border: none;
-  background: #f7f7f7;
+  background: #f5f7f9;
   border-radius: 10px;
   width: 34px;
   height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #767676;
+  color: #6b7380;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -82,7 +82,7 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #787878;
+  color: #64748b;
 }
 .field input,
 .field select,
@@ -90,29 +90,29 @@
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid #ebebeb;
-  background: #fafafa;
+  border: 1px solid #e5e9f0;
+  background: #f8f9fc;
   border-radius: 12px;
   padding: 12px 14px;
   font-family: inherit;
   font-size: 0.88rem;
-  color: #292929;
+  color: #1f2733;
   outline: none;
   resize: vertical;
 }
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
-  border-color: #1c1c1c;
+  border-color: #1a71ff;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(28, 28, 28, 0.2);
+  box-shadow: 0 0 0 3px rgba(26, 113, 255, 0.2);
 }
 .field [aria-invalid='true'] {
   border-color: #ef4444;
 }
 .field select:disabled {
-  background: #f5f5f5;
-  color: #a6a6a6;
+  background: #f1f5f9;
+  color: #94a3b8;
 }
 .field__error {
   color: #dc2626;
@@ -121,7 +121,7 @@
 }
 .field__counter {
   font-size: 0.72rem;
-  color: #a6a6a6;
+  color: #94a3b8;
   text-align: right;
 }
 
@@ -132,9 +132,9 @@
   gap: 8px;
 }
 .priority-btn {
-  border: 1px solid #e9e9e9;
+  border: 1px solid #e2e8f0;
   background: #fff;
-  color: #787878;
+  color: #64748b;
   border-radius: 999px;
   padding: 9px 18px;
   font-family: inherit;
@@ -143,14 +143,14 @@
   cursor: pointer;
 }
 .priority-btn.is-on.priority-btn--baja {
-  background: #f5f5f5;
-  border-color: #d6d6d6;
-  color: #444444;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
 }
 .priority-btn.is-on.priority-btn--media {
-  background: #f7f7f7;
-  border-color: #dedede;
-  color: #121212;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
 }
 .priority-btn.is-on.priority-btn--alta {
   background: #fff7ed;
@@ -166,7 +166,7 @@
 .btn:focus-visible,
 .btn-text:focus-visible,
 .modal-card__close:focus-visible {
-  outline: 3px solid rgba(28, 28, 28, 0.45);
+  outline: 3px solid rgba(26, 113, 255, 0.45);
   outline-offset: 2px;
 }
 
@@ -190,12 +190,12 @@
   margin: 4px -30px -24px;
   padding: 14px 30px 20px;
   background: #fff;
-  border-top: 1px solid #f3f3f3;
+  border-top: 1px solid #f1f3f6;
 }
 .btn-text {
   border: none;
   background: transparent;
-  color: #787878;
+  color: #64748b;
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 800;
@@ -212,7 +212,7 @@
   white-space: nowrap;
 }
 .btn--indigo {
-  background: linear-gradient(100deg, #191919, #161616);
+  background: linear-gradient(100deg, #1a71ff, #2b76ed);
   color: #fff;
 }
 .btn:disabled,

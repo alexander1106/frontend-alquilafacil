@@ -36,7 +36,7 @@ describe('LandingPage', () => {
   });
 
   it('the demo button signs in through the demo endpoint and goes to the owner panel', () => {
-    component.enterAsDemoOwner();
+    component.enterDemo('propietario');
     expect(component.demoLoading()).toBeTrue();
 
     http.expectOne({ method: 'POST', url: `${environment.apiUrl}/auth/demo` }).flush({
@@ -52,7 +52,7 @@ describe('LandingPage', () => {
   });
 
   it('shows the backend message when the demo is not available', () => {
-    component.enterAsDemoOwner();
+    component.enterDemo('propietario');
 
     http
       .expectOne(`${environment.apiUrl}/auth/demo`)
@@ -64,8 +64,8 @@ describe('LandingPage', () => {
   });
 
   it('ignores a second click while the demo request is in flight', () => {
-    component.enterAsDemoOwner();
-    component.enterAsDemoOwner();
+    component.enterDemo('propietario');
+    component.enterDemo('propietario');
 
     http.expectOne(`${environment.apiUrl}/auth/demo`).flush({}, { status: 500, statusText: 'Error' });
   });

@@ -104,13 +104,13 @@ export class LandingPage {
     });
   }
 
-  /** Entra como el propietario demo (cuenta real en la BD) y va a su panel. */
-  enterAsDemoOwner(): void {
+  /** Entra a una cuenta demo (real en la BD) y va a su panel. */
+  enterDemo(tipo: 'propietario' | 'superadmin'): void {
     if (this.demoLoading() || this.loginLoading()) return;
 
     this.loginError.set(null);
     this.demoLoading.set(true);
-    this.auth.signInDemo().subscribe({
+    this.auth.signInDemo(tipo).subscribe({
       next: () => {
         this.demoLoading.set(false);
         this.closeLoginModal();

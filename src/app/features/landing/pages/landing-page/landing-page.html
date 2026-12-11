@@ -63,6 +63,21 @@
         <button class="btn btn--outline btn--lg" (click)="openLoginModal()">Ingresar a mi Cuenta</button>
       </div>
 
+      <div class="demo-box">
+        <p class="demo-box__title">¿Eres reclutador? Mira el sistema por dentro, sin registrarte</p>
+        <div class="demo-box__buttons">
+          <button type="button" class="demo-box__btn" (click)="enterDemo('propietario')" [disabled]="demoLoading()">
+            <strong>Demo Propietario →</strong>
+            <span>Cuartos, inquilinos, pagos y reportes</span>
+          </button>
+          <button type="button" class="demo-box__btn demo-box__btn--alt" (click)="enterDemo('superadmin')" [disabled]="demoLoading()">
+            <strong>Demo Super Admin →</strong>
+            <span>Panel de la plataforma (solo lectura)</span>
+          </button>
+        </div>
+        <p class="demo-box__error" role="alert" *ngIf="loginError() && !demoLoading()">{{ loginError() }}</p>
+      </div>
+
       <div class="hero__social-proof">
         <div class="avatar-stack">
           <img *ngFor="let a of avatars" [src]="a" alt="" class="avatar-stack__img" />
@@ -305,7 +320,7 @@
 
       <div class="modal-divider"><span>O PRUEBA SIN INGRESAR DATOS</span></div>
 
-      <button type="button" class="btn btn--dark btn--full" (click)="enterAsDemoOwner()" [disabled]="demoLoading() || loginLoading()">
+      <button type="button" class="btn btn--dark btn--full" (click)="enterDemo('propietario')" [disabled]="demoLoading() || loginLoading()">
         <svg *ngIf="!demoLoading()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 9h1" /><path d="M9 13h1" /><path d="M9 17h1" /><path d="M14 9h1" /><path d="M14 13h1" /><path d="M14 17h1" /></svg>
         {{ demoLoading() ? 'Entrando a la demo...' : 'Entrar como Propietario (Demo Directa)' }}
       </button>

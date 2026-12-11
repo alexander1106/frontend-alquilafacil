@@ -50,9 +50,10 @@ export class AuthService {
     return this.http.put<ApiResponse<void>>(`${environment.apiUrl}/auth/password`, { passwordActual, passwordNueva });
   }
 
-  /** Entra a la cuenta de propietario demo (POST /api/auth/demo) sin pedir credenciales. */
-  signInDemo(): Observable<UserRole> {
-    return this.http.post<ApiResponse<LoginData>>(`${environment.apiUrl}/auth/demo`, {}).pipe(
+  /** Entra a una cuenta demo sin pedir credenciales (la de superadmin es de solo lectura). */
+  signInDemo(tipo: 'propietario' | 'superadmin' = 'propietario'): Observable<UserRole> {
+    const ruta = tipo === 'superadmin' ? '/auth/demo/superadmin' : '/auth/demo';
+    return this.http.post<ApiResponse<LoginData>>(`${environment.apiUrl}${ruta}`, {}).pipe(
       tap((res) => {
         if (res.success && res.data) {
           this.persistSession(res.data);
