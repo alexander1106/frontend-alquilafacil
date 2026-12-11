@@ -1,14 +1,17 @@
-<header class="barra" [class.barra--sombra]="desplazado()">
-  <span class="marca">Alquila<b>Fácil</b></span>
+<header class="barra" [class.barra--cristal]="desplazado()">
+  <div class="barra__interior">
+    <a routerLink="/" class="marca" aria-label="AlquilaFácil, inicio">Alquila<b>Fácil</b></a>
 
-  <nav class="enlaces" aria-label="Secciones">
-    <button type="button" (click)="irA('como-funciona')">Cómo funciona</button>
-    <button type="button" (click)="irA('calculadora')">Calculadora</button>
-    <button type="button" (click)="irA('precios')">Precios</button>
-    <a routerLink="/catalogo">Cuartos disponibles</a>
-  </nav>
+    <nav class="enlaces" aria-label="Secciones">
+      @for (e of enlaces; track e.id) {
+        <button type="button" [class.is-actual]="actual() === e.id" (click)="irA(e.id)">{{ e.texto }}</button>
+      }
+      <a routerLink="/catalogo">Cuartos disponibles</a>
+    </nav>
 
-  <div class="acciones">
-    <button type="button" class="ingresar" (click)="ingresar.emit()">Ingresar</button>
+    <button type="button" class="ingresar" (click)="ingresar.emit()">
+      Ingresar
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+    </button>
   </div>
 </header>
