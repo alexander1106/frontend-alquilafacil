@@ -93,8 +93,8 @@
 }
 .field input:focus-visible,
 .field textarea:focus-visible {
-  border-color: #316359;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.2);
+  border-color: #1f5f73;
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
 }
 .field input[aria-invalid='true'],
 .field textarea[aria-invalid='true'] {
@@ -124,7 +124,7 @@
 .check-inline input {
   width: 16px;
   height: 16px;
-  accent-color: #316359;
+  accent-color: #1f5f73;
 }
 
 /* ---------- Switches ---------- */
@@ -173,7 +173,7 @@
   transform: translateX(18px);
 }
 .switch input:focus-visible + .switch__track {
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.3);
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.3);
 }
 .switch__label {
   font-size: 0.85rem;
@@ -216,7 +216,7 @@
   white-space: nowrap;
 }
 .btn--indigo {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
 }
 .btn:disabled,
@@ -226,7 +226,7 @@
 }
 .btn:focus-visible,
 .btn-text:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 

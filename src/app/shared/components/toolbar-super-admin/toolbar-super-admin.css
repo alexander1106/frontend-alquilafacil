@@ -3,8 +3,8 @@
   --sa-bg: #131615;
   --sa-bg-2: #171c1b;
   --sa-border: rgba(255, 255, 255, 0.07);
-  --sa-purple: #316359;
-  --sa-purple-2: #316359;
+  --sa-purple: #1f5f73;
+  --sa-purple-2: #1f5f73;
   --sa-gold: #d09430;
   --sa-text: #f4f7f7;
   --sa-text-muted: #98a7a3;
@@ -40,7 +40,7 @@
   height: 44px;
   flex-shrink: 0;
   border-radius: 12px;
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,7 +92,7 @@
   height: 36px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: rgba(49, 99, 89, 0.18);
+  background: rgba(31, 95, 115, 0.18);
   color: #9fd0c6;
   display: flex;
   align-items: center;

@@ -74,10 +74,10 @@
 }
 .pagination__btn:hover:not(:disabled):not(.is-active) {
   border-color: #dde8e6;
-  color: #316359;
+  color: #1f5f73;
 }
 .pagination__btn.is-active {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   border-color: transparent;
   color: #fff;
 }
@@ -87,7 +87,7 @@
 }
 .pagination__btn:focus-visible,
 .pagination__size select:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 .pagination__gap {

@@ -112,9 +112,9 @@
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
-  border-color: #316359;
+  border-color: #1f5f73;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.2);
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
 }
 .field [aria-invalid='true'] {
   border-color: #d45f5f;
@@ -168,7 +168,7 @@
 }
 .contrato__badge {
   background: #f1f6f5;
-  color: #316359;
+  color: #1f5f73;
   border-radius: 999px;
   padding: 2px 9px;
   font-size: 0.66rem;
@@ -197,7 +197,7 @@
   transition: background 0.15s;
 }
 .switch--on {
-  background: #316359;
+  background: #1f5f73;
 }
 .switch__knob {
   position: absolute;
@@ -215,7 +215,7 @@
 }
 .switch:focus-visible,
 .plazo:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 
@@ -247,12 +247,12 @@
   color: #9fadaa;
 }
 .plazo--active {
-  border-color: #316359;
+  border-color: #1f5f73;
   background: #f5f8f7;
-  color: #316359;
+  color: #1f5f73;
 }
 .plazo--active small {
-  color: #316359;
+  color: #1f5f73;
 }
 
 .clausulas {
@@ -286,7 +286,7 @@
   width: 16px;
   height: 16px;
   margin: 2px 0 0;
-  accent-color: #316359;
+  accent-color: #1f5f73;
   flex-shrink: 0;
 }
 .check small {
@@ -336,7 +336,7 @@
   white-space: nowrap;
 }
 .btn--indigo {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
 }
 .btn:disabled,
@@ -347,7 +347,7 @@
 .btn:focus-visible,
 .btn-text:focus-visible,
 .modal-card__close:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 

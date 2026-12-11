@@ -32,7 +32,7 @@
   height: 44px;
   border-radius: 50%;
   background: #f5f8f7;
-  color: #316359;
+  color: #1f5f73;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,7 +72,7 @@
   height: 16px;
 }
 .btn--indigo {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -90,7 +90,7 @@
 .pause-btn:focus-visible,
 .icon-btn:focus-visible,
 .segmented button:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 
@@ -124,7 +124,7 @@
   color: #b77528;
 }
 .stat__label--indigo {
-  color: #316359;
+  color: #1f5f73;
 }
 .stat strong {
   font-size: 1.9rem;
@@ -138,7 +138,7 @@
   color: #b77528;
 }
 .stat__value--indigo {
-  color: #316359;
+  color: #1f5f73;
 }
 .stat small {
   font-size: 0.76rem;
@@ -183,7 +183,7 @@
   background: transparent;
 }
 .filters__search:focus-within {
-  border-color: #316359;
+  border-color: #1f5f73;
   background: #fff;
 }
 .filters__right {
@@ -375,7 +375,7 @@
 }
 .icon-btn:hover {
   background: #f5f8f7;
-  color: #316359;
+  color: #1f5f73;
 }
 .icon-btn--danger:hover {
   background: #fcf4f4;

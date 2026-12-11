@@ -18,8 +18,8 @@
   min-width: 260px;
 }
 .bg__field:focus-within {
-  border-color: #316359;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.18);
+  border-color: #1f5f73;
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.18);
 }
 .bg__field svg {
   width: 17px;
@@ -110,7 +110,7 @@
   outline: none;
 }
 .bg__item:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(49, 99, 89, 0.45);
+  box-shadow: inset 0 0 0 2px rgba(31, 95, 115, 0.45);
 }
 
 @media (max-width: 700px) {

@@ -98,9 +98,9 @@
   cursor: pointer;
 }
 .field select:focus-visible {
-  border-color: #316359;
+  border-color: #1f5f73;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.2);
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
 }
 .field select[aria-invalid='true'] {
   border-color: #d45f5f;
@@ -110,9 +110,9 @@
   font-weight: 500;
 }
 .field input[type='text']:focus-visible {
-  border-color: #316359;
+  border-color: #1f5f73;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.2);
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
 }
 .field input[aria-invalid='true'] {
   border-color: #d45f5f;
@@ -149,12 +149,12 @@
 .check input {
   width: 20px;
   height: 20px;
-  accent-color: #316359;
+  accent-color: #1f5f73;
   cursor: pointer;
   flex-shrink: 0;
 }
 .check:has(input:focus-visible) {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 
@@ -204,7 +204,7 @@
   height: 18px;
 }
 .btn--indigo {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -216,7 +216,7 @@
 .btn:focus-visible,
 .btn-text:focus-visible,
 .modal-card__close:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 

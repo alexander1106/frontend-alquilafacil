@@ -114,7 +114,7 @@
 }
 .ah-menu:focus-visible,
 .ah-bell:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 
@@ -189,7 +189,7 @@
   padding: 0;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #316359;
+  color: #1f5f73;
   cursor: pointer;
 }
 .ah-pop__link:hover {
@@ -306,7 +306,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #316359;
+  background: #1f5f73;
   color: #fff;
   font-size: 0.85rem;
   font-weight: 600;
@@ -357,7 +357,7 @@
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: #316359;
+  color: #1f5f73;
 }
 
 .ah-pop__item {
@@ -416,7 +416,7 @@
 .ah-notif:focus-visible,
 .ah-pop__item:focus-visible,
 .ah-pop__link:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 

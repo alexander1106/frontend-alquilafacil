@@ -72,8 +72,8 @@
 }
 .filters__search:focus-within,
 .filters__city:focus-within {
-  border-color: #316359;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.15);
+  border-color: #1f5f73;
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.15);
 }
 /* Las pastillas del plan van a la derecha, pegadas al botón. */
 .filters-row .quota {
@@ -101,7 +101,7 @@
   height: 16px;
 }
 .btn--indigo {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -113,7 +113,7 @@
 .btn:focus-visible,
 .card__menu-btn:focus-visible,
 .card__menu-list button:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 
@@ -156,7 +156,7 @@
   border-radius: 12px;
   background: #f5f8f7;
   border: 1px solid #edf2f1;
-  color: #316359;
+  color: #1f5f73;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -198,7 +198,7 @@
   flex-shrink: 0;
 }
 .card__floors {
-  color: #316359;
+  color: #1f5f73;
   font-weight: 600;
 }
 
@@ -307,7 +307,7 @@
   color: #4dba92;
 }
 .tile--indigo .tile__label {
-  color: #316359;
+  color: #1f5f73;
 }
 .tile strong {
   font-size: 1.15rem;
@@ -320,7 +320,7 @@
   color: #17654f;
 }
 .tile--indigo strong {
-  color: #316359;
+  color: #1f5f73;
 }
 
 /* ---------- Estados ---------- */
@@ -475,7 +475,7 @@
 }
 .modal-field input:focus,
 .modal-field select:focus {
-  border-color: #316359;
+  border-color: #1f5f73;
 }
 
 .modal-error {
@@ -534,7 +534,7 @@
   align-items: center;
   white-space: nowrap;
   background: #f5f8f7;
-  color: #316359;
+  color: #1f5f73;
   border-radius: 999px;
   padding: 7px 14px;
   font-size: 0.8rem;

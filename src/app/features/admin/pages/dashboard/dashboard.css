@@ -52,11 +52,11 @@
 }
 .stat-card__icon--indigo {
   background: #edf2f1;
-  color: #316359;
+  color: #1f5f73;
 }
 .stat-card__icon--purple {
   background: #f1f6f5;
-  color: #316359;
+  color: #1f5f73;
 }
 .stat-card__badge {
   font-size: 0.76rem;
@@ -108,7 +108,7 @@
   font-size: 0.82rem;
 }
 .panel__head a {
-  color: #316359;
+  color: #1f5f73;
   font-size: 0.8rem;
   font-weight: 700;
   text-decoration: none;
@@ -134,7 +134,7 @@
   display: inline-block;
 }
 .legend__dot--indigo {
-  background: #316359;
+  background: #1f5f73;
 }
 .legend__dot--muted {
   background: #d7e3e1;
@@ -151,7 +151,7 @@
   vector-effect: non-scaling-stroke;
 }
 .chart__line--main {
-  stroke: #316359;
+  stroke: #1f5f73;
 }
 .chart__line--muted {
   stroke: #d7e3e1;
@@ -206,7 +206,7 @@
   height: 20px;
 }
 .quick-actions__item--indigo {
-  background: #316359;
+  background: #1f5f73;
 }
 .quick-actions__item--green {
   background: #3cab65;
@@ -215,7 +215,7 @@
   background: #d09430;
 }
 .quick-actions__item--purple {
-  background: #316359;
+  background: #1f5f73;
 }
 
 .due-list {
@@ -233,7 +233,7 @@
   height: 38px;
   border-radius: 50%;
   background: #f1f6f5;
-  color: #316359;
+  color: #1f5f73;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -315,7 +315,7 @@
   border: none;
   border-radius: 12px;
   padding: 10px 18px;
-  background: #316359;
+  background: #1f5f73;
   color: #fff;
   font: inherit;
   font-weight: 600;

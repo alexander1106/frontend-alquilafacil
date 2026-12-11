@@ -33,7 +33,7 @@
 }
 .sh-menu:focus-visible,
 .sh-btn:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.6);
+  outline: 3px solid rgba(31, 95, 115, 0.6);
   outline-offset: 2px;
 }
 

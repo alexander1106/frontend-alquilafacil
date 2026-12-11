@@ -106,9 +106,9 @@
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
-  border-color: #316359;
+  border-color: #1f5f73;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.2);
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
 }
 .field [aria-invalid='true'] {
   border-color: #d45f5f;
@@ -143,15 +143,15 @@
 }
 .chip.is-on {
   background: #f5f8f7;
-  border-color: #316359;
-  color: #316359;
+  border-color: #1f5f73;
+  color: #1f5f73;
 }
 .chip:focus-visible,
 .chip-add__btn:focus-visible,
 .btn:focus-visible,
 .btn-text:focus-visible,
 .modal-card__close:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 .chip-add {
@@ -164,7 +164,7 @@
 .chip-add__btn {
   border: 1px solid #dde8e6;
   background: #f5f8f7;
-  color: #316359;
+  color: #1f5f73;
   border-radius: 12px;
   padding: 0 16px;
   font-family: inherit;
@@ -215,7 +215,7 @@
   white-space: nowrap;
 }
 .btn--indigo {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
 }
 .btn:disabled,

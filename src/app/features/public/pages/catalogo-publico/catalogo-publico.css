@@ -1,6 +1,6 @@
 :host {
-  --color-primary: #316359;
-  --color-primary-dark: #316359;
+  --color-primary: #1f5f73;
+  --color-primary-dark: #1f5f73;
   --color-dark: #131615;
   --color-dark-2: #1c2120;
   --color-border: rgba(255, 255, 255, 0.1);
@@ -54,7 +54,7 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   display: flex;
   align-items: center;
@@ -79,9 +79,9 @@
   font-size: 1.05rem;
 }
 .ch-brand__pill {
-  background: rgba(49, 99, 89, 0.18);
+  background: rgba(31, 95, 115, 0.18);
   color: #d9e5e2;
-  border: 1px solid rgba(49, 99, 89, 0.4);
+  border: 1px solid rgba(31, 95, 115, 0.4);
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 0.68rem;
@@ -125,7 +125,7 @@
   background: rgba(255, 255, 255, 0.12);
 }
 .ch-btn--primary {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -147,8 +147,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(49, 99, 89, 0.14);
-  border: 1px solid rgba(49, 99, 89, 0.35);
+  background: rgba(31, 95, 115, 0.14);
+  border: 1px solid rgba(31, 95, 115, 0.35);
   color: #d9e5e2;
   border-radius: 999px;
   padding: 8px 16px;
@@ -244,7 +244,7 @@
 .cp-select:focus,
 .cp-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.25);
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.25);
 }
 .cp-input::placeholder {
   color: #6c7f7a;
@@ -347,7 +347,7 @@
   flex-wrap: wrap;
 }
 .cp-results__badge {
-  background: rgba(49, 99, 89, 0.18);
+  background: rgba(31, 95, 115, 0.18);
   color: #d9e5e2;
   border-radius: 999px;
   padding: 4px 12px;
@@ -622,7 +622,7 @@
   cursor: not-allowed;
 }
 .cp-btn--primary {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
 }
 .cp-round-btn {

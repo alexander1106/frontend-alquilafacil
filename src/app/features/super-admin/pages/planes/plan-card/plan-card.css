@@ -17,7 +17,7 @@
   gap: 14px;
 }
 .card--featured {
-  border: 2px solid #316359;
+  border: 2px solid #1f5f73;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 .card--inactive .card__head,
@@ -33,7 +33,7 @@
   top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: #316359;
+  background: #1f5f73;
   color: #fff;
   font-size: 0.68rem;
   font-weight: 600;
@@ -97,7 +97,7 @@
 .card__limit svg {
   width: 16px;
   height: 16px;
-  color: #316359;
+  color: #1f5f73;
 }
 .card__limit strong {
   color: #262c2b;
@@ -166,7 +166,7 @@
 }
 .icon-btn:hover {
   border-color: #dde8e6;
-  color: #316359;
+  color: #1f5f73;
 }
 .icon-btn--danger:hover {
   border-color: #f6d2d2;
@@ -222,6 +222,6 @@
 }
 .switch:focus-visible,
 .icon-btn:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }

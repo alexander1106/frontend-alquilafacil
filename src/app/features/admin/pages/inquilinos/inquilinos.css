@@ -48,8 +48,8 @@
 }
 .filters__search:focus-within,
 .filters__select:focus-visible {
-  border-color: #316359;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.15);
+  border-color: #1f5f73;
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.15);
   outline: none;
 }
 .filters__right {
@@ -89,7 +89,7 @@
   height: 16px;
 }
 .btn--indigo {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -107,7 +107,7 @@
 .contact:focus-visible,
 .card__menu-btn:focus-visible,
 .card__menu-list button:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 
@@ -175,7 +175,7 @@
   height: 40px;
   border-radius: 50%;
   background: #f1f6f5;
-  color: #316359;
+  color: #1f5f73;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -287,7 +287,7 @@
 }
 .btn--pay {
   flex: 1;
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   padding: 10px 14px;
   font-size: 0.76rem;
@@ -300,7 +300,7 @@
 .btn--contrato {
   background: #f5f8f7;
   border: 1px solid #dde8e6;
-  color: #316359;
+  color: #1f5f73;
   padding: 9px 13px;
   font-size: 0.76rem;
   border-radius: 10px;
@@ -489,8 +489,8 @@
   outline: none;
 }
 .field input:focus-visible {
-  border-color: #316359;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.2);
+  border-color: #1f5f73;
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
 }
 .field__hint {
   color: #9fadaa;

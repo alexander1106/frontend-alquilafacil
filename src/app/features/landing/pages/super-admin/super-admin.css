@@ -3,8 +3,8 @@
   --sa-bg: #0c0e0e;
   --sa-card-bg: rgba(25, 30, 29, 0.75);
   --sa-card-border: rgba(255, 255, 255, 0.08);
-  --sa-purple: #316359;
-  --sa-purple-2: #316359;
+  --sa-purple: #1f5f73;
+  --sa-purple-2: #1f5f73;
   --sa-gold: #d09430;
   --sa-text: #f5f8f7;
   --sa-text-muted: #96a6a2;
@@ -71,7 +71,7 @@
   height: 68px;
   margin: 0 auto 22px;
   border-radius: 12px;
-  background: linear-gradient(160deg, rgba(49, 99, 89, 0.35), rgba(49, 99, 89, 0.15));
+  background: linear-gradient(160deg, rgba(31, 95, 115, 0.35), rgba(31, 95, 115, 0.15));
   border: 1px solid rgba(208, 148, 48, 0.25);
   display: flex;
   align-items: center;
@@ -133,7 +133,7 @@
 }
 .sa-input:focus-within {
   border-color: var(--sa-purple);
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.2);
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
 }
 .sa-input svg:first-child {
   width: 17px;

@@ -92,7 +92,7 @@
 }
 .priority--media {
   background: #edf2f1;
-  color: #316359;
+  color: #1f5f73;
 }
 .priority--baja {
   background: #f1f5f4;
@@ -210,8 +210,8 @@
   resize: vertical;
 }
 .reply textarea:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.35);
-  border-color: #316359;
+  outline: 3px solid rgba(31, 95, 115, 0.35);
+  border-color: #1f5f73;
 }
 .reply__actions {
   display: flex;
@@ -232,7 +232,7 @@
   font: inherit;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #316359;
+  color: #1f5f73;
   cursor: pointer;
   align-self: flex-start;
 }
@@ -243,6 +243,6 @@
   margin-top: 12px;
 }
 .link-btn:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }

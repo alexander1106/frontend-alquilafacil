@@ -28,8 +28,8 @@
   font-family: inherit;
 }
 .benefits__row input:focus-visible {
-  border-color: #316359;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.2);
+  border-color: #1f5f73;
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
 }
 .benefits__btn {
   width: 36px;
@@ -44,7 +44,7 @@
   flex-shrink: 0;
 }
 .benefits__btn:hover:not(:disabled) {
-  color: #316359;
+  color: #1f5f73;
   border-color: #dde8e6;
 }
 .benefits__btn--danger:hover:not(:disabled) {
@@ -57,7 +57,7 @@
 }
 .benefits__btn:focus-visible,
 .benefits__add:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 .benefits__btn svg {
@@ -73,7 +73,7 @@
   align-self: flex-start;
   border: none;
   background: transparent;
-  color: #316359;
+  color: #1f5f73;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;

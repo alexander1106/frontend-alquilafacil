@@ -1,8 +1,4 @@
 <div class="landing-page">
-<div class="announce-bar">
-  <span>¡Lanzamiento Oficial v2.4! La plataforma #1 de gestión de alquileres en el norte y oriente peruano.</span>
-</div>
-
 <header class="navbar">
   <div class="navbar__inner">
     <div class="brand">
@@ -69,12 +65,6 @@
         <p class="demo-box__error" role="alert" *ngIf="loginError() && !demoLoading()">{{ loginError() }}</p>
       </div>
 
-      <div class="hero__social-proof">
-        <div class="avatar-stack">
-          <img *ngFor="let a of avatars" [src]="a" alt="" class="avatar-stack__img" />
-        </div>
-        <p><strong>+1,200 arrendadores</strong> optimizan sus cobros hoy mismo.</p>
-      </div>
     </div>
 
     <div class="roi-card">

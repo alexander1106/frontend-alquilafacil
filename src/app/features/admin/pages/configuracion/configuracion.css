@@ -48,8 +48,8 @@
 }
 .filters__search:focus-within,
 .filters__select:focus-visible {
-  border-color: #316359;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.15);
+  border-color: #1f5f73;
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.15);
   outline: none;
 }
 .filters__right {
@@ -89,7 +89,7 @@
   height: 16px;
 }
 .btn--indigo {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -107,7 +107,7 @@
 .quick-btn:focus-visible,
 .card__menu-btn:focus-visible,
 .card__menu-list button:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 
@@ -222,7 +222,7 @@
 .quick-btn--proceso {
   background: #f5f8f7;
   border-color: #dde8e6;
-  color: #316359;
+  color: #1f5f73;
 }
 .quick-btn--resuelto {
   background: #effaf5;
@@ -252,7 +252,7 @@
 .badge--prio-media {
   background: #f6f8f8;
   border-color: #d9e4e2;
-  color: #316359;
+  color: #1f5f73;
 }
 .badge--prio-alta {
   background: #fcf7f0;
@@ -273,7 +273,7 @@
 .badge--estado-en_proceso {
   background: #f5f8f7;
   border-color: #dde8e6;
-  color: #316359;
+  color: #1f5f73;
 }
 .badge--estado-resuelto {
   background: #effaf5;
@@ -552,7 +552,7 @@ app-pagination {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #316359;
+  background: #1f5f73;
   color: #fff;
   font-size: 1.3rem;
   font-weight: 600;
@@ -607,7 +607,7 @@ app-pagination {
 .pill--info {
   background: #f5f8f7;
   border-color: #dde8e6;
-  color: #316359;
+  color: #1f5f73;
 }
 .pill--bad {
   background: #fcf4f4;
@@ -645,7 +645,7 @@ app-pagination {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: #316359;
+  background: #1f5f73;
 }
 .meter--warn {
   background: #f5ecd4;
@@ -696,9 +696,9 @@ app-pagination {
   background: #fff;
 }
 .field input:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.35);
+  outline: 3px solid rgba(31, 95, 115, 0.35);
   outline-offset: 1px;
-  border-color: #316359;
+  border-color: #1f5f73;
 }
 .field [aria-invalid='true'] {
   border-color: #d45f5f;
@@ -759,7 +759,7 @@ app-pagination {
   cursor: pointer;
 }
 .switch.is-on {
-  background: #316359;
+  background: #1f5f73;
 }
 .switch__knob {
   position: absolute;
@@ -776,7 +776,7 @@ app-pagination {
   transform: translateX(18px);
 }
 .switch:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -830,9 +830,9 @@ app-pagination {
 }
 .field select:focus-visible,
 .field textarea:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.35);
+  outline: 3px solid rgba(31, 95, 115, 0.35);
   outline-offset: 1px;
-  border-color: #316359;
+  border-color: #1f5f73;
 }
 .muted--error {
   color: #a03535;

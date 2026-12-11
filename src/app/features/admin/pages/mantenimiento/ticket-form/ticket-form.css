@@ -103,9 +103,9 @@
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
-  border-color: #316359;
+  border-color: #1f5f73;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.2);
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
 }
 .field [aria-invalid='true'] {
   border-color: #d45f5f;
@@ -150,7 +150,7 @@
 .priority-btn.is-on.priority-btn--media {
   background: #f6f8f8;
   border-color: #d9e4e2;
-  color: #316359;
+  color: #1f5f73;
 }
 .priority-btn.is-on.priority-btn--alta {
   background: #fcf7f0;
@@ -166,7 +166,7 @@
 .btn:focus-visible,
 .btn-text:focus-visible,
 .modal-card__close:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 
@@ -212,7 +212,7 @@
   white-space: nowrap;
 }
 .btn--indigo {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
 }
 .btn:disabled,

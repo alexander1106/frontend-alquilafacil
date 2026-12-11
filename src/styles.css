@@ -19,3 +19,15 @@
     width: 100%;
   }
 }
+
+/* Cada pantalla entra con un fundido corto. */
+@media (prefers-reduced-motion: no-preference) {
+  router-outlet + * {
+    animation: pantalla 0.35s ease backwards;
+  }
+}
+@keyframes pantalla {
+  from {
+    opacity: 0;
+  }
+}

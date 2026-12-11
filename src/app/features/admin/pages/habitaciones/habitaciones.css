@@ -48,8 +48,8 @@
 }
 .filters__search:focus-within,
 .filters__select:focus-visible {
-  border-color: #316359;
-  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.15);
+  border-color: #1f5f73;
+  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.15);
   outline: none;
 }
 .filters__right {
@@ -89,7 +89,7 @@
   height: 16px;
 }
 .btn--indigo {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -103,7 +103,7 @@
 .card__menu-btn:focus-visible,
 .card__menu-list button:focus-visible,
 .btn-text:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 
@@ -214,7 +214,7 @@
 .pill--ocupado {
   background: #f6f8f8;
   border-color: #d9e4e2;
-  color: #316359;
+  color: #1f5f73;
 }
 .pill--disponible {
   background: #effaf5;
@@ -358,7 +358,7 @@
 }
 .round-btn:hover {
   border-color: #dde8e6;
-  color: #316359;
+  color: #1f5f73;
 }
 .round-btn svg {
   width: 16px;
@@ -383,7 +383,7 @@
   font-family: inherit;
   font-size: 0.74rem;
   font-weight: 600;
-  color: #316359;
+  color: #1f5f73;
   cursor: pointer;
 }
 .link svg {
@@ -509,7 +509,7 @@ app-pagination {
 .estado-select--ocupada {
   background-color: #f6f8f8;
   border-color: #d9e4e2;
-  color: #316359;
+  color: #1f5f73;
 }
 .estado-select--disponible {
   background-color: #effaf5;
@@ -519,7 +519,7 @@ app-pagination {
 .estado-select--reservada {
   background-color: #f7faf9;
   border-color: #e6eeec;
-  color: #316359;
+  color: #1f5f73;
 }
 .estado-select--mantenimiento {
   background-color: #fcf9ee;
@@ -527,7 +527,7 @@ app-pagination {
   color: #995724;
 }
 .estado-select:focus-visible {
-  outline: 3px solid rgba(49, 99, 89, 0.45);
+  outline: 3px solid rgba(31, 95, 115, 0.45);
   outline-offset: 2px;
 }
 
@@ -537,7 +537,7 @@ app-pagination {
   align-items: center;
   white-space: nowrap;
   background: #f5f8f7;
-  color: #316359;
+  color: #1f5f73;
   border-radius: 999px;
   padding: 7px 14px;
   font-size: 0.8rem;

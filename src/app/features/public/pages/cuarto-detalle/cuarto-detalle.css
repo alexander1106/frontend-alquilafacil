@@ -1,5 +1,5 @@
 :host {
-  --color-primary: #316359;
+  --color-primary: #1f5f73;
   --color-dark: #131615;
   --color-dark-2: #1c2120;
   --color-border: rgba(255, 255, 255, 0.1);
@@ -51,7 +51,7 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   display: flex;
   align-items: center;
@@ -73,9 +73,9 @@
   font-size: 1.05rem;
 }
 .ch-brand__pill {
-  background: rgba(49, 99, 89, 0.18);
+  background: rgba(31, 95, 115, 0.18);
   color: #d9e5e2;
-  border: 1px solid rgba(49, 99, 89, 0.4);
+  border: 1px solid rgba(31, 95, 115, 0.4);
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 0.68rem;
@@ -108,7 +108,7 @@
   height: 15px;
 }
 .ch-btn--primary {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -360,7 +360,7 @@
   background: rgba(255, 255, 255, 0.06);
 }
 .cd-btn--primary {
-  background: linear-gradient(#316359, #316359);
+  background: linear-gradient(#1f5f73, #1f5f73);
   color: #fff;
 }
 
