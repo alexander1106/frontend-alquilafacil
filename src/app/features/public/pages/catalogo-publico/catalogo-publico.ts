@@ -20,7 +20,7 @@ const SEARCH_DEBOUNCE_MS = 400;
   imports: [FormsModule, RouterLink, BotonTema],
   host: { '[class.claro]': 'tema.claro()' },
   templateUrl: './catalogo-publico.html',
-  styleUrl: './catalogo-publico.css',
+  styleUrls: ['./catalogo-publico.css', './catalogo-publico.claro.css'],
 })
 export class CatalogoPublico {
   readonly tema = inject(TemaCatalogo);
