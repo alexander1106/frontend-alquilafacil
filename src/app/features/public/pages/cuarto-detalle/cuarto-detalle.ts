@@ -1,4 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { TemaCatalogo } from '../../../../core/services/tema-catalogo';
+import { BotonTema } from '../../components/boton-tema/boton-tema';
+import { Component, signal, inject } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CuartosService } from '../../../../core/services/cuartos.service';
@@ -11,11 +13,13 @@ import { formatMoney } from '../../../../core/utils/format';
 @Component({
   selector: 'app-cuarto-detalle',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, BotonTema],
+  host: { '[class.claro]': 'tema.claro()' },
   templateUrl: './cuarto-detalle.html',
   styleUrl: './cuarto-detalle.css',
 })
 export class CuartoDetalle {
+  readonly tema = inject(TemaCatalogo);
   readonly fotoUrl = fotoUrl;
   readonly formatMoney = formatMoney;
   readonly estadoLabel = estadoCuartoLabel;

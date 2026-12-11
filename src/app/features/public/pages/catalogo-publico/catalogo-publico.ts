@@ -1,4 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { TemaCatalogo } from '../../../../core/services/tema-catalogo';
+import { BotonTema } from '../../components/boton-tema/boton-tema';
+import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { Subject, debounceTime } from 'rxjs';
@@ -15,11 +17,13 @@ const SEARCH_DEBOUNCE_MS = 400;
 @Component({
   selector: 'app-catalogo-publico',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, BotonTema],
+  host: { '[class.claro]': 'tema.claro()' },
   templateUrl: './catalogo-publico.html',
   styleUrl: './catalogo-publico.css',
 })
 export class CatalogoPublico {
+  readonly tema = inject(TemaCatalogo);
   readonly fotoUrl = fotoUrl;
   readonly formatMoney = formatMoney;
   readonly estadoLabel = estadoCuartoLabel;

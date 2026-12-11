@@ -1,14 +1,17 @@
 :host {
+  --tinta: 255, 255, 255;
+  --texto: #fff;
+  --texto-2: #d0d4dc;
   --color-primary: #0b8a8f;
   --color-dark: #121315;
   --color-dark-2: #1a1c1f;
-  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border: rgba(var(--tinta), 0.1);
   --color-text-muted: #99a2b2;
   --radius-lg: 24px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   display: block;
   background: var(--color-dark);
-  color: #fff;
+  color: var(--texto);
   min-height: 100vh;
 }
 
@@ -33,8 +36,8 @@
   height: 38px;
   flex-shrink: 0;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  background: rgba(var(--tinta), 0.06);
+  color: var(--texto);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -45,7 +48,7 @@
   height: 18px;
 }
 .ch-back:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(var(--tinta), 0.12);
 }
 .ch-brand__icon {
   width: 42px;
@@ -74,7 +77,7 @@
 }
 .ch-brand__pill {
   background: rgba(11, 138, 143, 0.18);
-  color: #d5dce9;
+  color: var(--texto-2);
   border: 1px solid rgba(11, 138, 143, 0.4);
   border-radius: 999px;
   padding: 3px 10px;
@@ -88,6 +91,9 @@
 }
 .ch-actions {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .ch-btn {
   display: inline-flex;
@@ -134,7 +140,7 @@
   height: 15px;
 }
 .cd-breadcrumb:hover {
-  color: #fff;
+  color: var(--texto);
 }
 
 .cd-grid {
@@ -223,8 +229,8 @@
 }
 .cp-pill {
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.08);
-  color: #d0d4dc;
+  background: rgba(var(--tinta), 0.08);
+  color: var(--texto-2);
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.7rem;
@@ -232,7 +238,7 @@
 }
 .cp-tag {
   background: rgba(43, 158, 120, 0.12);
-  color: #9fa7b6;
+  color: var(--texto-2);
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.7rem;
@@ -284,7 +290,7 @@
 .cd-price strong {
   font-size: 1.6rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--texto);
 }
 .cd-garantia {
   margin: 0 0 20px;
@@ -299,13 +305,13 @@
   margin: 0 0 8px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #e1e6ef;
+  color: var(--texto-2);
 }
 .cd-section p {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #c5cad3;
+  color: var(--texto-2);
 }
 .cd-tags {
   display: flex;
@@ -346,7 +352,7 @@
   background: #27906d;
 }
 .cd-btn--disabled {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--tinta), 0.05);
   color: #657186;
   flex: 1;
   cursor: not-allowed;
@@ -354,10 +360,10 @@
 .cd-btn--outline {
   background: transparent;
   border: 1px solid var(--color-border);
-  color: #e1e6ef;
+  color: var(--texto-2);
 }
 .cd-btn--outline:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--tinta), 0.06);
 }
 .cd-btn--primary {
   background: linear-gradient(#0b8a8f, #0b8a8f);
@@ -392,7 +398,7 @@
 }
 .sk {
   display: block;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.04) 75%);
+  background: linear-gradient(90deg, rgba(var(--tinta), 0.04) 25%, rgba(var(--tinta), 0.1) 50%, rgba(var(--tinta), 0.04) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.2s infinite linear;
   border-radius: 12px;
@@ -447,4 +453,23 @@
   .cd-gallery__main {
     height: 260px;
   }
+}
+
+/* ---------- Modo claro ---------- */
+:host(.claro) {
+  --tinta: 17, 24, 39;
+  --texto: #17181b;
+  --texto-2: #3f485a;
+  --color-dark: #f5f7fb;
+  --color-dark-2: #fff;
+  --color-text-muted: #64708a;
+}
+:host(.claro) .ch-header {
+  background: #fff;
+}
+:host(.claro) .cd-gallery__main {
+  background: linear-gradient(135deg, hsl(var(--hue, 220) 45% 90%), hsl(calc(var(--hue, 220) + 40) 45% 82%));
+}
+:host(.claro) .cd-gallery__icon {
+  color: rgba(17, 24, 39, 0.28);
 }
