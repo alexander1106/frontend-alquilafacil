@@ -19,7 +19,7 @@
     Ingreso Propietario
   </button>
 
-  <button type="button" class="btn btn--dark">
+  <button type="button" class="btn btn--dark" (click)="enterDemo('propietario')">
     Registrarme Gratis
   </button>
 
@@ -34,7 +34,12 @@
 
       <h1 class="hero__title">
         Convierte tus alquileres en un
-        <span class="hero__title--accent">negocio automático.</span>
+        <span class="hero__title--accent">negocio</span>
+        <span class="rota">
+          <span>automático.</span>
+          <span aria-hidden="true">ordenado.</span>
+          <span aria-hidden="true">rentable.</span>
+        </span>
       </h1>
 
       <p class="hero__desc">
@@ -43,12 +48,18 @@
       </p>
 
       <div class="hero__cta-row">
-        <button class="btn btn--primary btn--lg">
+        <button class="btn btn--primary btn--lg" (click)="enterDemo('propietario')">
           Comenzar Prueba Gratis
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
         </button>
         <button class="btn btn--outline btn--lg" (click)="openLoginModal()">Ingresar a mi Cuenta</button>
       </div>
+
+      <ul class="ventajas">
+        <li>Sin instalar nada</li>
+        <li>Funciona en el celular</li>
+        <li>Cada dueño ve solo lo suyo</li>
+      </ul>
 
       <div class="demo-box">
         <p class="demo-box__title">¿Eres reclutador? Mira el sistema por dentro, sin registrarte</p>
@@ -147,7 +158,7 @@
         <small>Estimado combinando tiempo ahorrado + deudas cobradas a tiempo</small>
       </div>
 
-      <button class="btn btn--primary btn--full">
+      <button class="btn btn--primary btn--full" (click)="enterDemo('propietario')">
         Comenzar a ahorrar ahora mismo
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
       </button>
@@ -202,7 +213,7 @@
         </li>
       </ul>
 
-      <button class="btn btn--full" [class.btn--dark]="!plan.featured" [class.btn--light]="plan.featured">
+      <button class="btn btn--full" [class.btn--dark]="!plan.featured" [class.btn--light]="plan.featured" (click)="enterDemo('propietario')">
         {{ plan.cta }}
       </button>
     </div>
@@ -216,7 +227,7 @@
       Únete a cientos de propietarios exitosos de Tarapoto, Moyobamba y todo el Perú<br class="hide-mobile" />
       que ya automatizaron sus cobros y optimizaron sus rentas con AlquilaFácil.
     </p>
-    <button class="btn btn--primary btn--lg">Comenzar Prueba de 15 Días Gratis</button>
+    <button class="btn btn--primary btn--lg" (click)="enterDemo('propietario')">Comenzar Prueba de 15 Días Gratis</button>
 
     <div class="final-cta__trust">
       <span>Sin tarjeta requerida</span>

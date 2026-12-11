@@ -26,10 +26,15 @@
 }
 .ventana {
   position: relative;
+  transform: perspective(1300px) rotateY(-10deg) rotateX(4deg);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   border-radius: 16px;
   overflow: hidden;
   background: #f5f7fb;
   box-shadow: 0 30px 60px rgba(17, 18, 20, 0.22);
+}
+.escena:hover .ventana {
+  transform: perspective(1300px) rotateY(0) rotateX(0);
 }
 .ventana__barra {
   display: flex;
