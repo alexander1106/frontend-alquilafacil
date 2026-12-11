@@ -40,6 +40,7 @@
   font-weight: 800;
 }
 :host(.claro) .cp-hero__title span {
+  display: block;
   background: linear-gradient(90deg, #08737a, #14a8a8);
   -webkit-background-clip: text;
   background-clip: text;
