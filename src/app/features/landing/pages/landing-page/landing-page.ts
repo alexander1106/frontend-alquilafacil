@@ -1,9 +1,10 @@
 import { Component, ElementRef, ViewChild, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth';
+import { CalculadoraRoi } from '../../components/calculadora-roi/calculadora-roi';
 import { ComoFunciona } from '../../components/como-funciona/como-funciona';
+import { Encabezado } from '../../components/encabezado/encabezado';
 import { VistaPrevia } from '../../components/vista-previa/vista-previa';
 
 interface PlanFeature {
@@ -30,7 +31,7 @@ interface Feature {
 
 @Component({
   selector: 'app-landing-page',
-  imports: [CommonModule, FormsModule, RouterLink, ComoFunciona, VistaPrevia],
+  imports: [CommonModule, FormsModule, Encabezado, CalculadoraRoi, ComoFunciona, VistaPrevia],
   templateUrl: './landing-page.html',
   styleUrl: './landing-page.css',
 })
@@ -126,22 +127,7 @@ export class LandingPage {
   }
 
   // ---------- Resto del estado existente ----------
-  habitaciones = signal(10);
-  alquilerPromedio = signal(450);
-  horasPerdidas = signal(15);
-
-  readonly habitacionesRange = { min: 1, max: 50 };
-  readonly alquilerRange = { min: 100, max: 2000, step: 10 };
-  readonly horasRange = { min: 1, max: 40 };
-
   readonly cities: string[] = ['Tarapoto', 'Moyobamba', 'Rioja', 'Chachapoyas', 'Iquitos', 'Chiclayo'];
-
-  readonly avatars: string[] = [
-    'https://i.pravatar.cc/80?img=12',
-    'https://i.pravatar.cc/80?img=32',
-    'https://i.pravatar.cc/80?img=47',
-    'https://i.pravatar.cc/80?img=5'
-  ];
 
   readonly features: Feature[] = [
     {
@@ -223,22 +209,4 @@ export class LandingPage {
     }
   ];
 
-
-  dineroRecuperado = computed(() => {
-    const rentaAnual = this.habitaciones() * this.alquilerPromedio() * 12;
-    return Math.round(rentaAnual * 0.12);
-  });
-
-  tiempoLibreMensual = computed(() => Math.round(this.horasPerdidas() * 0.8));
-
-  diasLibresAnual = computed(() => Math.round((this.tiempoLibreMensual() * 12) / 8));
-
-  valorTotalAnual = computed(() => {
-    const valorTiempo = this.tiempoLibreMensual() * 12 * 25;
-    return Math.round(this.dineroRecuperado() + valorTiempo);
-  });
-
-  formatSoles(value: number): string {
-    return 'S/ ' + value.toLocaleString('es-PE');
-  }
 }

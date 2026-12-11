@@ -1,31 +1,5 @@
 <div class="landing-page">
-<header class="navbar">
-  <div class="navbar__inner">
-    <div class="brand">
-      <div class="brand__text">
-        <span class="brand__name">AlquilaFácil</span>
-      </div>
-    </div>
-<nav class="navbar__actions">
-
-  <a routerLink="/catalogo" class="btn btn--catalog">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" /></svg>
-    Ver Cuartos Disponibles (Fotos)
-  </a>
-
-  <button
-    class="btn btn--ghost"
-    (click)="openLoginModal()">
-    Ingreso Propietario
-  </button>
-
-  <button type="button" class="btn btn--dark" (click)="enterDemo('propietario')">
-    Registrarme Gratis
-  </button>
-
-</nav>
-  </div>
-</header>
+<app-encabezado (ingresar)="openLoginModal()" (probar)="enterDemo('propietario')" />
 
 <section class="hero">
   <div class="hero__grid">
@@ -82,96 +56,9 @@
   </div>
 </section>
 
-<app-como-funciona />
+<app-como-funciona id="como-funciona" />
 
-<section class="roi-section">
-  <div class="roi-section__texto">
-    <h2 class="section-title">¿Cuánto podrías ahorrar?</h2>
-    <p class="section-subtitle">Mueve las barras con los datos de tu negocio.</p>
-    <ul>
-      <li>Deja el cuaderno: cada cobro queda registrado</li>
-      <li>Detecta a tiempo los pagos vencidos</li>
-      <li>Sabe cuánto ganas después de los gastos</li>
-    </ul>
-    <button type="button" class="btn btn--primary btn--lg" (click)="enterDemo('propietario')">Probar la demo</button>
-  </div>
-  <div class="roi-card">
-      <div class="roi-card__header">
-        <div>
-          <h2>Calculadora de Retorno (ROI)</h2>
-          <p>Mira cuánto ganarías y ahorrarías con nuestro sistema</p>
-        </div>
-        <span class="pill pill--green">SIMULADOR REAL</span>
-      </div>
-
-      <div class="roi-slider">
-        <div class="roi-slider__label">
-          <span>¿Cuántas habitaciones/depas tienes?</span>
-          <strong>{{ habitaciones() }} unidades</strong>
-        </div>
-        <input
-          type="range"
-          [min]="habitacionesRange.min"
-          [max]="habitacionesRange.max"
-          [ngModel]="habitaciones()"
-          (ngModelChange)="habitaciones.set($event)"
-        />
-      </div>
-
-      <div class="roi-slider">
-        <div class="roi-slider__label">
-          <span>Alquiler promedio por habitación</span>
-          <strong>{{ formatSoles(alquilerPromedio()) }}</strong>
-        </div>
-        <input
-          type="range"
-          [min]="alquilerRange.min"
-          [max]="alquilerRange.max"
-          [step]="alquilerRange.step"
-          [ngModel]="alquilerPromedio()"
-          (ngModelChange)="alquilerPromedio.set($event)"
-        />
-      </div>
-
-      <div class="roi-slider">
-        <div class="roi-slider__label">
-          <span>Horas que pierdes cobrando al mes</span>
-          <strong>{{ horasPerdidas() }} horas</strong>
-        </div>
-        <input
-          type="range"
-          [min]="horasRange.min"
-          [max]="horasRange.max"
-          [ngModel]="horasPerdidas()"
-          (ngModelChange)="horasPerdidas.set($event)"
-        />
-      </div>
-
-      <div class="roi-stats">
-        <div class="roi-stat">
-          <span class="roi-stat__label">DINERO RECUPERADO AL AÑO</span>
-          <strong class="roi-stat__value">{{ formatSoles(dineroRecuperado()) }}</strong>
-          <span class="roi-stat__hint">Por control de deudores y recordatorios</span>
-        </div>
-        <div class="roi-stat">
-          <span class="roi-stat__label">TIEMPO LIBRE RECUPERADO</span>
-          <strong class="roi-stat__value">{{ tiempoLibreMensual() }} hrs / mes</strong>
-          <span class="roi-stat__hint">¡Equivale a {{ diasLibresAnual() }} días libres al año!</span>
-        </div>
-      </div>
-
-      <div class="roi-total">
-        <span>VALOR TOTAL GENERADO AL AÑO</span>
-        <strong>{{ formatSoles(valorTotalAnual()) }}</strong>
-        <small>Estimado combinando tiempo ahorrado + deudas cobradas a tiempo</small>
-      </div>
-
-      <button class="btn btn--primary btn--full" (click)="enterDemo('propietario')">
-        Comenzar a ahorrar ahora mismo
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-      </button>
-    </div>
-</section>
+<app-calculadora-roi (probar)="enterDemo('propietario')" />
 
 <section class="features">
   <span class="pill pill--indigo pill--center">¿POR QUÉ ALQUILAFÁCIL?</span>
@@ -204,7 +91,7 @@
   </div>
 </section>
 
-<section class="pricing">
+<section class="pricing" id="precios">
   <span class="pill pill--green pill--center">PRECIOS TRANSPARENTES</span>
   <h2 class="section-title">Planes simples que se pagan solos</h2>
   <p class="section-subtitle">Comienza gratis sin tarjeta de crédito y escala según tu negocio crece.</p>

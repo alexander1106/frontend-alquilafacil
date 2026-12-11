@@ -1,0 +1,58 @@
+<section class="roi" id="calculadora">
+  <header class="roi__titulo">
+    <h2>¿Cuánto podrías recuperar al año?</h2>
+    <p>Mueve las barras con los datos de tu negocio.</p>
+  </header>
+
+  <div class="tarjeta">
+    <div class="datos">
+      @for (c of controles; track c.id) {
+        <div class="control">
+          <label [for]="c.id">{{ c.texto }}</label>
+          <output [for]="c.id">{{ etiqueta(c.id, c.valor()) }}</output>
+          <input
+            type="range"
+            [id]="c.id"
+            [min]="c.min"
+            [max]="c.max"
+            [step]="c.paso"
+            [value]="c.valor()"
+            [style.--avance.%]="((c.valor() - c.min) / (c.max - c.min)) * 100"
+            (input)="c.valor.set(+$any($event.target).value)"
+          />
+        </div>
+      }
+
+      <ul class="beneficios">
+        <li>Cada cobro queda registrado</li>
+        <li>Pagos vencidos a la vista</li>
+        <li>Ganancia real, ya sin gastos</li>
+      </ul>
+    </div>
+
+    <div class="resultado">
+      <span class="resultado__etiqueta">Estimado al año</span>
+      <strong class="resultado__total">{{ soles(total()) }}</strong>
+
+      <div class="barra" aria-hidden="true">
+        <i [style.width.%]="porcentajeDinero()"></i>
+      </div>
+
+      <dl>
+        <div>
+          <dt class="punto punto--teal">Renta que no se te escapa</dt>
+          <dd>{{ soles(dineroRecuperado()) }}</dd>
+        </div>
+        <div>
+          <dt class="punto punto--coral">Tu tiempo ({{ horasLibres() }} h al mes)</dt>
+          <dd>{{ soles(valorTiempo()) }}</dd>
+        </div>
+      </dl>
+
+      <p class="resultado__dias">Son cerca de <b>{{ diasLibres() }} días de trabajo</b> libres al año.</p>
+
+      <button type="button" (click)="probar.emit()">Probar la demo →</button>
+      <small>Supone recuperar el 12 % de la renta y valorar tu hora en S/ 25.</small>
+    </div>
+  </div>
+</section>

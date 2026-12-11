@@ -1,0 +1,110 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 14px 20px 0;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 10px 10px 24px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid #e5eaf2;
+  border-radius: 999px;
+  transition: box-shadow 0.25s ease;
+}
+.barra--sombra {
+  box-shadow: 0 14px 32px rgba(17, 18, 20, 0.12);
+}
+
+.marca {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111214;
+}
+.marca b {
+  color: #0b8a8f;
+}
+
+.enlaces {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto;
+}
+.enlaces button,
+.enlaces a,
+.acciones button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #4a5468;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 9px 14px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.enlaces button:hover,
+.enlaces a:hover,
+.acciones .ingresar:hover {
+  background: #eef2f8;
+  color: #111214;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.acciones .probar {
+  background: #111214;
+  color: #fff;
+  padding: 11px 20px;
+}
+.acciones .probar:hover {
+  background: #0b8a8f;
+}
+
+@media (max-width: 960px) {
+  .enlaces {
+    display: none;
+  }
+  .acciones {
+    margin-left: auto;
+  }
+}
+@media (max-width: 460px) {
+  :host {
+    padding: 10px 10px 0;
+  }
+  .barra {
+    gap: 8px;
+    padding: 8px 8px 8px 16px;
+  }
+  .marca {
+    font-size: 1.05rem;
+  }
+  .enlaces button,
+  .acciones button {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+  .acciones .probar {
+    padding: 9px 14px;
+  }
+  .probar span {
+    display: none;
+  }
+}
