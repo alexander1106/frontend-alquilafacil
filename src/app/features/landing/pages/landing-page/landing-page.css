@@ -948,8 +948,6 @@
   --color-primary-light: #e0f4f4;
   --color-border: #e5eaf2;
   --color-bg-soft: #f5f7fb;
-  --coral: #f4604c;
-  --coral-dark: #dc4a37;
 }
 .landing-page,
 .hero {
@@ -979,19 +977,19 @@
 .btn--primary,
 .btn--dark {
   border: none;
-  background: var(--coral);
-  box-shadow: 0 8px 20px rgba(244, 96, 76, 0.25);
+  background: var(--color-primary);
+  box-shadow: 0 8px 20px rgba(11, 138, 143, 0.25);
 }
 .btn--primary:hover,
 .btn--dark:hover {
-  background: var(--coral-dark);
+  background: var(--color-primary-dark);
 }
 .hero__title {
   letter-spacing: -0.02em;
 }
 .hero__title--accent {
-  color: var(--coral);
-  background: linear-gradient(#ffd9cd, #ffd9cd) no-repeat left 92% / 100% 0.22em;
+  color: var(--color-primary);
+  background: linear-gradient(#c9ecec, #c9ecec) no-repeat left 92% / 100% 0.22em;
 }
 .roi-card {
   border: 1px solid var(--color-border);
@@ -1016,7 +1014,7 @@
   box-shadow: 0 10px 28px rgba(15, 27, 51, 0.07);
 }
 .demo-box__btn {
-  background: var(--coral);
+  background: var(--color-primary);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .demo-box__btn--alt {
@@ -1103,4 +1101,29 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Mismo azul marino que el menu del sistema. */
+.navbar {
+  background: #08204a;
+}
+.navbar .brand__name {
+  color: #fff;
+}
+.navbar .btn--catalog,
+.navbar .btn--ghost {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #dbe4f5;
+}
+.navbar .btn--catalog:hover,
+.navbar .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.demo-box__btn--alt,
+.roi-total,
+.plan-card--featured,
+.final-cta {
+  background: #08204a;
 }
