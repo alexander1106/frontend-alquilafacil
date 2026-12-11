@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: #0b0a1f;
+  background: #141414;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   padding: 16px 28px;
 }
@@ -23,7 +23,7 @@
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.06);
-  color: #f3f3f8;
+  color: #f5f5f5;
   border-radius: 10px;
   cursor: pointer;
 }
@@ -33,7 +33,7 @@
 }
 .sh-menu:focus-visible,
 .sh-btn:focus-visible {
-  outline: 3px solid rgba(139, 92, 246, 0.6);
+  outline: 3px solid rgba(27, 27, 27, 0.6);
   outline-offset: 2px;
 }
 
@@ -43,7 +43,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #c8cad9;
+  color: #d0d0d0;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -91,7 +91,7 @@
 }
 .sh-btn--dark {
   background: rgba(255, 255, 255, 0.08);
-  color: #f3f3f8;
+  color: #f5f5f5;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 

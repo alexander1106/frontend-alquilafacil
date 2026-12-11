@@ -9,7 +9,7 @@
   display: flex;
   height: 100%;
   overflow: hidden;
-  background: #f7f7fb;
+  background: #f9f9f9;
 }
 
 .ad-layout__sidebar {
@@ -65,7 +65,7 @@
     overflow: hidden;
     transform: translateX(-105%);
     transition: transform 0.22s ease;
-    box-shadow: 0 0 40px rgba(15, 14, 33, 0.3);
+    box-shadow: 0 0 40px rgba(24, 24, 24, 0.3);
   }
   .ad-layout__sidebar.is-open {
     transform: translateX(0);
@@ -76,7 +76,7 @@
     position: fixed;
     inset: 0;
     z-index: 70;
-    background: rgba(15, 14, 33, 0.55);
+    background: rgba(24, 24, 24, 0.55);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.22s ease;

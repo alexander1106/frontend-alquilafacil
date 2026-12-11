@@ -1,7 +1,7 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   display: block;
-  color: #1f2233;
+  color: #292929;
 }
 
 .dash {
@@ -17,7 +17,7 @@
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
-  background: linear-gradient(120deg, #2a1a5e, #4c1d95 45%, #6d28d9);
+  background: linear-gradient(120deg, #3c3c3c, #121212 45%, #121212);
   border-radius: 22px;
   padding: 34px 36px;
   color: #fff;
@@ -98,7 +98,7 @@
   background: #fff;
   border-radius: 18px;
   padding: 20px 22px;
-  border: 1px solid #edeef4;
+  border: 1px solid #f0f0f0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -107,7 +107,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #9497ab;
+  color: #a0a0a0;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -129,12 +129,12 @@
   color: #16a34a;
 }
 .stat-card__icon--indigo {
-  background: #e0e7ff;
-  color: #4f46e5;
+  background: #f0f0f0;
+  color: #161616;
 }
 .stat-card__icon--purple {
-  background: #ede9fe;
-  color: #7c3aed;
+  background: #f3f3f3;
+  color: #151515;
 }
 .stat-card__icon--gold {
   background: #fef3c7;
@@ -146,7 +146,7 @@
 }
 .stat-card__hint {
   font-size: 0.78rem;
-  color: #9497ab;
+  color: #a0a0a0;
   font-weight: 600;
 }
 .stat-card__hint--up {
@@ -204,7 +204,7 @@
 }
 .panel {
   background: #fff;
-  border: 1px solid #edeef4;
+  border: 1px solid #f0f0f0;
   border-radius: 18px;
   padding: 22px 24px;
 }
@@ -222,11 +222,11 @@
 }
 .panel__head p {
   margin: 0;
-  color: #9497ab;
+  color: #a0a0a0;
   font-size: 0.82rem;
 }
 .panel__head a {
-  color: #6d5ef8;
+  color: #1c1c1c;
   font-size: 0.82rem;
   font-weight: 700;
   text-decoration: none;
@@ -252,13 +252,13 @@
 .plan-row__bar {
   height: 9px;
   border-radius: 999px;
-  background: #f0f0f6;
+  background: #f3f3f3;
   overflow: hidden;
 }
 .plan-row__fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #6d5ef8, #4f46e5);
+  background: linear-gradient(90deg, #1c1c1c, #161616);
 }
 
 .city-grid {
@@ -267,7 +267,7 @@
   gap: 12px;
 }
 .city-card {
-  background: #f7f7fb;
+  background: #f9f9f9;
   border-radius: 14px;
   padding: 16px;
   text-align: center;
@@ -285,7 +285,7 @@
 .city-card span {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #6d5ef8;
+  color: #1c1c1c;
   line-height: 1.3;
 }
 .city-card span br + br {
@@ -305,7 +305,7 @@
 .dash-state {
   padding: 14px 18px;
   border-radius: 14px;
-  background: #f1f1f6;
+  background: #f3f3f3;
   font-size: 0.88rem;
   color: #52514e;
   display: flex;

@@ -9,7 +9,7 @@
   display: flex;
   height: 100%;
   overflow: hidden;
-  background: #f3f2fb;
+  background: #f6f6f6;
 }
 
 .sa-layout__sidebar {
@@ -76,7 +76,7 @@
     position: fixed;
     inset: 0;
     z-index: 70;
-    background: rgba(15, 14, 33, 0.55);
+    background: rgba(24, 24, 24, 0.55);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.22s ease;

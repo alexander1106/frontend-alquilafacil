@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  color: #1f2233;
+  color: #292929;
 }
 
 .page {
@@ -27,7 +27,7 @@
 }
 .page__title p {
   margin: 0;
-  color: #9497ab;
+  color: #a0a0a0;
   font-size: 0.88rem;
 }
 
@@ -49,7 +49,7 @@
   height: 16px;
 }
 .btn--indigo {
-  background: linear-gradient(100deg, #6d5ef8, #4f46e5);
+  background: linear-gradient(100deg, #1c1c1c, #161616);
   color: #fff;
 }
 .btn--danger {
@@ -63,7 +63,7 @@
 }
 .btn:focus-visible,
 .btn-text:focus-visible {
-  outline: 3px solid rgba(109, 94, 248, 0.45);
+  outline: 3px solid rgba(28, 28, 28, 0.45);
   outline-offset: 2px;
 }
 
@@ -80,14 +80,14 @@
   align-items: center;
   gap: 10px;
   background: #fff;
-  border: 1px solid #eef0f4;
+  border: 1px solid #f1f1f1;
   border-radius: 12px;
   padding: 12px 16px;
 }
 .filters__search svg {
   width: 17px;
   height: 17px;
-  color: #8a8fa3;
+  color: #969696;
   flex-shrink: 0;
 }
 .filters__search input {
@@ -98,16 +98,16 @@
   background: transparent;
 }
 .filters__search:focus-within {
-  border-color: #6d5ef8;
+  border-color: #1c1c1c;
 }
 .filters__select {
   background: #fff;
-  border: 1px solid #eef0f4;
+  border: 1px solid #f1f1f1;
   border-radius: 12px;
   padding: 12px 16px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #1f2233;
+  color: #292929;
   cursor: pointer;
 }
 
@@ -123,11 +123,11 @@
 /* ---------- States ---------- */
 .state {
   background: #fff;
-  border: 1px solid #eef0f4;
+  border: 1px solid #f1f1f1;
   border-radius: 18px;
   padding: 44px 24px;
   text-align: center;
-  color: #6b6f80;
+  color: #767676;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -148,7 +148,7 @@
 
 .skeleton-card {
   background: #fff;
-  border: 1px solid #eef0f4;
+  border: 1px solid #f1f1f1;
   border-radius: 22px;
   padding: 26px 24px;
   display: flex;
@@ -159,7 +159,7 @@
   display: block;
   height: 14px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #f0f0f6 25%, #e6e7f0 50%, #f0f0f6 75%);
+  background: linear-gradient(90deg, #f3f3f3 25%, #ebebeb 50%, #f3f3f3 75%);
   background-size: 200% 100%;
   animation: shimmer 1.2s infinite linear;
 }
@@ -191,7 +191,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 14, 33, 0.55);
+  background: rgba(24, 24, 24, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -213,7 +213,7 @@
 .modal-text {
   margin: 0 0 16px;
   font-size: 0.9rem;
-  color: #4b4f61;
+  color: #565656;
   line-height: 1.5;
 }
 .modal-error {
@@ -236,7 +236,7 @@
 .btn-text {
   border: none;
   background: transparent;
-  color: #6b6f80;
+  color: #767676;
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.03em;

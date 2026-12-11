@@ -20,14 +20,14 @@
   align-items: flex-start;
   gap: 10px;
   background: #fff;
-  border: 1px solid #eef0f4;
+  border: 1px solid #f1f1f1;
   border-left-width: 4px;
   border-radius: 12px;
   padding: 12px 14px;
-  box-shadow: 0 14px 30px -12px rgba(15, 14, 33, 0.35);
+  box-shadow: 0 14px 30px -12px rgba(24, 24, 24, 0.35);
   font-size: 0.86rem;
   font-weight: 600;
-  color: #1f2233;
+  color: #292929;
 }
 .toast--success {
   border-left-color: #22c55e;
@@ -63,7 +63,7 @@
 .toast__close {
   border: none;
   background: transparent;
-  color: #9497ab;
+  color: #a0a0a0;
   font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;
@@ -71,8 +71,8 @@
 }
 
 .toast--info {
-  border-left-color: #6366f1;
+  border-left-color: #1c1c1c;
 }
 .toast--info .toast__icon {
-  background: #6366f1;
+  background: #1c1c1c;
 }
