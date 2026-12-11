@@ -2,7 +2,7 @@
 :host {
   display: block;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #fff;
+  background: #141b28;
   border-radius: 22px;
   overflow: hidden;
   box-shadow: 0 6px 20px -10px rgba(31, 39, 51, 0.18);
@@ -18,16 +18,16 @@
   gap: 14px;
   flex-wrap: wrap;
   padding: 14px 24px;
-  background: #fff;
+  background: #141b28;
 }
 
 .pagination__info {
   margin: 0;
   font-size: 0.8rem;
-  color: #6b7380;
+  color: #94a3b8;
 }
 .pagination__info strong {
-  color: #1f2733;
+  color: #e5e7eb;
 }
 
 .pagination__controls {
@@ -43,15 +43,15 @@
   gap: 8px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6b7380;
+  color: #94a3b8;
 }
 .pagination__size select {
-  border: 1px solid #eef0f4;
+  border: 1px solid #243049;
   border-radius: 8px;
   padding: 6px 8px;
   font-size: 0.8rem;
-  color: #1f2733;
-  background: #fff;
+  color: #e5e7eb;
+  background: #141b28;
   cursor: pointer;
 }
 
@@ -64,22 +64,22 @@
   min-width: 34px;
   height: 34px;
   padding: 0 8px;
-  border: 1px solid #eef0f4;
+  border: 1px solid #243049;
   border-radius: 8px;
-  background: #fff;
-  color: #4b5361;
+  background: #141b28;
+  color: #cbd5e1;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
 }
 .pagination__btn:hover:not(:disabled):not(.is-active) {
-  border-color: #c6dcff;
-  color: #2b76ed;
+  border-color: #274068;
+  color: #22d3ee;
 }
 .pagination__btn.is-active {
-  background: linear-gradient(100deg, #1a71ff, #2b76ed);
+  background: linear-gradient(100deg, #22d3ee, #22d3ee);
   border-color: transparent;
-  color: #fff;
+  color: #06202a;
 }
 .pagination__btn:disabled {
   opacity: 0.4;
@@ -87,12 +87,12 @@
 }
 .pagination__btn:focus-visible,
 .pagination__size select:focus-visible {
-  outline: 3px solid rgba(26, 113, 255, 0.45);
+  outline: 3px solid rgba(34, 211, 238, 0.45);
   outline-offset: 2px;
 }
 .pagination__gap {
   padding: 0 4px;
-  color: #949dab;
+  color: #94a3b8;
 }
 
 @media (max-width: 600px) {

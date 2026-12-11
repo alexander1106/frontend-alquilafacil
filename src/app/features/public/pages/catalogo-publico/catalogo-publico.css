@@ -1,10 +1,10 @@
 :host {
-  --color-primary: #1a71ff;
-  --color-primary-dark: #2b76ed;
-  --color-dark: #091220;
-  --color-dark-2: #101b2d;
+  --color-primary: #22d3ee;
+  --color-primary-dark: #22d3ee;
+  --color-dark: #111827;
+  --color-dark-2: #111827;
   --color-border: rgba(255, 255, 255, 0.1);
-  --color-text-muted: #9ca3af;
+  --color-text-muted: #94a3b8;
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 10px;
@@ -54,8 +54,8 @@
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #2173f7, #2b76ed);
-  color: #fff;
+  background: linear-gradient(135deg, #22d3ee, #22d3ee);
+  color: #06202a;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -79,9 +79,9 @@
   font-size: 1.05rem;
 }
 .ch-brand__pill {
-  background: rgba(26, 113, 255, 0.18);
+  background: rgba(34, 211, 238, 0.18);
   color: #bfd8ff;
-  border: 1px solid rgba(33, 115, 247, 0.4);
+  border: 1px solid rgba(34, 211, 238, 0.4);
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 0.68rem;
@@ -125,9 +125,9 @@
   background: rgba(255, 255, 255, 0.12);
 }
 .ch-btn--primary {
-  background: linear-gradient(100deg, #1a71ff, #2b76ed);
-  color: #fff;
-  box-shadow: 0 12px 24px -12px rgba(43, 118, 237, 0.7);
+  background: linear-gradient(100deg, #22d3ee, #22d3ee);
+  color: #06202a;
+  box-shadow: 0 12px 24px -12px rgba(34, 211, 238, 0.7);
 }
 
 /* ---------- Página ---------- */
@@ -147,8 +147,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(26, 113, 255, 0.14);
-  border: 1px solid rgba(33, 115, 247, 0.35);
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.35);
   color: #bfd8ff;
   border-radius: 999px;
   padding: 8px 16px;
@@ -159,7 +159,7 @@
 .cp-hero__pill svg {
   width: 14px;
   height: 14px;
-  color: #fbbf24;
+  color: #f6cb5a;
 }
 .cp-hero__title {
   font-size: 2.6rem;
@@ -169,7 +169,7 @@
   letter-spacing: -0.02em;
 }
 .cp-hero__title span {
-  background: linear-gradient(100deg, #86b4ff, #1a71ff);
+  background: linear-gradient(100deg, #86b4ff, #22d3ee);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -239,15 +239,15 @@
   outline: none;
 }
 .cp-select option {
-  color: #0e131a;
+  color: #e5e7eb;
 }
 .cp-select:focus,
 .cp-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(26, 113, 255, 0.25);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
 }
 .cp-input::placeholder {
-  color: #6b7280;
+  color: #94a3b8;
 }
 .cp-field--slider input[type='range'] {
   width: 100%;
@@ -267,16 +267,18 @@
   height: 18px;
   border-radius: 50%;
   background: var(--color-primary);
-  border: 3px solid #fff;
+  border: 3px solid #243049;
   cursor: pointer;
+  color: #06202a;
 }
 .cp-field--slider input[type='range']::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
   background: var(--color-primary);
-  border: 3px solid #fff;
+  border: 3px solid #243049;
   cursor: pointer;
+  color: #06202a;
 }
 
 .cp-chips {
@@ -309,7 +311,7 @@
 .cp-chip.is-active {
   background: var(--color-primary);
   border-color: var(--color-primary);
-  color: #fff;
+  color: #06202a;
 }
 
 .cp-checkbox {
@@ -347,7 +349,7 @@
   flex-wrap: wrap;
 }
 .cp-results__badge {
-  background: rgba(26, 113, 255, 0.18);
+  background: rgba(34, 211, 238, 0.18);
   color: #bfd8ff;
   border-radius: 999px;
   padding: 4px 12px;
@@ -439,11 +441,11 @@
 }
 .cp-badge--reservada {
   background: #f59e0b;
-  color: #1f1300;
+  color: #e5e7eb;
 }
 .cp-badge--mantenimiento {
   background: #f97316;
-  color: #1f1300;
+  color: #e5e7eb;
 }
 .cp-badge--tipo {
   left: auto;
@@ -544,7 +546,7 @@
 .cp-card__desc {
   margin: 0;
   font-size: 0.82rem;
-  color: #c2cad6;
+  color: #94a3b8;
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -617,13 +619,13 @@
 }
 .cp-btn--disabled {
   background: rgba(255, 255, 255, 0.05);
-  color: #6b7280;
+  color: #94a3b8;
   flex: 1;
   cursor: not-allowed;
 }
 .cp-btn--primary {
-  background: linear-gradient(100deg, #1a71ff, #2b76ed);
-  color: #fff;
+  background: linear-gradient(100deg, #22d3ee, #22d3ee);
+  color: #06202a;
 }
 .cp-round-btn {
   width: 38px;

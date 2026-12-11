@@ -1,6 +1,6 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2733;
+  color: #e5e7eb;
 }
 
 .modal-overlay {
@@ -19,7 +19,7 @@
   max-width: 560px;
   max-height: 92vh;
   overflow-y: auto;
-  background: #fff;
+  background: #141b28;
   border-radius: 28px;
   padding: 32px 38px 30px;
 }
@@ -30,7 +30,7 @@
   gap: 16px;
   padding-bottom: 20px;
   margin-bottom: 22px;
-  border-bottom: 1px solid #f1f3f6;
+  border-bottom: 1px solid #243049;
 }
 .modal-card__header h2 {
   margin: 0;
@@ -45,12 +45,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6b7380;
+  color: #94a3b8;
   cursor: pointer;
   border-radius: 10px;
 }
 .modal-card__close:hover {
-  background: #f5f7f9;
+  background: #0f1522;
 }
 .modal-card__close svg {
   width: 20px;
@@ -72,59 +72,59 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #94a3b8;
 }
 .field input[type='text'] {
-  border: 1px solid #e5e9f0;
-  background: #f8f9fc;
+  border: 1px solid #243049;
+  background: #121e3f;
   border-radius: 16px;
   padding: 15px 18px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #1f2733;
+  color: #e5e7eb;
   outline: none;
   font-family: inherit;
 }
 .field select {
-  border: 1px solid #e5e9f0;
-  background: #f8f9fc;
+  border: 1px solid #243049;
+  background: #121e3f;
   border-radius: 16px;
   padding: 15px 18px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #1f2733;
+  color: #e5e7eb;
   outline: none;
   font-family: inherit;
   cursor: pointer;
 }
 .field select:focus-visible {
-  border-color: #1a71ff;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(26, 113, 255, 0.2);
+  border-color: #22d3ee;
+  background: #141b28;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
 }
 .field select[aria-invalid='true'] {
   border-color: #ef4444;
 }
 .field input[type='text']::placeholder {
-  color: #9aa0b4;
+  color: #94a3b8;
   font-weight: 500;
 }
 .field input[type='text']:focus-visible {
-  border-color: #1a71ff;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(26, 113, 255, 0.2);
+  border-color: #22d3ee;
+  background: #141b28;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
 }
 .field input[aria-invalid='true'] {
   border-color: #ef4444;
 }
 .field__error {
-  color: #dc2626;
+  color: #e76a6a;
   font-size: 0.78rem;
   font-weight: 600;
 }
 .field__counter {
   font-size: 0.72rem;
-  color: #949dab;
+  color: #94a3b8;
   text-align: right;
 }
 
@@ -138,8 +138,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #f8f9fc;
-  border: 1px solid #eef0f4;
+  background: #121e3f;
+  border: 1px solid #243049;
   border-radius: 16px;
   padding: 15px 18px;
   font-size: 0.88rem;
@@ -149,19 +149,19 @@
 .check input {
   width: 20px;
   height: 20px;
-  accent-color: #2563eb;
+  accent-color: #22d3ee;
   cursor: pointer;
   flex-shrink: 0;
 }
 .check:has(input:focus-visible) {
-  outline: 3px solid rgba(26, 113, 255, 0.45);
+  outline: 3px solid rgba(34, 211, 238, 0.45);
   outline-offset: 2px;
 }
 
 .modal-error {
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.25);
-  color: #dc2626;
+  color: #e76a6a;
   font-size: 0.84rem;
   font-weight: 600;
   border-radius: 12px;
@@ -179,7 +179,7 @@
 .btn-text {
   border: none;
   background: transparent;
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.03em;
@@ -204,9 +204,9 @@
   height: 18px;
 }
 .btn--indigo {
-  background: linear-gradient(100deg, #1a71ff, #2b76ed);
-  color: #fff;
-  box-shadow: 0 14px 26px -12px rgba(43, 118, 237, 0.6);
+  background: linear-gradient(100deg, #22d3ee, #22d3ee);
+  color: #06202a;
+  box-shadow: 0 14px 26px -12px rgba(34, 211, 238, 0.6);
 }
 .btn:disabled,
 .btn-text:disabled {
@@ -216,7 +216,7 @@
 .btn:focus-visible,
 .btn-text:focus-visible,
 .modal-card__close:focus-visible {
-  outline: 3px solid rgba(26, 113, 255, 0.45);
+  outline: 3px solid rgba(34, 211, 238, 0.45);
   outline-offset: 2px;
 }
 

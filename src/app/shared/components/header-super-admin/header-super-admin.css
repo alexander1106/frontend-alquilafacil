@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: #091220;
+  background: #111827;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   padding: 16px 28px;
 }
@@ -33,7 +33,7 @@
 }
 .sh-menu:focus-visible,
 .sh-btn:focus-visible {
-  outline: 3px solid rgba(26, 113, 255, 0.6);
+  outline: 3px solid rgba(34, 211, 238, 0.6);
   outline-offset: 2px;
 }
 
@@ -43,7 +43,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #c8cfd9;
+  color: #94a3b8;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.03em;

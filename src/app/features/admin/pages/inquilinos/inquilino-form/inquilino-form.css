@@ -1,6 +1,6 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2733;
+  color: #e5e7eb;
 }
 
 .modal-overlay {
@@ -20,7 +20,7 @@
   max-height: 92vh;
   overflow-y: auto;
   overflow-x: hidden;
-  background: #fff;
+  background: #141b28;
   border-radius: 26px;
   padding: 28px 30px 24px;
 }
@@ -34,8 +34,8 @@
   gap: 16px;
   margin: -28px -30px 18px;
   padding: 24px 30px 14px;
-  background: #fff;
-  border-bottom: 1px solid #f1f3f6;
+  background: #141b28;
+  border-bottom: 1px solid #243049;
 }
 .modal-card__header h2 {
   margin: 0;
@@ -44,14 +44,14 @@
 }
 .modal-card__close {
   border: none;
-  background: #f5f7f9;
+  background: #0f1522;
   border-radius: 10px;
   width: 34px;
   height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6b7380;
+  color: #94a3b8;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -82,7 +82,7 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #94a3b8;
 }
 .field input,
 .field select,
@@ -90,13 +90,13 @@
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid #e5e9f0;
-  background: #f8f9fc;
+  border: 1px solid #243049;
+  background: #121e3f;
   border-radius: 12px;
   padding: 12px 14px;
   font-family: inherit;
   font-size: 0.88rem;
-  color: #1f2733;
+  color: #e5e7eb;
   outline: none;
   text-overflow: ellipsis;
 }
@@ -105,26 +105,26 @@
   min-height: 72px;
 }
 .field input[readonly] {
-  background: #f1f5f9;
-  color: #64748b;
+  background: #12293f;
+  color: #94a3b8;
   cursor: default;
 }
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
-  border-color: #1a71ff;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(26, 113, 255, 0.2);
+  border-color: #22d3ee;
+  background: #141b28;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
 }
 .field [aria-invalid='true'] {
   border-color: #ef4444;
 }
 .field select:disabled {
-  background: #f1f5f9;
+  background: #12293f;
   color: #94a3b8;
 }
 .field__error {
-  color: #dc2626;
+  color: #e76a6a;
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -138,8 +138,8 @@
 
 /* ---------- Contrato de arrendamiento ---------- */
 .contrato {
-  border: 1px solid #e0e7ff;
-  background: #f8fbff;
+  border: 1px solid #243049;
+  background: #141b28;
   border-radius: 16px;
   padding: 16px 18px;
   display: flex;
@@ -167,8 +167,8 @@
   gap: 8px;
 }
 .contrato__badge {
-  background: #e8f1ff;
-  color: #1d69e4;
+  background: #12243f;
+  color: #22d3ee;
   border-radius: 999px;
   padding: 2px 9px;
   font-size: 0.66rem;
@@ -176,14 +176,14 @@
 }
 .contrato__desc {
   font-size: 0.76rem;
-  color: #64748b;
+  color: #94a3b8;
 }
 .contrato__body {
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding-top: 16px;
-  border-top: 1px solid #e0e7ff;
+  border-top: 1px solid #243049;
 }
 .switch {
   position: relative;
@@ -192,12 +192,13 @@
   flex-shrink: 0;
   border: none;
   border-radius: 999px;
-  background: #cbd5e1;
+  background: #1f2a3d;
   cursor: pointer;
   transition: background 0.15s;
 }
 .switch--on {
-  background: #2b76ed;
+  background: #22d3ee;
+  color: #06202a;
 }
 .switch__knob {
   position: absolute;
@@ -206,7 +207,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #fff;
+  background: #141b28;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   transition: transform 0.15s;
 }
@@ -215,7 +216,7 @@
 }
 .switch:focus-visible,
 .plazo:focus-visible {
-  outline: 3px solid rgba(26, 113, 255, 0.45);
+  outline: 3px solid rgba(34, 211, 238, 0.45);
   outline-offset: 2px;
 }
 
@@ -231,14 +232,14 @@
   justify-content: center;
   gap: 2px;
   min-height: 46px;
-  border: 1px solid #e5e9f0;
-  background: #fff;
+  border: 1px solid #243049;
+  background: #141b28;
   border-radius: 12px;
   padding: 8px 6px;
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 800;
-  color: #334155;
+  color: #e5e7eb;
   cursor: pointer;
 }
 .plazo small {
@@ -247,18 +248,18 @@
   color: #94a3b8;
 }
 .plazo--active {
-  border-color: #2b76ed;
-  background: #eef2ff;
-  color: #2f6ed3;
+  border-color: #22d3ee;
+  background: #121d3f;
+  color: #22d3ee;
 }
 .plazo--active small {
-  color: #2173f8;
+  color: #22d3ee;
 }
 
 .clausulas {
   margin: 0;
-  border: 1px solid #e5e9f0;
-  background: #fff;
+  border: 1px solid #243049;
+  background: #141b28;
   border-radius: 12px;
   padding: 12px 14px;
   display: flex;
@@ -272,7 +273,7 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #94a3b8;
 }
 .check {
   display: flex;
@@ -286,7 +287,7 @@
   width: 16px;
   height: 16px;
   margin: 2px 0 0;
-  accent-color: #2b76ed;
+  accent-color: #22d3ee;
   flex-shrink: 0;
 }
 .check small {
@@ -297,7 +298,7 @@
 .modal-error {
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.25);
-  color: #dc2626;
+  color: #e76a6a;
   font-size: 0.82rem;
   font-weight: 600;
   border-radius: 10px;
@@ -313,13 +314,13 @@
   gap: 18px;
   margin: 4px -30px -24px;
   padding: 14px 30px 20px;
-  background: #fff;
-  border-top: 1px solid #f1f3f6;
+  background: #141b28;
+  border-top: 1px solid #243049;
 }
 .btn-text {
   border: none;
   background: transparent;
-  color: #64748b;
+  color: #94a3b8;
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 800;
@@ -336,8 +337,8 @@
   white-space: nowrap;
 }
 .btn--indigo {
-  background: linear-gradient(100deg, #1a71ff, #2b76ed);
-  color: #fff;
+  background: linear-gradient(100deg, #22d3ee, #22d3ee);
+  color: #06202a;
 }
 .btn:disabled,
 .btn-text:disabled {
@@ -347,7 +348,7 @@
 .btn:focus-visible,
 .btn-text:focus-visible,
 .modal-card__close:focus-visible {
-  outline: 3px solid rgba(26, 113, 255, 0.45);
+  outline: 3px solid rgba(34, 211, 238, 0.45);
   outline-offset: 2px;
 }
 
