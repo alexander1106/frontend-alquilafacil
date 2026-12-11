@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  color: #262c2b;
+  color: #0f2a57;
 }
 
 .page {
@@ -23,7 +23,7 @@
   background: #fff;
   border-radius: 12px;
   padding: 20px 22px;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -32,7 +32,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #98a7a3;
+  color: #929cad;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -76,7 +76,7 @@
 }
 .stat-card__hint {
   font-size: 0.78rem;
-  color: #98a7a3;
+  color: #929cad;
   font-weight: 600;
 }
 .stat-card__hint--red {
@@ -95,7 +95,7 @@
   align-items: center;
   gap: 10px;
   background: #fff;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   border-radius: 12px;
   padding: 12px 16px;
   flex: 1;
@@ -104,7 +104,7 @@
 .filters__search svg {
   width: 17px;
   height: 17px;
-  color: #8e9f9b;
+  color: #8893a5;
   flex-shrink: 0;
 }
 .filters__search input {
@@ -116,12 +116,12 @@
 }
 .filters__select {
   background: #fff;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   border-radius: 12px;
   padding: 12px 16px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #262c2b;
+  color: #0f2a57;
   cursor: pointer;
 }
 
@@ -143,14 +143,14 @@
   height: 16px;
 }
 .btn--indigo {
-  background: linear-gradient(#1f5f73, #1f5f73);
+  background: linear-gradient(#0b8a8f, #0b8a8f);
   color: #fff;
 }
 
 /* ---------- Table ---------- */
 .table {
   background: #fff;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -159,8 +159,8 @@
   grid-template-columns: 1.2fr 1fr 1.1fr 0.9fr 1.6fr;
   gap: 16px;
   padding: 16px 24px;
-  background: #f7faf9;
-  color: #98a7a3;
+  background: #f7f8fa;
+  color: #929cad;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -170,13 +170,13 @@
   grid-template-columns: 1.2fr 1fr 1.1fr 0.9fr 1.6fr;
   gap: 16px;
   padding: 18px 24px;
-  border-top: 1px solid #f1f6f5;
+  border-top: 1px solid #f0f3f7;
   align-items: center;
 }
 .table__empty {
   padding: 32px 24px;
   text-align: center;
-  color: #98a7a3;
+  color: #929cad;
   font-size: 0.88rem;
 }
 .cell {
@@ -189,13 +189,13 @@
 }
 .method {
   display: block;
-  color: #1f5f73;
+  color: #0b8a8f;
   font-weight: 700;
   font-size: 0.76rem;
   margin-top: 2px;
 }
 .cell--note {
-  color: #6c7f7a;
+  color: #657186;
 }
 
 .status-badge {
@@ -222,7 +222,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(22, 25, 24, 0.55);
+  background: rgba(9, 24, 50, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -252,14 +252,14 @@
 }
 .modal-card__close {
   border: none;
-  background: #f6f8f8;
+  background: #f5f6f9;
   border-radius: 10px;
   width: 34px;
   height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6c7f7a;
+  color: #657186;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -287,21 +287,21 @@
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: #6c7f7a;
+  color: #657186;
 }
 .modal-field input,
 .modal-field select {
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   border-radius: 10px;
   padding: 12px 14px;
   font-size: 0.9rem;
-  color: #262c2b;
+  color: #0f2a57;
   background: #fff;
   outline: none;
 }
 .modal-field input:focus,
 .modal-field select:focus {
-  border-color: #1f5f73;
+  border-color: #0b8a8f;
 }
 
 .modal-footer {
@@ -314,7 +314,7 @@
 .btn-text {
   border: none;
   background: transparent;
-  color: #6c7f7a;
+  color: #657186;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -359,18 +359,18 @@ app-pagination {
   gap: 6px;
 }
 .mini-btn {
-  border: 1px solid #e2ebe9;
+  border: 1px solid #dfe5ee;
   border-radius: 8px;
   padding: 4px 10px;
   background: #fff;
   font: inherit;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #262c2b;
+  color: #0f2a57;
   cursor: pointer;
 }
 .mini-btn:hover:not(:disabled) {
-  background: #f6f9f8;
+  background: #f5f7fa;
 }
 .mini-btn:disabled {
   opacity: 0.55;
@@ -386,7 +386,7 @@ app-pagination {
   border-color: #f6d2d2;
 }
 .mini-btn:focus-visible {
-  outline: 3px solid rgba(31, 95, 115, 0.45);
+  outline: 3px solid rgba(11, 138, 143, 0.45);
   outline-offset: 2px;
 }
 .table__empty--error {

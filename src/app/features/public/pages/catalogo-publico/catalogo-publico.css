@@ -1,10 +1,10 @@
 :host {
-  --color-primary: #1f5f73;
-  --color-primary-dark: #1f5f73;
-  --color-dark: #131615;
-  --color-dark-2: #1c2120;
+  --color-primary: #0b8a8f;
+  --color-primary-dark: #0b8a8f;
+  --color-dark: #08152c;
+  --color-dark-2: #0b1f41;
   --color-border: rgba(255, 255, 255, 0.1);
-  --color-text-muted: #9eada9;
+  --color-text-muted: #99a2b2;
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 10px;
@@ -54,7 +54,7 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: linear-gradient(#1f5f73, #1f5f73);
+  background: linear-gradient(#0b8a8f, #0b8a8f);
   color: #fff;
   display: flex;
   align-items: center;
@@ -79,9 +79,9 @@
   font-size: 1.05rem;
 }
 .ch-brand__pill {
-  background: rgba(31, 95, 115, 0.18);
-  color: #d9e5e2;
-  border: 1px solid rgba(31, 95, 115, 0.4);
+  background: rgba(11, 138, 143, 0.18);
+  color: #d5dce9;
+  border: 1px solid rgba(11, 138, 143, 0.4);
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 0.68rem;
@@ -125,7 +125,7 @@
   background: rgba(255, 255, 255, 0.12);
 }
 .ch-btn--primary {
-  background: linear-gradient(#1f5f73, #1f5f73);
+  background: linear-gradient(#0b8a8f, #0b8a8f);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -147,9 +147,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(31, 95, 115, 0.14);
-  border: 1px solid rgba(31, 95, 115, 0.35);
-  color: #d9e5e2;
+  background: rgba(11, 138, 143, 0.14);
+  border: 1px solid rgba(11, 138, 143, 0.35);
+  color: #d5dce9;
   border-radius: 999px;
   padding: 8px 16px;
   font-size: 0.78rem;
@@ -169,7 +169,7 @@
   letter-spacing: -0.02em;
 }
 .cp-hero__title span {
-  background: linear-gradient(#9fd0c6, #9fd0c6);
+  background: linear-gradient(#adb5c2, #adb5c2);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -239,15 +239,15 @@
   outline: none;
 }
 .cp-select option {
-  color: #121615;
+  color: #08142a;
 }
 .cp-select:focus,
 .cp-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.25);
+  box-shadow: 0 0 0 3px rgba(11, 138, 143, 0.25);
 }
 .cp-input::placeholder {
-  color: #6c7f7a;
+  color: #657186;
 }
 .cp-field--slider input[type='range'] {
   width: 100%;
@@ -295,7 +295,7 @@
 .cp-chip {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--color-border);
-  color: #d3d9d8;
+  color: #d0d4dc;
   border-radius: 999px;
   padding: 7px 16px;
   font-family: inherit;
@@ -318,7 +318,7 @@
   gap: 10px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #e4ecea;
+  color: #e1e6ef;
   cursor: pointer;
 }
 .cp-checkbox input {
@@ -347,8 +347,8 @@
   flex-wrap: wrap;
 }
 .cp-results__badge {
-  background: rgba(31, 95, 115, 0.18);
-  color: #d9e5e2;
+  background: rgba(11, 138, 143, 0.18);
+  color: #d5dce9;
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 0.72rem;
@@ -365,7 +365,7 @@
   gap: 8px;
   background: transparent;
   border: none;
-  color: #9fd0c6;
+  color: #adb5c2;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 700;
@@ -377,7 +377,7 @@
   height: 15px;
 }
 .cp-link:hover {
-  color: #dde8e6;
+  color: #dae0eb;
 }
 
 /* ---------- Tarjetas ---------- */
@@ -434,7 +434,7 @@
   color: #fff;
 }
 .cp-badge--ocupada {
-  background: #6c7f7a;
+  background: #657186;
   color: #fff;
 }
 .cp-badge--reservada {
@@ -486,7 +486,7 @@
 .cp-card__price-label {
   font-size: 0.62rem;
   font-weight: 600;
-  color: #d3d9d8;
+  color: #d0d4dc;
   letter-spacing: 0.04em;
 }
 .cp-card__price strong {
@@ -522,7 +522,7 @@
 .cp-pill {
   flex-shrink: 0;
   background: rgba(255, 255, 255, 0.08);
-  color: #d3d9d8;
+  color: #d0d4dc;
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.7rem;
@@ -544,7 +544,7 @@
 .cp-card__desc {
   margin: 0;
   font-size: 0.82rem;
-  color: #c8d0ce;
+  color: #c5cad3;
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -558,7 +558,7 @@
 }
 .cp-tag {
   background: rgba(43, 158, 120, 0.12);
-  color: #81d4b3;
+  color: #9fa7b6;
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.7rem;
@@ -566,7 +566,7 @@
 }
 .cp-tag-more {
   background: rgba(255, 255, 255, 0.08);
-  color: #d3d9d8;
+  color: #d0d4dc;
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.7rem;
@@ -601,7 +601,7 @@
 .cp-btn--outline {
   background: transparent;
   border: 1px solid var(--color-border);
-  color: #e4ecea;
+  color: #e1e6ef;
   flex: 1;
 }
 .cp-btn--outline:hover {
@@ -617,12 +617,12 @@
 }
 .cp-btn--disabled {
   background: rgba(255, 255, 255, 0.05);
-  color: #6c7f7a;
+  color: #657186;
   flex: 1;
   cursor: not-allowed;
 }
 .cp-btn--primary {
-  background: linear-gradient(#1f5f73, #1f5f73);
+  background: linear-gradient(#0b8a8f, #0b8a8f);
   color: #fff;
 }
 .cp-round-btn {
@@ -632,7 +632,7 @@
   border-radius: 10px;
   border: 1px solid var(--color-border);
   background: transparent;
-  color: #d3d9d8;
+  color: #d0d4dc;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,7 +1,7 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   display: block;
-  color: #262c2b;
+  color: #0f2a57;
 }
 
 .dash {
@@ -20,7 +20,7 @@
   background: #fff;
   border-radius: 12px;
   padding: 20px 22px;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -51,12 +51,12 @@
   color: #bf4343;
 }
 .stat-card__icon--indigo {
-  background: #edf2f1;
-  color: #1f5f73;
+  background: #ebeef4;
+  color: #0b8a8f;
 }
 .stat-card__icon--purple {
-  background: #f1f6f5;
-  color: #1f5f73;
+  background: #f0f3f7;
+  color: #0b8a8f;
 }
 .stat-card__badge {
   font-size: 0.76rem;
@@ -66,7 +66,7 @@
   color: #2d8c50;
 }
 .stat-card__label {
-  color: #98a7a3;
+  color: #929cad;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -86,7 +86,7 @@
 
 .panel {
   background: #fff;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   border-radius: 12px;
   padding: 22px 24px;
 }
@@ -104,11 +104,11 @@
 }
 .panel__head p {
   margin: 0;
-  color: #98a7a3;
+  color: #929cad;
   font-size: 0.82rem;
 }
 .panel__head a {
-  color: #1f5f73;
+  color: #0b8a8f;
   font-size: 0.8rem;
   font-weight: 700;
   text-decoration: none;
@@ -124,7 +124,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.78rem;
-  color: #6c7f7a;
+  color: #657186;
   font-weight: 600;
 }
 .legend__dot {
@@ -134,10 +134,10 @@
   display: inline-block;
 }
 .legend__dot--indigo {
-  background: #1f5f73;
+  background: #0b8a8f;
 }
 .legend__dot--muted {
-  background: #d7e3e1;
+  background: #d3dae7;
 }
 
 .chart {
@@ -151,16 +151,16 @@
   vector-effect: non-scaling-stroke;
 }
 .chart__line--main {
-  stroke: #1f5f73;
+  stroke: #0b8a8f;
 }
 .chart__line--muted {
-  stroke: #d7e3e1;
+  stroke: #d3dae7;
 }
 .chart__labels {
   display: flex;
   justify-content: space-between;
   margin-top: 10px;
-  color: #98a7a3;
+  color: #929cad;
   font-size: 0.78rem;
 }
 
@@ -172,7 +172,7 @@
 }
 
 .panel--dark {
-  background: #1d2120;
+  background: #0c2042;
   color: #fff;
   border: none;
 }
@@ -206,7 +206,7 @@
   height: 20px;
 }
 .quick-actions__item--indigo {
-  background: #1f5f73;
+  background: #0b8a8f;
 }
 .quick-actions__item--green {
   background: #3cab65;
@@ -215,7 +215,7 @@
   background: #d09430;
 }
 .quick-actions__item--purple {
-  background: #1f5f73;
+  background: #0b8a8f;
 }
 
 .due-list {
@@ -232,8 +232,8 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #f1f6f5;
-  color: #1f5f73;
+  background: #f0f3f7;
+  color: #0b8a8f;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -256,7 +256,7 @@
 }
 .due-item__info span {
   font-size: 0.76rem;
-  color: #98a7a3;
+  color: #929cad;
 }
 .due-item__amount {
   display: flex;
@@ -292,18 +292,18 @@
 }
 .stat-card__sub {
   font-size: 0.78rem;
-  color: #8e9f9b;
+  color: #8893a5;
 }
 .due-empty {
   margin: 0;
   padding: 18px 4px;
   font-size: 0.86rem;
-  color: #8e9f9b;
+  color: #8893a5;
 }
 .dash-state {
   padding: 48px 24px;
   text-align: center;
-  color: #8e9f9b;
+  color: #8893a5;
 }
 .dash-state p {
   margin: 0 0 14px;
@@ -315,7 +315,7 @@
   border: none;
   border-radius: 12px;
   padding: 10px 18px;
-  background: #1f5f73;
+  background: #0b8a8f;
   color: #fff;
   font: inherit;
   font-weight: 600;
@@ -332,16 +332,49 @@
   color: #1f2937;
 }
 .quick-actions .quick-actions__item {
-  background: #f5f7f6;
-  color: #2f4f49;
-  border: 1px solid #e3e9e7;
+  background: #f3f5f9;
+  color: #23375b;
+  border: 1px solid #dee4ee;
 }
 .quick-actions .quick-actions__item:hover {
-  background: #eaf0ee;
+  background: #e8ecf2;
 }
 .legend .legend__dot--muted {
   background: #cf9a55;
 }
 .chart .chart__line--muted {
   stroke: #cf9a55;
+}
+
+/* Iconos en circulos de color solido. */
+.stat-card .stat-card__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #fff;
+}
+.stat-card .stat-card__icon--green {
+  background: #0b8a8f;
+  color: #fff;
+}
+.stat-card .stat-card__icon--red {
+  background: #f4604c;
+  color: #fff;
+}
+.stat-card .stat-card__icon--indigo {
+  background: #0f2a5c;
+  color: #fff;
+}
+.stat-card .stat-card__icon--purple {
+  background: #2f7cc4;
+  color: #fff;
+}
+.quick-actions .quick-actions__item svg {
+  color: #0b8a8f;
+}
+.legend .legend__dot--muted {
+  background: #f4604c;
+}
+.chart .chart__line--muted {
+  stroke: #f4604c;
 }

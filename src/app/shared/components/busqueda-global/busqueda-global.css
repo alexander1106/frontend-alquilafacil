@@ -12,19 +12,19 @@
   align-items: center;
   gap: 10px;
   background: #fff;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   border-radius: 12px;
   padding: 10px 16px;
   min-width: 260px;
 }
 .bg__field:focus-within {
-  border-color: #1f5f73;
-  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.18);
+  border-color: #0b8a8f;
+  box-shadow: 0 0 0 3px rgba(11, 138, 143, 0.18);
 }
 .bg__field svg {
   width: 17px;
   height: 17px;
-  color: #8e9f9b;
+  color: #8893a5;
   flex-shrink: 0;
 }
 .bg__field input {
@@ -32,12 +32,12 @@
   outline: none;
   font: inherit;
   font-size: 0.88rem;
-  color: #262c2b;
+  color: #0f2a57;
   width: 100%;
   background: transparent;
 }
 .bg__field input::placeholder {
-  color: #b6c1be;
+  color: #b2b9c5;
 }
 
 .bg__panel {
@@ -51,7 +51,7 @@
   z-index: 40;
   padding: 6px;
   background: #fff;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   border-radius: 12px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -61,7 +61,7 @@
   padding: 18px 12px;
   text-align: center;
   font-size: 0.84rem;
-  color: #8e9f9b;
+  color: #8893a5;
 }
 .bg__msg--error {
   color: #a03535;
@@ -71,7 +71,7 @@
   padding: 4px 0;
 }
 .bg__group + .bg__group {
-  border-top: 1px solid #f1f6f5;
+  border-top: 1px solid #f0f3f7;
 }
 .bg__group-title {
   display: block;
@@ -80,7 +80,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #8e9f9b;
+  color: #8893a5;
 }
 
 .bg__item {
@@ -98,19 +98,19 @@
 }
 .bg__item strong {
   font-size: 0.86rem;
-  color: #262c2b;
+  color: #0f2a57;
 }
 .bg__item span {
   font-size: 0.76rem;
-  color: #8e9f9b;
+  color: #8893a5;
 }
 .bg__item:hover,
 .bg__item:focus-visible {
-  background: #f6f9f8;
+  background: #f5f7fa;
   outline: none;
 }
 .bg__item:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(31, 95, 115, 0.45);
+  box-shadow: inset 0 0 0 2px rgba(11, 138, 143, 0.45);
 }
 
 @media (max-width: 700px) {

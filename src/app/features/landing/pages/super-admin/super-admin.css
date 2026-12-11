@@ -1,13 +1,13 @@
 
 :host {
-  --sa-bg: #0c0e0e;
-  --sa-card-bg: rgba(25, 30, 29, 0.75);
+  --sa-bg: #050d1c;
+  --sa-card-bg: rgba(10, 28, 58, 0.75);
   --sa-card-border: rgba(255, 255, 255, 0.08);
-  --sa-purple: #1f5f73;
-  --sa-purple-2: #1f5f73;
+  --sa-purple: #0b8a8f;
+  --sa-purple-2: #0b8a8f;
   --sa-gold: #d09430;
-  --sa-text: #f5f8f7;
-  --sa-text-muted: #96a6a2;
+  --sa-text: #f4f6f9;
+  --sa-text-muted: #909aac;
   --sa-input-bg: rgba(255, 255, 255, 0.03);
   --sa-input-border: rgba(255, 255, 255, 0.09);
   --sa-radius-lg: 24px;
@@ -71,7 +71,7 @@
   height: 68px;
   margin: 0 auto 22px;
   border-radius: 12px;
-  background: linear-gradient(160deg, rgba(31, 95, 115, 0.35), rgba(31, 95, 115, 0.15));
+  background: linear-gradient(160deg, rgba(11, 138, 143, 0.35), rgba(11, 138, 143, 0.15));
   border: 1px solid rgba(208, 148, 48, 0.25);
   display: flex;
   align-items: center;
@@ -117,7 +117,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #bac5c2;
+  color: #b7bdc8;
 }
 
 .sa-input {
@@ -133,12 +133,12 @@
 }
 .sa-input:focus-within {
   border-color: var(--sa-purple);
-  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
+  box-shadow: 0 0 0 3px rgba(11, 138, 143, 0.2);
 }
 .sa-input svg:first-child {
   width: 17px;
   height: 17px;
-  color: #7d908b;
+  color: #768297;
   flex-shrink: 0;
 }
 .sa-input input {
@@ -152,13 +152,13 @@
   min-width: 0;
 }
 .sa-input input::placeholder {
-  color: #667773;
+  color: #5f6a7e;
 }
 
 .sa-input__toggle {
   background: transparent;
   border: none;
-  color: #7d908b;
+  color: #768297;
   cursor: pointer;
   padding: 2px;
   line-height: 0;
@@ -203,7 +203,7 @@
 }
 .sa-input__toggle:focus-visible,
 .sa-submit:focus-visible {
-  outline: 3px solid rgba(159, 208, 198, 0.7);
+  outline: 3px solid rgba(173, 181, 194, 0.7);
   outline-offset: 2px;
 }
 
@@ -261,15 +261,15 @@
   font-family: inherit;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #9fd0c6;
+  color: #adb5c2;
   cursor: pointer;
   text-align: left;
 }
 .sa-footer__autofill:hover {
-  color: #d2e0dd;
+  color: #ced6e4;
 }
 .sa-footer__autofill:focus-visible {
-  outline: 3px solid rgba(159, 208, 198, 0.7);
+  outline: 3px solid rgba(173, 181, 194, 0.7);
   outline-offset: 3px;
   border-radius: 4px;
 }

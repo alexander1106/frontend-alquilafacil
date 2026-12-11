@@ -1,12 +1,12 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #262c2b;
+  color: #0f2a57;
 }
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(22, 25, 24, 0.55);
+  background: rgba(9, 24, 50, 0.55);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
@@ -30,7 +30,7 @@
   gap: 16px;
   padding-bottom: 20px;
   margin-bottom: 22px;
-  border-bottom: 1px solid #f1f6f5;
+  border-bottom: 1px solid #f0f3f7;
 }
 .modal-card__header h2 {
   margin: 0;
@@ -45,12 +45,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6c7f7a;
+  color: #657186;
   cursor: pointer;
   border-radius: 10px;
 }
 .modal-card__close:hover {
-  background: #f6f8f8;
+  background: #f5f6f9;
 }
 .modal-card__close svg {
   width: 20px;
@@ -72,47 +72,47 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #6e817c;
+  color: #677388;
 }
 .field input[type='text'] {
-  border: 1px solid #e7eeed;
-  background: #f7faf9;
+  border: 1px solid #e4e9f1;
+  background: #f7f8fa;
   border-radius: 12px;
   padding: 15px 18px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #262c2b;
+  color: #0f2a57;
   outline: none;
   font-family: inherit;
 }
 .field select {
-  border: 1px solid #e7eeed;
-  background: #f7faf9;
+  border: 1px solid #e4e9f1;
+  background: #f7f8fa;
   border-radius: 12px;
   padding: 15px 18px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #262c2b;
+  color: #0f2a57;
   outline: none;
   font-family: inherit;
   cursor: pointer;
 }
 .field select:focus-visible {
-  border-color: #1f5f73;
+  border-color: #0b8a8f;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
+  box-shadow: 0 0 0 3px rgba(11, 138, 143, 0.2);
 }
 .field select[aria-invalid='true'] {
   border-color: #d45f5f;
 }
 .field input[type='text']::placeholder {
-  color: #a0aeab;
+  color: #9ba4b3;
   font-weight: 500;
 }
 .field input[type='text']:focus-visible {
-  border-color: #1f5f73;
+  border-color: #0b8a8f;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(31, 95, 115, 0.2);
+  box-shadow: 0 0 0 3px rgba(11, 138, 143, 0.2);
 }
 .field input[aria-invalid='true'] {
   border-color: #d45f5f;
@@ -124,7 +124,7 @@
 }
 .field__counter {
   font-size: 0.72rem;
-  color: #98a7a3;
+  color: #929cad;
   text-align: right;
 }
 
@@ -138,8 +138,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #f7faf9;
-  border: 1px solid #eef4f3;
+  background: #f7f8fa;
+  border: 1px solid #edf0f5;
   border-radius: 12px;
   padding: 15px 18px;
   font-size: 0.88rem;
@@ -149,12 +149,12 @@
 .check input {
   width: 20px;
   height: 20px;
-  accent-color: #1f5f73;
+  accent-color: #0b8a8f;
   cursor: pointer;
   flex-shrink: 0;
 }
 .check:has(input:focus-visible) {
-  outline: 3px solid rgba(31, 95, 115, 0.45);
+  outline: 3px solid rgba(11, 138, 143, 0.45);
   outline-offset: 2px;
 }
 
@@ -179,7 +179,7 @@
 .btn-text {
   border: none;
   background: transparent;
-  color: #6e817c;
+  color: #677388;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -204,7 +204,7 @@
   height: 18px;
 }
 .btn--indigo {
-  background: linear-gradient(#1f5f73, #1f5f73);
+  background: linear-gradient(#0b8a8f, #0b8a8f);
   color: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
@@ -216,7 +216,7 @@
 .btn:focus-visible,
 .btn-text:focus-visible,
 .modal-card__close:focus-visible {
-  outline: 3px solid rgba(31, 95, 115, 0.45);
+  outline: 3px solid rgba(11, 138, 143, 0.45);
   outline-offset: 2px;
 }
 

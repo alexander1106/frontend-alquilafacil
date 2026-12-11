@@ -1,7 +1,7 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   display: block;
-  color: #262c2b;
+  color: #0f2a57;
 }
 
 .dash {
@@ -17,7 +17,7 @@
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
-  background: linear-gradient(#37413e, #37413e);
+  background: linear-gradient(#213557, #213557);
   border-radius: 12px;
   padding: 34px 36px;
   color: #fff;
@@ -98,7 +98,7 @@
   background: #fff;
   border-radius: 12px;
   padding: 20px 22px;
-  border: 1px solid #eef3f2;
+  border: 1px solid #eceff5;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -107,7 +107,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #98a7a3;
+  color: #929cad;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -129,12 +129,12 @@
   color: #2d8c50;
 }
 .stat-card__icon--indigo {
-  background: #edf2f1;
-  color: #1f5f73;
+  background: #ebeef4;
+  color: #0b8a8f;
 }
 .stat-card__icon--purple {
-  background: #f1f6f5;
-  color: #1f5f73;
+  background: #f0f3f7;
+  color: #0b8a8f;
 }
 .stat-card__icon--gold {
   background: #f5eed0;
@@ -146,7 +146,7 @@
 }
 .stat-card__hint {
   font-size: 0.78rem;
-  color: #98a7a3;
+  color: #929cad;
   font-weight: 600;
 }
 .stat-card__hint--up {
@@ -204,7 +204,7 @@
 }
 .panel {
   background: #fff;
-  border: 1px solid #eef3f2;
+  border: 1px solid #eceff5;
   border-radius: 12px;
   padding: 22px 24px;
 }
@@ -222,11 +222,11 @@
 }
 .panel__head p {
   margin: 0;
-  color: #98a7a3;
+  color: #929cad;
   font-size: 0.82rem;
 }
 .panel__head a {
-  color: #1f5f73;
+  color: #0b8a8f;
   font-size: 0.82rem;
   font-weight: 700;
   text-decoration: none;
@@ -252,13 +252,13 @@
 .plan-row__bar {
   height: 9px;
   border-radius: 999px;
-  background: #f1f5f4;
+  background: #eff2f7;
   overflow: hidden;
 }
 .plan-row__fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(#1f5f73, #1f5f73);
+  background: linear-gradient(#0b8a8f, #0b8a8f);
 }
 
 .city-grid {
@@ -267,7 +267,7 @@
   gap: 12px;
 }
 .city-card {
-  background: #f7faf9;
+  background: #f7f8fa;
   border-radius: 12px;
   padding: 16px;
   text-align: center;
@@ -285,7 +285,7 @@
 .city-card span {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #1f5f73;
+  color: #0b8a8f;
   line-height: 1.3;
 }
 .city-card span br + br {
@@ -305,7 +305,7 @@
 .dash-state {
   padding: 14px 18px;
   border-radius: 12px;
-  background: #f1f6f5;
+  background: #f0f3f7;
   font-size: 0.88rem;
   color: #52514e;
   display: flex;
@@ -315,4 +315,28 @@
 .dash-state--error {
   background: #fcf4f4;
   color: #a03535;
+}
+
+/* Iconos en circulos de color solido. */
+.stat-card .stat-card__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #fff;
+}
+.stat-card .stat-card__icon--green {
+  background: #0b8a8f;
+  color: #fff;
+}
+.stat-card .stat-card__icon--indigo {
+  background: #0f2a5c;
+  color: #fff;
+}
+.stat-card .stat-card__icon--purple {
+  background: #2f7cc4;
+  color: #fff;
+}
+.stat-card .stat-card__icon--gold {
+  background: #f4604c;
+  color: #fff;
 }

@@ -1,20 +1,20 @@
 /* ============ TOKENS ============ */
 :host {
-  --color-primary: #1f5f73;
-  --color-primary-dark: #1f5f73;
-  --color-primary-light: #f5f8f7;
+  --color-primary: #0b8a8f;
+  --color-primary-dark: #0b8a8f;
+  --color-primary-light: #f4f6f9;
   --color-green: #2b9e78;
   --color-green-light: #effaf5;
-  --color-dark: #131615;
-  --color-dark-2: #1c2120;
-  --color-text: #121615;
-  --color-text-muted: #6c7f7a;
-  --color-border: #e4ecea;
-  --color-bg-soft: #f7faf9;
+  --color-dark: #08152c;
+  --color-dark-2: #0b1f41;
+  --color-text: #08142a;
+  --color-text-muted: #657186;
+  --color-border: #e1e6ef;
+  --color-bg-soft: #f7f8fa;
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 10px;
-  --shadow-card: 0 20px 45px -15px rgba(47, 55, 53, 0.18);
+  --shadow-card: 0 20px 45px -15px rgba(28, 45, 74, 0.18);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--color-text);
   display: block;
@@ -24,13 +24,13 @@
 
 /* ============ ANNOUNCEMENT BAR ============ */
 .announce-bar {
-  background: linear-gradient(#1f5f73, #1f5f73);
+  background: linear-gradient(#0b8a8f, #0b8a8f);
   color: #fff;
   text-align: center;
   font-size: 0.85rem;
   font-weight: 600;
   padding: 13px 16px;
-  border-bottom: 2px solid #131615;
+  border-bottom: 2px solid #08152c;
 }
 
 /* ============ NAVBAR ============ */
@@ -55,7 +55,7 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: linear-gradient(#1f5f73, #1f5f73);
+  background: linear-gradient(#0b8a8f, #0b8a8f);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -122,9 +122,9 @@
 
 /* BOTONES GHOST */
 .btn--ghost {
-  background: #f7faf9;
-  color: #1f5f73;
-  border: 1px solid #dde8e6;
+  background: #f7f8fa;
+  color: #0b8a8f;
+  border: 1px solid #dae0eb;
   border-radius: 999px;
 
   padding: 8px 15px;
@@ -135,17 +135,17 @@
 }
 
 .btn--ghost:hover {
-  background: #f5f8f7;
-  border-color: #9fd0c6;
-  color: #1f5f73;
+  background: #f4f6f9;
+  border-color: #adb5c2;
+  color: #0b8a8f;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 /* BOTÓN "VER CUARTOS DISPONIBLES" */
 .btn--catalog {
-  background: #f5f8f7;
-  color: #1f5f73;
-  border: 1px solid #dde8e6;
+  background: #f4f6f9;
+  color: #0b8a8f;
+  border: 1px solid #dae0eb;
   border-radius: 999px;
   padding: 8px 15px;
   font-size: 12px;
@@ -158,9 +158,9 @@
   height: 15px;
 }
 .btn--catalog:hover {
-  background: #edf2f1;
-  border-color: #9fd0c6;
-  color: #1f5f73;
+  background: #ebeef4;
+  border-color: #adb5c2;
+  color: #0b8a8f;
 }
 
 /* BOTÓN OSCURO */
@@ -170,7 +170,7 @@
 }
 
 .btn--dark:hover {
-  background: #29302e;
+  background: #112d5f;
 }
 .btn--primary {
   background: var(--color-primary);
@@ -234,13 +234,13 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: #9eada9;
+  color: #99a2b2;
   margin-bottom: 28px;
 }
 
 /* ============ HERO ============ */
 .hero {
-  background: #f7faf9;
+  background: #f7f8fa;
   padding: 72px 32px;
 }
 .hero__grid {
@@ -349,7 +349,7 @@
   appearance: none;
   height: 6px;
   border-radius: 999px;
-  background: #e4ecea;
+  background: #e1e6ef;
   outline: none;
 }
 .roi-slider input[type='range']::-webkit-slider-thumb {
@@ -416,7 +416,7 @@
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: #9fd0c6;
+  color: #adb5c2;
 }
 .roi-total strong {
   font-size: 2.1rem;
@@ -425,7 +425,7 @@
 }
 .roi-total small {
   font-size: 0.72rem;
-  color: #9eada9;
+  color: #99a2b2;
 }
 
 /* ============ FEATURES ============ */
@@ -501,7 +501,7 @@
 }
 .city {
   font-weight: 600;
-  color: #6c7f7a;
+  color: #657186;
   font-size: 1rem;
   letter-spacing: 0.02em;
 }
@@ -529,7 +529,7 @@
   text-align: left;
 }
 .plan-card--featured {
-  background: linear-gradient(#1f5f73, #1f5f73);
+  background: linear-gradient(#0b8a8f, #0b8a8f);
   color: #fff;
   border: none;
   transform: scale(1.04);
@@ -553,11 +553,11 @@
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #9eada9;
+  color: #99a2b2;
   margin-bottom: 10px;
 }
 .plan-card--featured .plan-card__badge {
-  color: #dde8e6;
+  color: #dae0eb;
 }
 .plan-card__name {
   font-size: 1.35rem;
@@ -572,10 +572,10 @@
 .plan-card__price span {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #9eada9;
+  color: #99a2b2;
 }
 .plan-card--featured .plan-card__price span {
-  color: #dde8e6;
+  color: #dae0eb;
 }
 .plan-card__features {
   list-style: none;
@@ -593,7 +593,7 @@
   font-weight: 600;
 }
 .plan-card__features li.is-excluded {
-  color: #b0bab7;
+  color: #abb2bf;
 }
 .plan-card--featured .plan-card__features li {
   color: #fff;
@@ -621,7 +621,7 @@
   letter-spacing: -0.02em;
 }
 .final-cta p {
-  color: #c8d0ce;
+  color: #c5cad3;
   font-size: 1rem;
   line-height: 1.6;
   max-width: 560px;
@@ -634,7 +634,7 @@
   gap: 14px;
   flex-wrap: wrap;
   font-size: 0.85rem;
-  color: #c8d0ce;
+  color: #c5cad3;
 }
 .final-cta__trust .sep {
   opacity: 0.5;
@@ -674,7 +674,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(19, 22, 21, 0.55);
+  background: rgba(8, 21, 44, 0.55);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
@@ -794,7 +794,7 @@
   width: 100%;
 }
 .modal-input input::placeholder {
-  color: #9eada9;
+  color: #99a2b2;
 }
 
 .modal-error {
@@ -836,7 +836,7 @@
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: #9eada9;
+  color: #99a2b2;
 }
 
 /* ============ RESPONSIVE ============ */
@@ -891,8 +891,8 @@
 
 /* ============ DEMOS PARA VISITANTES ============ */
 .demo-box {
-  border: 2px dashed #1f5f73;
-  background: #f5f8f7;
+  border: 2px dashed #0b8a8f;
+  background: #f4f6f9;
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 28px;
@@ -917,11 +917,11 @@
   border-radius: 12px;
   padding: 12px 16px;
   color: #fff;
-  background: #1f5f73;
+  background: #0b8a8f;
   cursor: pointer;
 }
 .demo-box__btn--alt {
-  background: #1f5f73;
+  background: #0b8a8f;
 }
 .demo-box__btn:hover:not(:disabled) {
   filter: brightness(1.1);
@@ -941,22 +941,22 @@
 
 /* ============ PORTADA: paleta calida y movimiento suave ============ */
 :host {
-  --color-text: #17323f;
-  --color-text-muted: #5f7480;
-  --color-primary: #1f5f73;
-  --color-primary-dark: #17495a;
-  --color-primary-light: #e3f0f3;
-  --color-border: #eee5da;
-  --color-bg-soft: #fbf7f1;
-  --coral: #e8664a;
-  --coral-dark: #cf5338;
+  --color-text: #0f1b33;
+  --color-text-muted: #64708a;
+  --color-primary: #0b8a8f;
+  --color-primary-dark: #08737a;
+  --color-primary-light: #e0f4f4;
+  --color-border: #e5eaf2;
+  --color-bg-soft: #f5f7fb;
+  --coral: #f4604c;
+  --coral-dark: #dc4a37;
 }
 .landing-page,
 .hero {
-  background: #fbf7f1;
+  background: #f5f7fb;
 }
 .navbar {
-  background: rgba(251, 247, 241, 0.9);
+  background: rgba(245, 247, 251, 0.9);
   border-bottom-color: transparent;
 }
 .brand__name {
@@ -980,7 +980,7 @@
 .btn--dark {
   border: none;
   background: var(--coral);
-  box-shadow: 0 8px 20px rgba(232, 102, 74, 0.25);
+  box-shadow: 0 8px 20px rgba(244, 96, 76, 0.25);
 }
 .btn--primary:hover,
 .btn--dark:hover {
@@ -995,10 +995,10 @@
 }
 .roi-card {
   border: 1px solid var(--color-border);
-  box-shadow: 0 24px 48px rgba(23, 50, 63, 0.1);
+  box-shadow: 0 24px 48px rgba(15, 27, 51, 0.1);
 }
 .roi-stat {
-  background: #fbf7f1;
+  background: #f5f7fb;
 }
 .roi-total {
   background: var(--color-primary);
@@ -1008,12 +1008,12 @@
 }
 .roi-total span,
 .roi-total small {
-  color: #cfe6ec;
+  color: #d4f1f1;
 }
 .demo-box {
   border: 1px solid var(--color-border);
   background: #fff;
-  box-shadow: 0 10px 28px rgba(23, 50, 63, 0.07);
+  box-shadow: 0 10px 28px rgba(15, 27, 51, 0.07);
 }
 .demo-box__btn {
   background: var(--coral);
@@ -1024,7 +1024,7 @@
 }
 .demo-box__btn:hover:not(:disabled) {
   transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(23, 50, 63, 0.18);
+  box-shadow: 0 12px 24px rgba(15, 27, 51, 0.18);
 }
 .feature-card,
 .plan-card,
@@ -1034,7 +1034,7 @@
 .feature-card:hover,
 .plan-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 36px rgba(23, 50, 63, 0.12);
+  box-shadow: 0 18px 36px rgba(15, 27, 51, 0.12);
 }
 .city:hover {
   transform: translateY(-3px);

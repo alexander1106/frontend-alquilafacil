@@ -24,10 +24,10 @@
 .pagination__info {
   margin: 0;
   font-size: 0.8rem;
-  color: #6c7f7a;
+  color: #657186;
 }
 .pagination__info strong {
-  color: #262c2b;
+  color: #0f2a57;
 }
 
 .pagination__controls {
@@ -43,14 +43,14 @@
   gap: 8px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6c7f7a;
+  color: #657186;
 }
 .pagination__size select {
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   border-radius: 8px;
   padding: 6px 8px;
   font-size: 0.8rem;
-  color: #262c2b;
+  color: #0f2a57;
   background: #fff;
   cursor: pointer;
 }
@@ -64,20 +64,20 @@
   min-width: 34px;
   height: 34px;
   padding: 0 8px;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   border-radius: 8px;
   background: #fff;
-  color: #4f5d59;
+  color: #2f4c7d;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
 }
 .pagination__btn:hover:not(:disabled):not(.is-active) {
-  border-color: #dde8e6;
-  color: #1f5f73;
+  border-color: #dae0eb;
+  color: #0b8a8f;
 }
 .pagination__btn.is-active {
-  background: linear-gradient(#1f5f73, #1f5f73);
+  background: linear-gradient(#0b8a8f, #0b8a8f);
   border-color: transparent;
   color: #fff;
 }
@@ -87,12 +87,12 @@
 }
 .pagination__btn:focus-visible,
 .pagination__size select:focus-visible {
-  outline: 3px solid rgba(31, 95, 115, 0.45);
+  outline: 3px solid rgba(11, 138, 143, 0.45);
   outline-offset: 2px;
 }
 .pagination__gap {
   padding: 0 4px;
-  color: #98a7a3;
+  color: #929cad;
 }
 
 @media (max-width: 600px) {

@@ -1,7 +1,7 @@
 :host {
   display: block;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #262c2b;
+  color: #0f2a57;
 }
 
 .card {
@@ -9,7 +9,7 @@
   height: 100%;
   box-sizing: border-box;
   background: #fff;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   border-radius: 12px;
   padding: 26px 24px 20px;
   display: flex;
@@ -17,7 +17,7 @@
   gap: 14px;
 }
 .card--featured {
-  border: 2px solid #1f5f73;
+  border: 2px solid #0b8a8f;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 .card--inactive .card__head,
@@ -33,7 +33,7 @@
   top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: #1f5f73;
+  background: #0b8a8f;
   color: #fff;
   font-size: 0.68rem;
   font-weight: 600;
@@ -68,8 +68,8 @@
   color: #266f41;
 }
 .badge--off {
-  background: #f1f5f4;
-  color: #6c7f7a;
+  background: #eff2f7;
+  color: #657186;
 }
 
 .card__price {
@@ -80,7 +80,7 @@
 .card__price span {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #98a7a3;
+  color: #929cad;
 }
 
 .card__limit {
@@ -89,25 +89,25 @@
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
-  color: #6c7f7a;
-  background: #f7faf9;
+  color: #657186;
+  background: #f7f8fa;
   border-radius: 12px;
   padding: 10px 14px;
 }
 .card__limit svg {
   width: 16px;
   height: 16px;
-  color: #1f5f73;
+  color: #0b8a8f;
 }
 .card__limit strong {
-  color: #262c2b;
+  color: #0f2a57;
 }
 
 .card__desc {
   margin: 0;
   font-size: 0.86rem;
   line-height: 1.5;
-  color: #6c7f7a;
+  color: #657186;
 }
 
 .card__features {
@@ -142,7 +142,7 @@
 .card__actions {
   margin-top: auto;
   padding-top: 14px;
-  border-top: 1px solid #f1f6f5;
+  border-top: 1px solid #f0f3f7;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -156,17 +156,17 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid #eef4f3;
+  border: 1px solid #edf0f5;
   background: #fff;
-  color: #6c7f7a;
+  color: #657186;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
 }
 .icon-btn:hover {
-  border-color: #dde8e6;
-  color: #1f5f73;
+  border-color: #dae0eb;
+  color: #0b8a8f;
 }
 .icon-btn--danger:hover {
   border-color: #f6d2d2;
@@ -195,7 +195,7 @@
   width: 40px;
   height: 22px;
   border-radius: 999px;
-  background: #d7e3e1;
+  background: #d3dae7;
   position: relative;
   transition: background 0.15s ease;
 }
@@ -218,10 +218,10 @@
 .switch__label {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #4f5d59;
+  color: #2f4c7d;
 }
 .switch:focus-visible,
 .icon-btn:focus-visible {
-  outline: 3px solid rgba(31, 95, 115, 0.45);
+  outline: 3px solid rgba(11, 138, 143, 0.45);
   outline-offset: 2px;
 }
