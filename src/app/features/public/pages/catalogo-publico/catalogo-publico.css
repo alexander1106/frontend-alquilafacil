@@ -779,3 +779,13 @@
 :host(.claro) .cp-state--error p {
   color: #b3261e;
 }
+
+@media (max-width: 480px) {
+  .ch-actions {
+    gap: 6px;
+  }
+  .ch-btn {
+    padding: 9px 11px;
+    font-size: 0.74rem;
+  }
+}
