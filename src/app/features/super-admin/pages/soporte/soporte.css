@@ -1,7 +1,7 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   display: block;
-  color: #1f2233;
+  color: #262c2b;
 }
 
 .page {
@@ -20,21 +20,21 @@
 .page__title h2 {
   margin: 0 0 4px;
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .page__title p {
   margin: 0;
-  color: #9497ab;
+  color: #98a7a3;
   font-size: 0.88rem;
 }
 .filters__select {
   background: #fff;
-  border: 1px solid #eef0f4;
+  border: 1px solid #eef4f3;
   border-radius: 12px;
   padding: 12px 16px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #1f2233;
+  color: #262c2b;
   cursor: pointer;
 }
 
@@ -47,17 +47,17 @@
 .tickets__empty {
   padding: 32px 24px;
   text-align: center;
-  color: #9497ab;
+  color: #98a7a3;
   font-size: 0.88rem;
   background: #fff;
-  border: 1px solid #eef0f4;
-  border-radius: 18px;
+  border: 1px solid #eef4f3;
+  border-radius: 12px;
 }
 
 .ticket-card {
   background: #fff;
-  border: 1px solid #eef0f4;
-  border-radius: 18px;
+  border: 1px solid #eef4f3;
+  border-radius: 12px;
   padding: 22px 24px;
 }
 .ticket-card__top {
@@ -70,11 +70,11 @@
 .ticket-card__meta h3 {
   margin: 6px 0 4px;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .ticket-card__meta p {
   margin: 0;
-  color: #9497ab;
+  color: #98a7a3;
   font-size: 0.82rem;
 }
 
@@ -83,20 +83,20 @@
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.03em;
 }
 .priority--alta {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: #fae6e6;
+  color: #a03535;
 }
 .priority--media {
-  background: #e0e7ff;
-  color: #4338ca;
+  background: #edf2f1;
+  color: #316359;
 }
 .priority--baja {
-  background: #f0f0f6;
-  color: #6b6f80;
+  background: #f1f5f4;
+  color: #6c7f7a;
 }
 
 .ticket-card__actions {
@@ -109,15 +109,15 @@
   border-radius: 999px;
   padding: 6px 14px;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .status--open {
-  background: #fef3c7;
-  color: #b45309;
+  background: #f5eed0;
+  color: #995724;
 }
 .status--resolved {
-  background: #dcfce7;
-  color: #15803d;
+  background: #e1f7e9;
+  color: #266f41;
 }
 
 .btn {
@@ -130,21 +130,21 @@
   white-space: nowrap;
 }
 .btn--resolve {
-  background: #22c55e;
+  background: #3cab65;
   color: #fff;
 }
 .btn--reopen {
-  background: #f0f0f6;
-  color: #6b6f80;
+  background: #f1f5f4;
+  color: #6c7f7a;
 }
 
 .ticket-card__body {
   margin-top: 16px;
-  background: #f7f7fb;
-  border-radius: 14px;
+  background: #f7faf9;
+  border-radius: 12px;
   padding: 14px 16px;
   font-size: 0.86rem;
-  color: #4b4f61;
+  color: #4f5d59;
   line-height: 1.55;
 }
 
@@ -167,34 +167,34 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  color: #b91c1c;
+  color: #a03535;
 }
 .reply {
   margin-top: 14px;
   padding: 14px 16px;
-  border-radius: 14px;
-  background: #f8f8fc;
+  border-radius: 12px;
+  background: #f7faf9;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 .reply--sent {
-  background: #ecfdf5;
+  background: #effaf5;
 }
 .reply--sent strong {
   font-size: 0.78rem;
-  color: #047857;
+  color: #17654f;
 }
 .reply p {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.45;
-  color: #1f2233;
+  color: #262c2b;
   white-space: pre-line;
 }
 .reply label {
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #52514e;
@@ -202,7 +202,7 @@
 .reply textarea {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid #e1e3ec;
+  border: 1px solid #e2ebe9;
   border-radius: 12px;
   padding: 10px 12px;
   font: inherit;
@@ -210,8 +210,8 @@
   resize: vertical;
 }
 .reply textarea:focus-visible {
-  outline: 3px solid rgba(109, 94, 248, 0.35);
-  border-color: #6d5ef8;
+  outline: 3px solid rgba(49, 99, 89, 0.35);
+  border-color: #316359;
 }
 .reply__actions {
   display: flex;
@@ -223,7 +223,7 @@
 .reply__counter {
   margin-right: auto;
   font-size: 0.74rem;
-  color: #8a8fa3;
+  color: #8e9f9b;
 }
 .link-btn {
   border: none;
@@ -232,7 +232,7 @@
   font: inherit;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #5b4ff0;
+  color: #316359;
   cursor: pointer;
   align-self: flex-start;
 }
@@ -243,6 +243,6 @@
   margin-top: 12px;
 }
 .link-btn:focus-visible {
-  outline: 3px solid rgba(109, 94, 248, 0.45);
+  outline: 3px solid rgba(49, 99, 89, 0.45);
   outline-offset: 2px;
 }

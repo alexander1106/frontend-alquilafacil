@@ -1,6 +1,6 @@
 <div class="landing-page">
 <div class="announce-bar">
-  <span>✨ ¡Lanzamiento Oficial v2.4! La plataforma #1 de gestión de alquileres en el norte y oriente peruano.</span>
+  <span>¡Lanzamiento Oficial v2.4! La plataforma #1 de gestión de alquileres en el norte y oriente peruano.</span>
 </div>
 
 <header class="navbar">
@@ -140,12 +140,12 @@
 
       <div class="roi-stats">
         <div class="roi-stat">
-          <span class="roi-stat__label">💰 DINERO RECUPERADO AL AÑO</span>
+          <span class="roi-stat__label">DINERO RECUPERADO AL AÑO</span>
           <strong class="roi-stat__value">{{ formatSoles(dineroRecuperado()) }}</strong>
           <span class="roi-stat__hint">Por control de deudores y recordatorios</span>
         </div>
         <div class="roi-stat">
-          <span class="roi-stat__label">⏱ TIEMPO LIBRE RECUPERADO</span>
+          <span class="roi-stat__label">TIEMPO LIBRE RECUPERADO</span>
           <strong class="roi-stat__value">{{ tiempoLibreMensual() }} hrs / mes</strong>
           <span class="roi-stat__hint">¡Equivale a {{ diasLibresAnual() }} días libres al año!</span>
         </div>
@@ -189,7 +189,7 @@
 <section class="cities">
   <span class="eyebrow">PRESENCIA LÍDER EN CIUDADES CLAVE</span>
   <div class="cities__list">
-    <span class="city" *ngFor="let c of cities">📍 {{ c }}</span>
+    <span class="city" *ngFor="let c of cities">{{ c }}</span>
   </div>
 </section>
 
@@ -209,7 +209,7 @@
 
       <ul class="plan-card__features">
         <li *ngFor="let ft of plan.features" [class.is-excluded]="!ft.included">
-          <span class="check">{{ ft.included ? '✅' : '❌' }}</span>{{ ft.text }}
+          <span class="check">{{ ft.included ? '✓' : '✕' }}</span>{{ ft.text }}
         </li>
       </ul>
 
@@ -230,11 +230,11 @@
     <button class="btn btn--primary btn--lg">Comenzar Prueba de 15 Días Gratis</button>
 
     <div class="final-cta__trust">
-      <span>🔒 Sin tarjeta requerida</span>
+      <span>Sin tarjeta requerida</span>
       <span class="sep">•</span>
-      <span>⚡ Activación en 30s</span>
+      <span>Activación en 30s</span>
       <span class="sep">•</span>
-      <span>📞 Cancelación libre</span>
+      <span>Cancelación libre</span>
     </div>
   </div>
 </section>

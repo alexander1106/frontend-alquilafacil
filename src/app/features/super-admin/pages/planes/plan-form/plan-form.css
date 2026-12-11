@@ -1,12 +1,12 @@
 :host {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2233;
+  color: #262c2b;
 }
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 14, 33, 0.55);
+  background: rgba(22, 25, 24, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19,7 +19,7 @@
   max-height: 90vh;
   overflow-y: auto;
   background: #fff;
-  border-radius: 22px;
+  border-radius: 12px;
   padding: 28px 30px 24px;
 }
 .modal-card__header {
@@ -32,18 +32,18 @@
 .modal-card__header h2 {
   margin: 0;
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .modal-card__close {
   border: none;
-  background: #f5f5f9;
+  background: #f6f8f8;
   border-radius: 10px;
   width: 34px;
   height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6b6f80;
+  color: #6c7f7a;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -72,42 +72,42 @@
 .field > label,
 .field__title {
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.03em;
-  color: #6b6f80;
+  color: #6c7f7a;
 }
 .field input[type='text'],
 .field textarea {
-  border: 1px solid #dfe1ea;
+  border: 1px solid #e0e9e7;
   border-radius: 10px;
   padding: 12px 14px;
   font-size: 0.9rem;
-  color: #1f2233;
+  color: #262c2b;
   outline: none;
   font-family: inherit;
   resize: vertical;
 }
 .field input[type='text']:disabled {
-  background: #f5f5f9;
-  color: #9497ab;
+  background: #f6f8f8;
+  color: #98a7a3;
 }
 .field input:focus-visible,
 .field textarea:focus-visible {
-  border-color: #6d5ef8;
-  box-shadow: 0 0 0 3px rgba(109, 94, 248, 0.2);
+  border-color: #316359;
+  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.2);
 }
 .field input[aria-invalid='true'],
 .field textarea[aria-invalid='true'] {
-  border-color: #ef4444;
+  border-color: #d45f5f;
 }
 .field__error {
-  color: #dc2626;
+  color: #bf4343;
   font-size: 0.75rem;
   font-weight: 600;
 }
 .field__counter {
   font-size: 0.72rem;
-  color: #9497ab;
+  color: #98a7a3;
   text-align: right;
 }
 .check-inline {
@@ -116,7 +116,7 @@
   gap: 8px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #4b4f61;
+  color: #4f5d59;
   cursor: pointer;
   text-transform: none;
   letter-spacing: 0;
@@ -124,7 +124,7 @@
 .check-inline input {
   width: 16px;
   height: 16px;
-  accent-color: #6d5ef8;
+  accent-color: #316359;
 }
 
 /* ---------- Switches ---------- */
@@ -152,7 +152,7 @@
   width: 40px;
   height: 22px;
   border-radius: 999px;
-  background: #d7d8e3;
+  background: #d7e3e1;
   position: relative;
   transition: background 0.15s ease;
 }
@@ -167,13 +167,13 @@
   transition: transform 0.15s ease;
 }
 .switch input:checked + .switch__track {
-  background: #22c55e;
+  background: #3cab65;
 }
 .switch input:checked + .switch__track .switch__thumb {
   transform: translateX(18px);
 }
 .switch input:focus-visible + .switch__track {
-  box-shadow: 0 0 0 3px rgba(109, 94, 248, 0.3);
+  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.3);
 }
 .switch__label {
   font-size: 0.85rem;
@@ -181,9 +181,9 @@
 }
 
 .modal-error {
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.25);
-  color: #dc2626;
+  background: rgba(212, 95, 95, 0.08);
+  border: 1px solid rgba(212, 95, 95, 0.25);
+  color: #bf4343;
   font-size: 0.82rem;
   font-weight: 600;
   border-radius: 10px;
@@ -200,9 +200,9 @@
 .btn-text {
   border: none;
   background: transparent;
-  color: #6b6f80;
+  color: #6c7f7a;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.03em;
   cursor: pointer;
 }
@@ -211,12 +211,12 @@
   border-radius: 12px;
   padding: 12px 20px;
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
 .btn--indigo {
-  background: linear-gradient(100deg, #6d5ef8, #4f46e5);
+  background: linear-gradient(#316359, #316359);
   color: #fff;
 }
 .btn:disabled,
@@ -226,7 +226,7 @@
 }
 .btn:focus-visible,
 .btn-text:focus-visible {
-  outline: 3px solid rgba(109, 94, 248, 0.45);
+  outline: 3px solid rgba(49, 99, 89, 0.45);
   outline-offset: 2px;
 }
 

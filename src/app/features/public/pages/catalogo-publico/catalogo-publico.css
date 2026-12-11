@@ -1,10 +1,10 @@
 :host {
-  --color-primary: #6d5ef8;
-  --color-primary-dark: #4f46e5;
-  --color-dark: #0b0a1f;
-  --color-dark-2: #14122b;
+  --color-primary: #316359;
+  --color-primary-dark: #316359;
+  --color-dark: #131615;
+  --color-dark-2: #1c2120;
   --color-border: rgba(255, 255, 255, 0.1);
-  --color-text-muted: #9ca3af;
+  --color-text-muted: #9eada9;
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 10px;
@@ -53,8 +53,8 @@
 .ch-brand__icon {
   width: 42px;
   height: 42px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border-radius: 12px;
+  background: linear-gradient(#316359, #316359);
   color: #fff;
   display: flex;
   align-items: center;
@@ -75,13 +75,13 @@
   gap: 10px;
 }
 .ch-brand__name {
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.05rem;
 }
 .ch-brand__pill {
-  background: rgba(109, 94, 248, 0.18);
-  color: #c7bfff;
-  border: 1px solid rgba(124, 58, 237, 0.4);
+  background: rgba(49, 99, 89, 0.18);
+  color: #d9e5e2;
+  border: 1px solid rgba(49, 99, 89, 0.4);
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 0.68rem;
@@ -125,9 +125,9 @@
   background: rgba(255, 255, 255, 0.12);
 }
 .ch-btn--primary {
-  background: linear-gradient(100deg, #6d5ef8, #4f46e5);
+  background: linear-gradient(#316359, #316359);
   color: #fff;
-  box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.7);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 
 /* ---------- Página ---------- */
@@ -147,9 +147,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(109, 94, 248, 0.14);
-  border: 1px solid rgba(124, 58, 237, 0.35);
-  color: #c7bfff;
+  background: rgba(49, 99, 89, 0.14);
+  border: 1px solid rgba(49, 99, 89, 0.35);
+  color: #d9e5e2;
   border-radius: 999px;
   padding: 8px 16px;
   font-size: 0.78rem;
@@ -159,17 +159,17 @@
 .cp-hero__pill svg {
   width: 14px;
   height: 14px;
-  color: #fbbf24;
+  color: #d9b046;
 }
 .cp-hero__title {
   font-size: 2.6rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
   margin: 0 0 16px;
   letter-spacing: -0.02em;
 }
 .cp-hero__title span {
-  background: linear-gradient(100deg, #a78bfa, #818cf8);
+  background: linear-gradient(#9fd0c6, #9fd0c6);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -206,7 +206,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -223,7 +223,7 @@
 }
 .cp-field__value {
   color: #fff;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.85rem;
 }
 .cp-select,
@@ -239,15 +239,15 @@
   outline: none;
 }
 .cp-select option {
-  color: #0f0e1a;
+  color: #121615;
 }
 .cp-select:focus,
 .cp-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(109, 94, 248, 0.25);
+  box-shadow: 0 0 0 3px rgba(49, 99, 89, 0.25);
 }
 .cp-input::placeholder {
-  color: #6b7280;
+  color: #6c7f7a;
 }
 .cp-field--slider input[type='range'] {
   width: 100%;
@@ -295,7 +295,7 @@
 .cp-chip {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--color-border);
-  color: #d1d5db;
+  color: #d3d9d8;
   border-radius: 999px;
   padding: 7px 16px;
   font-family: inherit;
@@ -318,7 +318,7 @@
   gap: 10px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #e5e7eb;
+  color: #e4ecea;
   cursor: pointer;
 }
 .cp-checkbox input {
@@ -340,15 +340,15 @@
 .cp-results__head h2 {
   margin: 0 0 6px;
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 .cp-results__badge {
-  background: rgba(109, 94, 248, 0.18);
-  color: #c7bfff;
+  background: rgba(49, 99, 89, 0.18);
+  color: #d9e5e2;
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 0.72rem;
@@ -365,7 +365,7 @@
   gap: 8px;
   background: transparent;
   border: none;
-  color: #a5b4fc;
+  color: #9fd0c6;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 700;
@@ -377,7 +377,7 @@
   height: 15px;
 }
 .cp-link:hover {
-  color: #c7d2fe;
+  color: #dde8e6;
 }
 
 /* ---------- Tarjetas ---------- */
@@ -425,25 +425,25 @@
   border-radius: 999px;
   padding: 5px 12px;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 .cp-badge--disponible {
-  background: #10b981;
+  background: #2b9e78;
   color: #fff;
 }
 .cp-badge--ocupada {
-  background: #6b7280;
+  background: #6c7f7a;
   color: #fff;
 }
 .cp-badge--reservada {
-  background: #f59e0b;
-  color: #1f1300;
+  background: #d09430;
+  color: #1a1205;
 }
 .cp-badge--mantenimiento {
-  background: #f97316;
-  color: #1f1300;
+  background: #d57a3a;
+  color: #1a1205;
 }
 .cp-badge--tipo {
   left: auto;
@@ -485,14 +485,14 @@
 }
 .cp-card__price-label {
   font-size: 0.62rem;
-  font-weight: 800;
-  color: #d1d5db;
+  font-weight: 600;
+  color: #d3d9d8;
   letter-spacing: 0.04em;
 }
 .cp-card__price strong {
   color: #fff;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .cp-card__body {
@@ -511,7 +511,7 @@
 .cp-card__title-row h3 {
   margin: 0;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #fff;
 }
 .cp-card__title-row h3 span {
@@ -522,7 +522,7 @@
 .cp-pill {
   flex-shrink: 0;
   background: rgba(255, 255, 255, 0.08);
-  color: #d1d5db;
+  color: #d3d9d8;
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.7rem;
@@ -544,7 +544,7 @@
 .cp-card__desc {
   margin: 0;
   font-size: 0.82rem;
-  color: #c4c2d6;
+  color: #c8d0ce;
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -557,8 +557,8 @@
   gap: 6px;
 }
 .cp-tag {
-  background: rgba(16, 185, 129, 0.12);
-  color: #6ee7b7;
+  background: rgba(43, 158, 120, 0.12);
+  color: #81d4b3;
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.7rem;
@@ -566,7 +566,7 @@
 }
 .cp-tag-more {
   background: rgba(255, 255, 255, 0.08);
-  color: #d1d5db;
+  color: #d3d9d8;
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.7rem;
@@ -588,7 +588,7 @@
   padding: 10px 14px;
   font-family: inherit;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 600;
   border: none;
   cursor: pointer;
   text-decoration: none;
@@ -601,28 +601,28 @@
 .cp-btn--outline {
   background: transparent;
   border: 1px solid var(--color-border);
-  color: #e5e7eb;
+  color: #e4ecea;
   flex: 1;
 }
 .cp-btn--outline:hover {
   background: rgba(255, 255, 255, 0.06);
 }
 .cp-btn--whatsapp {
-  background: #10b981;
+  background: #2b9e78;
   color: #fff;
   flex: 1;
 }
 .cp-btn--whatsapp:hover {
-  background: #0ea975;
+  background: #27906d;
 }
 .cp-btn--disabled {
   background: rgba(255, 255, 255, 0.05);
-  color: #6b7280;
+  color: #6c7f7a;
   flex: 1;
   cursor: not-allowed;
 }
 .cp-btn--primary {
-  background: linear-gradient(100deg, #6d5ef8, #4f46e5);
+  background: linear-gradient(#316359, #316359);
   color: #fff;
 }
 .cp-round-btn {
@@ -632,7 +632,7 @@
   border-radius: 10px;
   border: 1px solid var(--color-border);
   background: transparent;
-  color: #d1d5db;
+  color: #d3d9d8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -665,7 +665,7 @@
   max-width: 420px;
 }
 .cp-state--error p {
-  color: #fca5a5;
+  color: #eeb3b3;
 }
 
 .cp-skeleton {

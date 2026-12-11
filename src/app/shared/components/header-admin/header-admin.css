@@ -15,12 +15,12 @@
 .ah-header__title h1 {
   margin: 0;
   font-size: 1.7rem;
-  font-weight: 800;
-  color: #1f2233;
+  font-weight: 600;
+  color: #262c2b;
 }
 .ah-header__title p {
   margin: 4px 0 0;
-  color: #8a8fa3;
+  color: #8e9f9b;
   font-size: 0.88rem;
 }
 
@@ -35,7 +35,7 @@
   align-items: center;
   gap: 10px;
   background: #fff;
-  border: 1px solid #eef0f4;
+  border: 1px solid #eef4f3;
   border-radius: 12px;
   padding: 10px 16px;
   min-width: 260px;
@@ -43,19 +43,19 @@
 .ah-search svg {
   width: 17px;
   height: 17px;
-  color: #8a8fa3;
+  color: #8e9f9b;
   flex-shrink: 0;
 }
 .ah-search input {
   border: none;
   outline: none;
   font-size: 0.88rem;
-  color: #1f2233;
+  color: #262c2b;
   width: 100%;
   background: transparent;
 }
 .ah-search input::placeholder {
-  color: #b3b6c4;
+  color: #b6c1be;
 }
 
 .ah-bell {
@@ -63,9 +63,9 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  border: 1px solid #eef0f4;
+  border: 1px solid #eef4f3;
   background: #fff;
-  color: #1f2233;
+  color: #262c2b;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -84,10 +84,10 @@
   height: 20px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #ef4444;
+  background: #d45f5f;
   color: #fff;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -102,9 +102,9 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border: 1px solid #eef0f4;
+  border: 1px solid #eef4f3;
   background: #fff;
-  color: #1f2233;
+  color: #262c2b;
   border-radius: 12px;
   cursor: pointer;
 }
@@ -114,7 +114,7 @@
 }
 .ah-menu:focus-visible,
 .ah-bell:focus-visible {
-  outline: 3px solid rgba(109, 94, 248, 0.45);
+  outline: 3px solid rgba(49, 99, 89, 0.45);
   outline-offset: 2px;
 }
 
@@ -160,9 +160,9 @@
   right: 0;
   z-index: 40;
   background: #fff;
-  border: 1px solid #eef0f4;
-  border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(31, 34, 51, 0.14);
+  border: 1px solid #eef4f3;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
   overflow: hidden;
 }
 .ah-pop--notif {
@@ -179,9 +179,9 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-bottom: 1px solid #f1f1f6;
+  border-bottom: 1px solid #f1f6f5;
   font-size: 0.95rem;
-  color: #1f2233;
+  color: #262c2b;
 }
 .ah-pop__link {
   border: none;
@@ -189,7 +189,7 @@
   padding: 0;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #5b4ff0;
+  color: #316359;
   cursor: pointer;
 }
 .ah-pop__link:hover {
@@ -200,7 +200,7 @@
   padding: 28px 16px;
   text-align: center;
   font-size: 0.86rem;
-  color: #8a8fa3;
+  color: #8e9f9b;
 }
 
 /* Lista de avisos */
@@ -215,7 +215,7 @@
   gap: 12px;
   padding: 13px 16px;
   border: none;
-  border-bottom: 1px solid #f6f6fa;
+  border-bottom: 1px solid #f7f9f9;
   background: #fff;
   text-align: left;
   cursor: pointer;
@@ -225,13 +225,13 @@
   border-bottom: none;
 }
 .ah-notif:hover {
-  background: #f8f8fc;
+  background: #f7faf9;
 }
 .ah-notif.is-unread {
-  background: #f6f5ff;
+  background: #f7faf9;
 }
 .ah-notif.is-unread:hover {
-  background: #efedff;
+  background: #f4f8f7;
 }
 .ah-notif__dot {
   flex-shrink: 0;
@@ -241,13 +241,13 @@
   border-radius: 50%;
 }
 .ah-notif__dot--critico {
-  background: #ef4444;
+  background: #d45f5f;
 }
 .ah-notif__dot--aviso {
-  background: #f59e0b;
+  background: #d09430;
 }
 .ah-notif:not(.is-unread) .ah-notif__dot {
-  background: #cfd2dc;
+  background: #d2d9d7;
 }
 .ah-notif__body {
   display: flex;
@@ -264,24 +264,24 @@
 .ah-notif__title {
   font-size: 0.86rem;
   font-weight: 700;
-  color: #1f2233;
+  color: #262c2b;
 }
 .ah-notif:not(.is-unread) .ah-notif__title {
   font-weight: 600;
-  color: #6b6f80;
+  color: #6c7f7a;
 }
 .ah-notif__tipo {
   flex-shrink: 0;
   font-size: 0.64rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #8a8fa3;
+  color: #8e9f9b;
 }
 .ah-notif__detail {
   font-size: 0.8rem;
   line-height: 1.35;
-  color: #6b6f80;
+  color: #6c7f7a;
 }
 
 /* Perfil */
@@ -292,9 +292,9 @@
   height: 42px;
   padding: 0 12px 0 6px;
   border-radius: 12px;
-  border: 1px solid #eef0f4;
+  border: 1px solid #eef4f3;
   background: #fff;
-  color: #1f2233;
+  color: #262c2b;
   cursor: pointer;
   font-family: inherit;
 }
@@ -306,10 +306,10 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #6d5ef8;
+  background: #316359;
   color: #fff;
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .ah-profile__avatar--lg {
   width: 40px;
@@ -327,7 +327,7 @@
 .ah-profile__chevron {
   width: 15px;
   height: 15px;
-  color: #8a8fa3;
+  color: #8e9f9b;
 }
 .ah-profile[aria-expanded='true'] .ah-profile__chevron {
   transform: rotate(180deg);
@@ -339,7 +339,7 @@
   gap: 12px;
   padding: 10px 10px 14px;
   margin-bottom: 6px;
-  border-bottom: 1px solid #f1f1f6;
+  border-bottom: 1px solid #f1f6f5;
 }
 .ah-pop__user-text {
   display: flex;
@@ -351,13 +351,13 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 0.92rem;
-  color: #1f2233;
+  color: #262c2b;
 }
 .ah-pop__user-text span {
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.05em;
-  color: #6d5ef8;
+  color: #316359;
 }
 
 .ah-pop__item {
@@ -372,7 +372,7 @@
   font-family: inherit;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1f2233;
+  color: #262c2b;
   text-align: left;
   cursor: pointer;
 }
@@ -380,17 +380,17 @@
   width: 17px;
   height: 17px;
   flex-shrink: 0;
-  color: #6b6f80;
+  color: #6c7f7a;
 }
 .ah-pop__item:hover {
-  background: #f5f5fa;
+  background: #f6f9f8;
 }
 .ah-pop__item--danger,
 .ah-pop__item--danger svg {
-  color: #b91c1c;
+  color: #a03535;
 }
 .ah-pop__item--danger:hover {
-  background: #fef2f2;
+  background: #fcf4f4;
 }
 .ah-pop__count {
   margin-left: auto;
@@ -401,22 +401,22 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: #ef4444;
+  background: #d45f5f;
   color: #fff;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .ah-pop__sep {
   height: 1px;
   margin: 6px 0;
-  background: #f1f1f6;
+  background: #f1f6f5;
 }
 
 .ah-profile:focus-visible,
 .ah-notif:focus-visible,
 .ah-pop__item:focus-visible,
 .ah-pop__link:focus-visible {
-  outline: 3px solid rgba(109, 94, 248, 0.45);
+  outline: 3px solid rgba(49, 99, 89, 0.45);
   outline-offset: 2px;
 }
 

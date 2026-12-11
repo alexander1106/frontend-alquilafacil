@@ -1,14 +1,14 @@
 /* ============ TOKENS ============ */
 :host {
-  --sa-bg: #0b0a1f;
-  --sa-bg-2: #0e0d26;
+  --sa-bg: #131615;
+  --sa-bg-2: #171c1b;
   --sa-border: rgba(255, 255, 255, 0.07);
-  --sa-purple: #8b5cf6;
-  --sa-purple-2: #6366f1;
-  --sa-gold: #f59e0b;
-  --sa-text: #f3f3f8;
-  --sa-text-muted: #9497ab;
-  --sa-text-dim: #6b6e82;
+  --sa-purple: #316359;
+  --sa-purple-2: #316359;
+  --sa-gold: #d09430;
+  --sa-text: #f4f7f7;
+  --sa-text-muted: #98a7a3;
+  --sa-text-dim: #6d807b;
   --sa-radius-lg: 18px;
   --sa-radius-md: 12px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -22,7 +22,7 @@
   width: 288px;
   max-width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, var(--sa-bg), var(--sa-bg-2));
+  background: linear-gradient(var(--sa-bg), var(--sa-bg));
   border-right: 1px solid var(--sa-border);
   padding: 20px 16px;
   box-sizing: border-box;
@@ -39,8 +39,8 @@
   width: 44px;
   height: 44px;
   flex-shrink: 0;
-  border-radius: 14px;
-  background: linear-gradient(160deg, #f472b6, #a855f7 55%, #6366f1);
+  border-radius: 12px;
+  background: linear-gradient(#316359, #316359);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,12 +59,12 @@
 .sa-sidebar__brand-name {
   color: var(--sa-text);
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .sa-sidebar__brand-tag {
   color: var(--sa-gold);
   font-size: 0.65rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.1em;
 }
 
@@ -92,8 +92,8 @@
   height: 36px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: rgba(99, 102, 241, 0.18);
-  color: #a5b4fc;
+  background: rgba(49, 99, 89, 0.18);
+  color: #9fd0c6;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -129,7 +129,7 @@
 .sa-sidebar__section-label {
   display: block;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--sa-text-dim);
   padding: 0 4px;
@@ -179,10 +179,10 @@
   color: var(--sa-text);
 }
 .sa-nav__item.is-active {
-  background: linear-gradient(100deg, var(--sa-purple), var(--sa-purple-2));
+  background: linear-gradient(var(--sa-purple), var(--sa-purple));
   color: #fff;
-  font-weight: 800;
-  box-shadow: 0 12px 28px -12px rgba(139, 92, 246, 0.55);
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 .sa-nav__icon {
   width: 19px;
@@ -207,7 +207,7 @@
   background: rgba(255, 255, 255, 0.12);
   color: var(--sa-text);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -230,7 +230,7 @@
   height: 38px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: linear-gradient(160deg, var(--sa-purple), var(--sa-purple-2));
+  background: linear-gradient(var(--sa-purple), var(--sa-purple));
   color: var(--sa-gold);
   display: flex;
   align-items: center;

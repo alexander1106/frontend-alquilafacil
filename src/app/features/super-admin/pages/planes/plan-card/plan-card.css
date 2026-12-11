@@ -1,7 +1,7 @@
 :host {
   display: block;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2233;
+  color: #262c2b;
 }
 
 .card {
@@ -9,16 +9,16 @@
   height: 100%;
   box-sizing: border-box;
   background: #fff;
-  border: 1px solid #eef0f4;
-  border-radius: 22px;
+  border: 1px solid #eef4f3;
+  border-radius: 12px;
   padding: 26px 24px 20px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 .card--featured {
-  border: 2px solid #6d5ef8;
-  box-shadow: 0 24px 48px -24px rgba(109, 94, 248, 0.4);
+  border: 2px solid #316359;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 .card--inactive .card__head,
 .card--inactive .card__price,
@@ -33,10 +33,10 @@
   top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: #6d5ef8;
+  background: #316359;
   color: #fff;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   border-radius: 999px;
@@ -53,34 +53,34 @@
 .card__head h3 {
   margin: 0;
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 .badge {
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
   flex-shrink: 0;
 }
 .badge--on {
-  background: #dcfce7;
-  color: #15803d;
+  background: #e1f7e9;
+  color: #266f41;
 }
 .badge--off {
-  background: #f0f0f6;
-  color: #6b6f80;
+  background: #f1f5f4;
+  color: #6c7f7a;
 }
 
 .card__price {
   margin: 0;
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .card__price span {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #9497ab;
+  color: #98a7a3;
 }
 
 .card__limit {
@@ -89,25 +89,25 @@
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
-  color: #6b6f80;
-  background: #f7f7fb;
+  color: #6c7f7a;
+  background: #f7faf9;
   border-radius: 12px;
   padding: 10px 14px;
 }
 .card__limit svg {
   width: 16px;
   height: 16px;
-  color: #6d5ef8;
+  color: #316359;
 }
 .card__limit strong {
-  color: #1f2233;
+  color: #262c2b;
 }
 
 .card__desc {
   margin: 0;
   font-size: 0.86rem;
   line-height: 1.5;
-  color: #6b6f80;
+  color: #6c7f7a;
 }
 
 .card__features {
@@ -128,10 +128,10 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #dcfce7;
-  color: #16a34a;
+  background: #e1f7e9;
+  color: #2d8c50;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -142,7 +142,7 @@
 .card__actions {
   margin-top: auto;
   padding-top: 14px;
-  border-top: 1px solid #f1f1f6;
+  border-top: 1px solid #f1f6f5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -156,21 +156,21 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid #eef0f4;
+  border: 1px solid #eef4f3;
   background: #fff;
-  color: #6b6f80;
+  color: #6c7f7a;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
 }
 .icon-btn:hover {
-  border-color: #c7d2fe;
-  color: #4f46e5;
+  border-color: #dde8e6;
+  color: #316359;
 }
 .icon-btn--danger:hover {
-  border-color: #fecaca;
-  color: #dc2626;
+  border-color: #f6d2d2;
+  color: #bf4343;
 }
 .icon-btn svg {
   width: 14px;
@@ -195,7 +195,7 @@
   width: 40px;
   height: 22px;
   border-radius: 999px;
-  background: #d7d8e3;
+  background: #d7e3e1;
   position: relative;
   transition: background 0.15s ease;
 }
@@ -210,7 +210,7 @@
   transition: transform 0.15s ease;
 }
 .switch[aria-checked='true'] .switch__track {
-  background: #22c55e;
+  background: #3cab65;
 }
 .switch[aria-checked='true'] .switch__thumb {
   transform: translateX(18px);
@@ -218,10 +218,10 @@
 .switch__label {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #4b4f61;
+  color: #4f5d59;
 }
 .switch:focus-visible,
 .icon-btn:focus-visible {
-  outline: 3px solid rgba(109, 94, 248, 0.45);
+  outline: 3px solid rgba(49, 99, 89, 0.45);
   outline-offset: 2px;
 }

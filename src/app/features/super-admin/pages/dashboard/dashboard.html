@@ -7,7 +7,7 @@
 
   <section class="hero">
     <div class="hero__copy">
-      <span class="pill pill--gold">👑 PANEL CONTROL DE NEGOCIO SAAS</span>
+      <span class="pill pill--gold">PANEL CONTROL DE NEGOCIO SAAS</span>
       <h1>Consola Super Admin</h1>
       <p>
         Facturación recurrente (MRR), estado de las cuentas y red de propietarios de la plataforma.
@@ -72,7 +72,7 @@
   </section>
 
   <section class="alert-banner" *ngIf="overdueOwners().length > 0">
-    <div class="alert-banner__icon">⚠️</div>
+    <div class="alert-banner__icon">!</div>
     <div class="alert-banner__body">
       <h3>Alertas de Suscripciones Vencidas ({{ overdueOwners().length }})</h3>
       <p>Hay {{ overdueOwners().length }} propietarios con mensualidad pendiente. Envía un recordatorio por WhatsApp o registra su cobro.</p>
@@ -114,7 +114,7 @@
 
       <div class="city-grid">
         <div class="city-card" *ngFor="let city of cities()">
-          <span class="city-card__icon">📍</span>
+          
           <strong>{{ city.name }}</strong>
           <span>{{ city.owners }}<br />PROPIETARIOS</span>
         </div>

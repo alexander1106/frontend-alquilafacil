@@ -1,9 +1,9 @@
 :host {
-  --color-primary: #6d5ef8;
-  --color-dark: #0b0a1f;
-  --color-dark-2: #14122b;
+  --color-primary: #316359;
+  --color-dark: #131615;
+  --color-dark-2: #1c2120;
   --color-border: rgba(255, 255, 255, 0.1);
-  --color-text-muted: #9ca3af;
+  --color-text-muted: #9eada9;
   --radius-lg: 24px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   display: block;
@@ -50,8 +50,8 @@
 .ch-brand__icon {
   width: 42px;
   height: 42px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border-radius: 12px;
+  background: linear-gradient(#316359, #316359);
   color: #fff;
   display: flex;
   align-items: center;
@@ -69,13 +69,13 @@
   gap: 10px;
 }
 .ch-brand__name {
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.05rem;
 }
 .ch-brand__pill {
-  background: rgba(109, 94, 248, 0.18);
-  color: #c7bfff;
-  border: 1px solid rgba(124, 58, 237, 0.4);
+  background: rgba(49, 99, 89, 0.18);
+  color: #d9e5e2;
+  border: 1px solid rgba(49, 99, 89, 0.4);
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 0.68rem;
@@ -108,9 +108,9 @@
   height: 15px;
 }
 .ch-btn--primary {
-  background: linear-gradient(100deg, #6d5ef8, #4f46e5);
+  background: linear-gradient(#316359, #316359);
   color: #fff;
-  box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.7);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 
 /* ---------- Página ---------- */
@@ -201,38 +201,38 @@
   border-radius: 999px;
   padding: 5px 12px;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 .cp-badge--disponible {
-  background: #10b981;
+  background: #2b9e78;
   color: #fff;
 }
 .cp-badge--ocupada {
-  background: #6b7280;
+  background: #6c7f7a;
   color: #fff;
 }
 .cp-badge--reservada {
-  background: #f59e0b;
-  color: #1f1300;
+  background: #d09430;
+  color: #1a1205;
 }
 .cp-badge--mantenimiento {
-  background: #f97316;
-  color: #1f1300;
+  background: #d57a3a;
+  color: #1a1205;
 }
 .cp-pill {
   flex-shrink: 0;
   background: rgba(255, 255, 255, 0.08);
-  color: #d1d5db;
+  color: #d3d9d8;
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.7rem;
   font-weight: 700;
 }
 .cp-tag {
-  background: rgba(16, 185, 129, 0.12);
-  color: #6ee7b7;
+  background: rgba(43, 158, 120, 0.12);
+  color: #81d4b3;
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.7rem;
@@ -250,7 +250,7 @@
 .cd-info__head h1 {
   margin: 0;
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .cd-info__place {
   display: flex;
@@ -269,7 +269,7 @@
 .cd-price {
   background: var(--color-dark-2);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 16px 20px;
   display: flex;
   align-items: baseline;
@@ -283,7 +283,7 @@
 }
 .cd-price strong {
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #fff;
 }
 .cd-garantia {
@@ -298,14 +298,14 @@
 .cd-section h2 {
   margin: 0 0 8px;
   font-size: 0.9rem;
-  font-weight: 800;
-  color: #e5e7eb;
+  font-weight: 600;
+  color: #e4ecea;
 }
 .cd-section p {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #c4c2d6;
+  color: #c8d0ce;
 }
 .cd-tags {
   display: flex;
@@ -327,7 +327,7 @@
   padding: 13px 18px;
   font-family: inherit;
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 600;
   border: none;
   cursor: pointer;
   text-decoration: none;
@@ -338,29 +338,29 @@
   height: 15px;
 }
 .cd-btn--whatsapp {
-  background: #10b981;
+  background: #2b9e78;
   color: #fff;
   flex: 1;
 }
 .cd-btn--whatsapp:hover {
-  background: #0ea975;
+  background: #27906d;
 }
 .cd-btn--disabled {
   background: rgba(255, 255, 255, 0.05);
-  color: #6b7280;
+  color: #6c7f7a;
   flex: 1;
   cursor: not-allowed;
 }
 .cd-btn--outline {
   background: transparent;
   border: 1px solid var(--color-border);
-  color: #e5e7eb;
+  color: #e4ecea;
 }
 .cd-btn--outline:hover {
   background: rgba(255, 255, 255, 0.06);
 }
 .cd-btn--primary {
-  background: linear-gradient(100deg, #6d5ef8, #4f46e5);
+  background: linear-gradient(#316359, #316359);
   color: #fff;
 }
 
@@ -382,7 +382,7 @@
   max-width: 420px;
 }
 .cd-state--error p {
-  color: #fca5a5;
+  color: #eeb3b3;
 }
 
 .cd-skeleton {
@@ -395,7 +395,7 @@
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.04) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.2s infinite linear;
-  border-radius: 16px;
+  border-radius: 12px;
 }
 .sk--gallery {
   height: 380px;

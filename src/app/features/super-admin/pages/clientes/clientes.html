@@ -51,7 +51,7 @@
                   <span class="avatar">{{ owner.nombre.charAt(0) }}</span>
                   <div class="owner__info">
                     <strong [title]="owner.nombre">{{ owner.nombre }}</strong>
-                    <span class="owner__sub">📍 {{ owner.ciudadNombre }} · {{ owner.telefono }}</span>
+                    <span class="owner__sub">{{ owner.ciudadNombre }} · {{ owner.telefono }}</span>
                   </div>
                 </div>
               </td>
@@ -79,7 +79,7 @@
 
               <td>
                 <span class="status-tag" [class.status-tag--warn]="owner.estadoCuenta === 'inactivo' || owner.estadoPagoPlan === 'VENCIDO'">
-                  {{ owner.estadoCuenta === 'activo' && owner.estadoPagoPlan !== 'VENCIDO' ? '✓' : '⚠' }} {{ statusLabel(owner) }}
+                  {{ owner.estadoCuenta === 'activo' && owner.estadoPagoPlan !== 'VENCIDO' ? '✓' : '!' }} {{ statusLabel(owner) }}
                 </span>
               </td>
 
