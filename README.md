@@ -1,59 +1,42 @@
-# FrontendArrendamientos
+# AlquilaFácil · Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.14.
+Interfaz web de una plataforma SaaS para administrar el alquiler de cuartos.
 
-## Development server
+Backend: [backend-alquilafacil](https://github.com/alexander1106/backend-alquilafacil)
 
-To start a local development server, run:
+**Stack:** Angular 20 (componentes standalone y signals) · TypeScript · RxJS · Karma/Jasmine · nginx
 
-```bash
-ng serve
-```
+## Qué incluye
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Panel del propietario:** dashboard, propiedades, habitaciones con fotos, inquilinos, contratos imprimibles, pagos, gastos, mantenimiento, reportes, notificaciones y búsqueda global.
+- **Panel del superadmin:** métricas del negocio, propietarios, planes, ciudades, cobro de suscripciones y soporte.
+- **Catálogo público** de habitaciones disponibles.
+- **Botones de demo** en la portada para recorrer el sistema sin registrarse.
 
-## Code scaffolding
+## Cómo ejecutarlo
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Necesitas Node 22 y el [backend](https://github.com/alexander1106/backend-alquilafacil) corriendo en `http://localhost:7000`.
 
 ```bash
-ng generate --help
+npm install
+npm start          # http://localhost:4200
 ```
 
-## Building
-
-To build the project run:
+## Tests y compilación
 
 ```bash
-ng build
+npx ng test --watch=false --browsers=ChromeHeadless
+npx ng build       # producción
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Estructura
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+```
+src/app/core/      → servicios (uno por recurso), modelos, guards e interceptor de sesión
+src/app/features/  → páginas: public, admin, super-admin, landing
+src/app/shared/    → componentes reutilizables
 ```
 
-## Running end-to-end tests
+## Producción
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+El `Dockerfile` compila la aplicación y la sirve con nginx, que reenvía `/api/` y `/uploads/` a un servicio llamado `backend` en el puerto 7000 (ver `nginx.conf`).
