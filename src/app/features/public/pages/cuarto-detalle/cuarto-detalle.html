@@ -46,12 +46,21 @@
     <div class="cd-grid">
       <section class="cd-gallery">
         <div class="cd-gallery__main" [style.--hue]="photoHue(c)">
-          @if (fotoUrl(c.fotos[activePhoto()]); as photo) {
-            <img [src]="photo" [alt]="'Foto de ' + c.numero" />
+          @if (c.fotos.length > 0) {
+            @for (i of [activePhoto()]; track i) {
+              <button type="button" class="cd-foto" (click)="ampliar(true)" aria-label="Ver la foto en grande">
+                <img [src]="fotoUrl(c.fotos[i])" [alt]="'Foto de la habitación ' + c.numero" />
+              </button>
+            }
           } @else {
             <svg class="cd-gallery__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16" /><path d="M2 8h18a2 2 0 0 1 2 2v10" /><path d="M2 17h20" /><path d="M6 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2" /></svg>
           }
-          <span class="cp-badge" [class]="'cp-badge cp-badge--' + c.estado.toLowerCase()">{{ estadoLabel(c.estado) }}</span>
+          <span [class]="'cp-badge cp-badge--' + c.estado.toLowerCase()">{{ estadoLabel(c.estado) }}</span>
+          @if (c.fotos.length > 1) {
+            <button type="button" class="cd-flecha cd-flecha--izq" (click)="mover(-1)" aria-label="Foto anterior">‹</button>
+            <button type="button" class="cd-flecha cd-flecha--der" (click)="mover(1)" aria-label="Foto siguiente">›</button>
+            <span class="cd-contador">{{ activePhoto() + 1 }} / {{ c.fotos.length }}</span>
+          }
         </div>
         @if (c.fotos.length > 1) {
           <div class="cd-thumbs">
@@ -63,17 +72,34 @@
                 (click)="selectPhoto($index)"
                 [attr.aria-label]="'Ver foto ' + ($index + 1)"
               >
-                <img [src]="fotoUrl(foto)" [alt]="''" />
+                <img [src]="fotoUrl(foto)" alt="" />
               </button>
             }
           </div>
         }
+
+        @if (c.descripcion) {
+          <div class="cd-bloque">
+            <h2>Sobre este cuarto</h2>
+            <p>{{ c.descripcion }}</p>
+          </div>
+        }
+
+        @if (c.servicios.length > 0) {
+          <div class="cd-bloque">
+            <h2>Servicios incluidos</h2>
+            <ul class="cd-servicios">
+              @for (s of c.servicios; track s) {
+                <li [style.animation-delay.ms]="250 + $index * 80">{{ s }}</li>
+              }
+            </ul>
+          </div>
+        }
       </section>
 
-      <section class="cd-info">
+      <aside class="cd-info">
         <div class="cd-info__head">
           <h1>Habitación {{ c.numero }}</h1>
-          <span class="cp-pill">Piso {{ c.piso }}</span>
         </div>
         <p class="cd-info__place">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
@@ -84,27 +110,14 @@
           <span>Alquiler mensual</span>
           <strong>{{ formatMoney(c.precioMensual) }}</strong>
         </div>
-        @if (c.garantia != null) {
-          <p class="cd-garantia">Garantía: {{ formatMoney(c.garantia) }}</p>
-        }
 
-        @if (c.descripcion) {
-          <div class="cd-section">
-            <h2>Descripción</h2>
-            <p>{{ c.descripcion }}</p>
-          </div>
-        }
-
-        @if (c.servicios.length > 0) {
-          <div class="cd-section">
-            <h2>Servicios incluidos</h2>
-            <div class="cd-tags">
-              @for (s of c.servicios; track s) {
-                <span class="cp-tag">{{ s }}</span>
-              }
-            </div>
-          </div>
-        }
+        <dl class="cd-datos">
+          <div><dt>Tipo</dt><dd>{{ c.tipo }}</dd></div>
+          <div><dt>Piso</dt><dd>{{ c.piso }}</dd></div>
+          @if (c.garantia != null) {
+            <div><dt>Garantía</dt><dd>{{ formatMoney(c.garantia) }}</dd></div>
+          }
+        </dl>
 
         <div class="cd-actions">
           @if (whatsappLink(c); as link) {
@@ -120,8 +133,44 @@
             Compartir
           </button>
         </div>
-      </section>
+        <p class="cd-nota">Trato directo con el dueño, sin comisiones.</p>
+      </aside>
     </div>
+
+    @if (parecidos().length > 0) {
+      <section class="cd-parecidos">
+        <h2>También te puede interesar</h2>
+        <div class="cd-parecidos__lista">
+          @for (p of parecidos(); track p.id) {
+            <a class="cd-mini" [routerLink]="['/catalogo', p.id]" [style.animation-delay.ms]="200 + $index * 120">
+              <span class="cd-mini__foto">
+                @if (p.portada) {
+                  <img [src]="fotoUrl(p.portada)" alt="" loading="lazy" />
+                }
+              </span>
+              <span class="cd-mini__texto">
+                <b>Habitación {{ p.numero }}</b>
+                <small>{{ p.tipo }} · {{ p.ciudadNombre }}</small>
+                <strong>{{ formatMoney(p.precioMensual) }}</strong>
+              </span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+
+    @if (ampliada() && c.fotos.length > 0) {
+      <div class="cd-visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" (click)="ampliar(false)">
+        @for (i of [activePhoto()]; track i) {
+          <img [src]="fotoUrl(c.fotos[i])" [alt]="'Foto de la habitación ' + c.numero" (click)="$event.stopPropagation()" />
+        }
+        <button type="button" class="cd-visor__cerrar" (click)="ampliar(false)" aria-label="Cerrar">✕</button>
+        @if (c.fotos.length > 1) {
+          <button type="button" class="cd-flecha cd-flecha--izq" (click)="mover(-1); $event.stopPropagation()" aria-label="Foto anterior">‹</button>
+          <button type="button" class="cd-flecha cd-flecha--der" (click)="mover(1); $event.stopPropagation()" aria-label="Foto siguiente">›</button>
+        }
+      </div>
+    }
   }
 </main>
 
