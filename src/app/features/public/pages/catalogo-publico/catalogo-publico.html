@@ -1,4 +1,28 @@
-<app-catalogo-encabezado [conCompartir]="true" (compartir)="shareCatalog()" />
+<header class="ch-header">
+  <div class="ch-header__inner">
+    <a routerLink="/" class="ch-back" aria-label="Volver al inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+    </a>
+    <div class="ch-brand__text">
+      <p class="ch-brand__row">
+        <span class="ch-brand__name">AlquilaFácil</span>
+        <span class="ch-brand__pill">Catálogo Público</span>
+      </p>
+      <p class="ch-brand__tag">Cuartos y departamentos en alquiler directo</p>
+    </div>
+    <div class="ch-actions">
+      <app-boton-tema />
+      <button type="button" class="ch-btn ch-btn--ghost" (click)="shareCatalog()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4" /><path d="m15.4 6.5-6.8 4" /></svg>
+        Compartir Catálogo
+      </button>
+      <a routerLink="/" class="ch-btn ch-btn--primary">
+        Soy Propietario
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+      </a>
+    </div>
+  </div>
+</header>
 
 <main class="cp-page">
   <section class="cp-hero">

@@ -1,5 +1,5 @@
 import { TemaCatalogo } from '../../../../core/services/tema-catalogo';
-import { CatalogoEncabezado } from '../../components/catalogo-encabezado/catalogo-encabezado';
+import { BotonTema } from '../../components/boton-tema/boton-tema';
 import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
@@ -17,7 +17,7 @@ const SEARCH_DEBOUNCE_MS = 400;
 @Component({
   selector: 'app-catalogo-publico',
   standalone: true,
-  imports: [FormsModule, RouterLink, CatalogoEncabezado],
+  imports: [FormsModule, RouterLink, BotonTema],
   host: { '[class.claro]': 'tema.claro()' },
   templateUrl: './catalogo-publico.html',
   styleUrls: ['./catalogo-publico.css', './catalogo-publico.claro.css'],
